@@ -5,6 +5,7 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/newsreader';
+import '@fontsource/instrument-serif/400-italic.css';
 import './styles/tokens.css';
 import App from './App';
 

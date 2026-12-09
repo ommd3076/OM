@@ -4,6 +4,7 @@ import { Layout } from './components/layout/Layout';
 import { PORTFOLIO_DATA } from './data/portfolio';
 import { AboutPage } from './pages/AboutPage';
 import { HomePage } from './pages/HomePage';
+import { WorkPage } from './pages/WorkPage';
 import { NoteDetailPage } from './pages/NoteDetailPage';
 import { NotesIndexPage } from './pages/NotesIndexPage';
 import { NotesStudioPage } from './pages/NotesStudioPage';
@@ -19,6 +20,11 @@ function RouteTitleSync() {
   useEffect(() => {
     if (pathname === '/') {
       document.title = `${fullName} — ${roleHeadline}`;
+      return;
+    }
+
+    if (pathname === '/work') {
+      document.title = `Work — ${fullName}`;
       return;
     }
 
@@ -77,12 +83,15 @@ export default function App() {
         <Route path="/notes/studio" element={<NotesStudioPage />} />
         <Route path="/notes/:slug" element={<NoteDetailPage />} />
 
+        {/* New standalone Home */}
+        <Route path="/" element={<HomePage />} />
+
         {/* Portfolio routes inside the main checkerboard / telemetry shell */}
         <Route
-          path="/"
+          path="/work"
           element={
             <Layout>
-              <HomePage />
+              <WorkPage />
             </Layout>
           }
         />

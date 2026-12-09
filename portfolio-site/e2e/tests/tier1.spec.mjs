@@ -15,7 +15,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
     const errors = attachErrorCollectors(page);
     const isDesktop = testInfo.project.name === 'desktop';
 
-    const homeRes = await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const homeRes = await page.goto('/work', { waitUntil: 'domcontentloaded' });
     expect(homeRes?.status()).toBe(200);
     await waitForFontsAndMain(page);
 
@@ -116,7 +116,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
 
     // Verify core routes render HTTP 200 with visible <main> & distinct headings
     const headings = new Set();
-    for (const route of ['/', '/projects', '/about', '/roadmap']) {
+    for (const route of ['/work', '/projects', '/about', '/roadmap']) {
       const res = await page.goto(route, { waitUntil: 'domcontentloaded' });
       expect(res?.status(), `Route ${route} should return 200`).toBe(200);
       await waitForFontsAndMain(page);
@@ -125,6 +125,13 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
       headings.add((await h1.innerText()).trim());
     }
     expect(headings.size).toBeGreaterThanOrEqual(3);
+
+    // Verify new standalone Home at / renders without site header/footer chrome
+    const rootRes = await page.goto('/', { waitUntil: 'domcontentloaded' });
+    expect(rootRes?.status(), 'Route / should return 200').toBe(200);
+    await waitForFontsAndMain(page);
+    await expect(page.locator('header, [data-site-chrome], footer')).toHaveCount(0);
+    await expect(page.locator('.home-root h1')).toContainText('Om M Doddamani');
     errors.assertClean();
   });
 
@@ -132,7 +139,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
     const errors = attachErrorCollectors(page);
     const isDesktop = testInfo.project.name === 'desktop';
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const audit = await page.evaluate(() => {
@@ -214,7 +221,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
     const errors = attachErrorCollectors(page);
     const isDesktop = testInfo.project.name === 'desktop';
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     // Hero checks
@@ -275,7 +282,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
 
   test('T1-04: interactive IDE explorer, repo switch, file click, Cmd/Ctrl+K search & Cmd/Ctrl+J terminal', async ({ page }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const ideSection = page.locator('main section, main [id]').filter({
@@ -345,7 +352,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
     const errors = attachErrorCollectors(page);
     const isDesktop = testInfo.project.name === 'desktop';
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     // Showcase 16:9 cards linking to /projects/:slug
@@ -399,7 +406,7 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
 
   test('T1-06: Learn more + dialog, scroll toast & footer email form', async ({ page }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const learnMoreBtn = page.locator('button[aria-haspopup="dialog"]').filter({ hasText: /learn more/i }).first();

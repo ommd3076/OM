@@ -13,7 +13,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop minimap workflow');
     const errors = attachErrorCollectors(page);
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const getMinimapTop = () =>
@@ -45,13 +45,14 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
 
-    // Navigate via header to /projects and back via brand home link
-    await page.locator('header a[href="/projects"]').first().click();
+    // Navigate to /projects and back to / via header brand link
+    await page.locator('a[href="/projects"]').first().click();
     await page.waitForURL(/\/projects/);
     await waitForFontsAndMain(page);
     await page.locator('header a[href="/"]').first().click();
     await page.waitForURL(/\/$/);
     await waitForFontsAndMain(page);
+    await expect(page.locator('header')).toHaveCount(0);
 
     errors.assertClean();
   });
@@ -60,7 +61,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     test.skip(testInfo.project.name !== 'mobile', 'Mobile drawer-to-desktop resize workflow');
     const errors = attachErrorCollectors(page);
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const menuBtn = page.locator('header button').filter({ hasText: /menu/i }).first();
@@ -85,7 +86,7 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
 
   test('T3-03: IDE repo switch + Cmd/Ctrl+K file search + Cmd/Ctrl+J terminal sync', async ({ page }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const ideSection = page.locator('main section, main [id]').filter({ hasText: /Constellation/i }).first();
@@ -138,9 +139,8 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     await page.waitForTimeout(250);
     await expect(page.locator('footer').first()).toBeVisible();
 
-    // Return home
-    await page.locator('header a[href="/"]').first().click();
-    await page.waitForURL(/\/$/);
+    // Return to /work
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     // Toggle ticket mode

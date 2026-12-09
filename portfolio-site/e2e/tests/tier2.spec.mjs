@@ -14,9 +14,12 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
     const errors = attachErrorCollectors(page, { allowNotFoundConsole: true });
     const firstSlug = await discoverFirstProjectSlug(page);
 
-    for (const route of ['/', '/projects', firstSlug, '/about', '/roadmap', '/nonexistent-route']) {
+    for (const route of ['/', '/work', '/projects', firstSlug, '/about', '/roadmap', '/nonexistent-route']) {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       await waitForFontsAndMain(page);
+      if (route === '/') {
+        await expect(page.locator('header')).toHaveCount(0);
+      }
       await assertZeroOverflow(page, `${testInfo.project.name} ${route}`);
     }
 
@@ -27,7 +30,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
     const errors = attachErrorCollectors(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const motionAudit = await page.evaluate(() => {
@@ -52,7 +55,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
 
   test('T2-03: footer email validation rejects invalid input & isolates honeypot', async ({ page }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const footer = page.locator('footer').first();
@@ -113,7 +116,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
 
   test('T2-05: keyboard-only navigation, [inert] tab skipping, FAQ & Escape dismissal', async ({ page }) => {
     const errors = attachErrorCollectors(page);
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     // Tab moves focus onto an interactive element inside the document
@@ -164,7 +167,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
     const errors = attachErrorCollectors(page);
     const isMobile = testInfo.project.name === 'mobile';
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const ideSection = page.locator('main section, main [id]').filter({ hasText: /Constellation/i }).first();
@@ -206,7 +209,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
     const errors = attachErrorCollectors(page);
     const isMobile = testInfo.project.name === 'mobile';
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     if (isMobile) {

@@ -86,8 +86,8 @@ export function SiteHeader({ isReducedMotion }: SiteHeaderProps) {
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
-    if (href.startsWith('/#') && location.pathname === '/') {
-      const targetId = href.slice(2);
+    if (href.startsWith('/work#') && location.pathname === '/work') {
+      const targetId = href.slice('/work#'.length);
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         targetEl.scrollIntoView({

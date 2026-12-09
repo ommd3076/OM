@@ -14,8 +14,8 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop recruiter & researcher scenario');
     const errors = attachErrorCollectors(page);
 
-    // 1. Scan Home hero, receipt, pillars, showcase
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    // 1. Scan Work hero, receipt, pillars, showcase
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
     await expect(page.locator('main h1').first()).toBeVisible();
     await expect(page.locator('main')).toContainText(/001/);
@@ -59,7 +59,7 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop developer IDE scenario');
     const errors = attachErrorCollectors(page);
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const ideSection = page.locator('main section, main [id]').filter({ hasText: /Constellation/i }).first();
@@ -104,9 +104,9 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     const errors = attachErrorCollectors(page);
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
-    await assertZeroOverflow(page, 'mobile audit /');
+    await assertZeroOverflow(page, 'mobile audit /work');
 
     // Navigate via mobile Menu drawer to /projects and /about
     const menuBtn = page.locator('header button').filter({ hasText: /menu/i }).first();
@@ -122,9 +122,8 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     await waitForFontsAndMain(page);
     await assertZeroOverflow(page, 'mobile audit /about');
 
-    // Back home -> test IDE mobile drawer, Ticket toggle, FAQ keyboard toggle, & modal Escape
-    await page.locator('header a[href="/"]').first().click();
-    await page.waitForURL(/\/$/);
+    // Back to /work -> test IDE mobile drawer, Ticket toggle, FAQ keyboard toggle, & modal Escape
+    await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
     const ideSection = page.locator('main section, main [id]').filter({ hasText: /Constellation/i }).first();
