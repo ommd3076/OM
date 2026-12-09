@@ -435,7 +435,6 @@ export const PORTFOLIO_DATA: PortfolioData = {
       { id: 'projects', label: 'Projects', href: '/work#showcase' },
       { id: 'focus', label: 'Focus', href: '/work#pricing', hasAccentDot: true },
       { id: 'qa', label: 'Q&A', href: '/work#faq' },
-      { id: 'about', label: 'About', href: '/about', isRoute: true },
     ],
     footerNavLinks: [
       { id: 'f-home', label: 'Home', href: '/', isRoute: true },

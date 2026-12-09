@@ -108,16 +108,18 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     await waitForFontsAndMain(page);
     await assertZeroOverflow(page, 'mobile audit /work');
 
-    // Navigate via mobile Menu drawer to /projects and /about
-    const menuBtn = page.locator('header button').filter({ hasText: /menu/i }).first();
+    // Navigate via mobile Sections drawer to /menu and audit /projects and /about
+    const menuBtn = page.locator('header button').filter({ hasText: /sections/i }).first();
     await menuBtn.click();
-    await page.locator('a[href="/projects"]:visible').first().click();
-    await page.waitForURL(/\/projects/);
+    await page.locator('#mobile-nav-drawer a[href="/menu"]:visible').first().click();
+    await page.waitForURL(/\/menu/);
+    await assertZeroOverflow(page, 'mobile audit /menu');
+
+    await page.goto('/projects', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
     await assertZeroOverflow(page, 'mobile audit /projects');
 
-    await menuBtn.click();
-    await page.locator('a[href="/about"]:visible').first().click();
+    await page.locator('footer a[href="/about"]').first().click();
     await page.waitForURL(/\/about/);
     await waitForFontsAndMain(page);
     await assertZeroOverflow(page, 'mobile audit /about');

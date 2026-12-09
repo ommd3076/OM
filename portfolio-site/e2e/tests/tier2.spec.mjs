@@ -224,7 +224,7 @@ test.describe('Tier 2 — Boundary, Negative & Accessibility', () => {
       expect(spread, `Mobile pillars should align vertically without stagger (spread=${spread})`).toBeLessThanOrEqual(8);
 
       // Mobile menu closes on Escape
-      const menuBtn = page.locator('header button').filter({ hasText: /menu/i }).first();
+      const menuBtn = page.locator('header button').filter({ hasText: /sections/i }).first();
       await menuBtn.click();
       await expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
       await page.keyboard.press('Escape');

@@ -104,13 +104,13 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
       });
       expect(minimapAfter).toBeGreaterThan(minimapBefore);
     } else {
-      const menuBtn = header.locator('button').filter({ hasText: /menu/i }).first();
+      const menuBtn = header.locator('button').filter({ hasText: /sections/i }).first();
       await expect(menuBtn).toBeVisible();
       await menuBtn.click();
       await expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator('a[href="/projects"]:visible').first()).toBeVisible();
-      await expect(page.locator('a[href="/about"]:visible').first()).toBeVisible();
-      await expect(page.locator('a[href="/roadmap"]:visible').first()).toBeVisible();
+      await expect(page.locator('#mobile-nav-drawer a[href="/work#features"]:visible').first()).toBeVisible();
+      await expect(page.locator('#mobile-nav-drawer a[href="/work#pricing"]:visible').first()).toBeVisible();
+      await expect(page.locator('#mobile-nav-drawer a[href="/menu"]:visible').first()).toBeVisible();
       await menuBtn.click();
     }
 

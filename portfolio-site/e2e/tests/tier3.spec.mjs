@@ -64,11 +64,13 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     await page.goto('/work', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
 
-    const menuBtn = page.locator('header button').filter({ hasText: /menu/i }).first();
+    const menuBtn = page.locator('header button').filter({ hasText: /sections/i }).first();
     await menuBtn.click();
     await expect(menuBtn).toHaveAttribute('aria-expanded', 'true');
 
-    await page.locator('a[href="/about"]:visible').first().click();
+    await page.locator('#mobile-nav-drawer a[href="/menu"]:visible').first().click();
+    await page.waitForURL(/\/menu/);
+    await page.locator('.menu-row').filter({ hasText: /about/i }).first().click();
     await page.waitForURL(/\/about/);
     await waitForFontsAndMain(page);
     await expect(page.locator('header')).toHaveCount(0);

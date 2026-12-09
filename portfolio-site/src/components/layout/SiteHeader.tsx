@@ -139,6 +139,14 @@ export function SiteHeader({ isReducedMotion }: SiteHeaderProps) {
                   <OdometerText text={item.label} />
                 </Link>
               ))}
+              <Link
+                to="/menu"
+                state={{ from: location.pathname }}
+                onClick={() => handleNavClick('/menu')}
+                className="inline-flex items-center gap-6 rounded-2 px-2 py-2 font-mono text-caption-10 uppercase text-ghost-grey transition-colors duration-150 hover:text-white motion-reduce:transition-none [[data-motion=reduce]_&]:transition-none"
+              >
+                <OdometerText text="Menu" />
+              </Link>
             </nav>
 
             <div className="flex items-center gap-8 lg:hidden">
@@ -150,7 +158,7 @@ export function SiteHeader({ isReducedMotion }: SiteHeaderProps) {
                 onClick={() => setMenuOpen((prev) => !prev)}
                 className="inline-flex items-center gap-8 rounded-2 px-6 py-2 font-mono text-caption-10 uppercase text-white"
               >
-                <span>Menu</span>
+                <span>Sections</span>
                 <span aria-hidden="true">{menuOpen ? '−' : '+'}</span>
               </button>
             </div>
@@ -194,24 +202,19 @@ export function SiteHeader({ isReducedMotion }: SiteHeaderProps) {
                     </span>
                   </Link>
                 ))}
-              </div>
-
-              <div className="mt-12 border-t border-white/10 pt-12">
-                <p className="mb-8 font-mono text-ui uppercase text-mid-grey">
-                  Routes
-                </p>
-                <div className="grid grid-cols-2 gap-8">
-                  {identity.footerNavLinks.map((routeLink) => (
-                    <Link
-                      key={routeLink.id}
-                      to={routeLink.href}
-                      onClick={() => handleNavClick(routeLink.href)}
-                      className="rounded-2 py-4 font-mono text-caption-10 uppercase text-ghost-grey hover:text-white"
-                    >
-                      {routeLink.label}
-                    </Link>
-                  ))}
-                </div>
+                <Link
+                  to="/menu"
+                  state={{ from: location.pathname }}
+                  onClick={() => handleNavClick('/menu')}
+                  className="flex items-center justify-between rounded-2 py-4 font-mono text-caption-10 uppercase text-ghost-grey hover:text-white"
+                >
+                  <span className="inline-flex items-center gap-8">
+                    <span>Menu</span>
+                  </span>
+                  <span className="text-mid-grey" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
               </div>
             </nav>
           )}
