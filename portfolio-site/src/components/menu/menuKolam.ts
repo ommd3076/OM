@@ -9,7 +9,7 @@ export interface SpreadLetterBox {
 }
 
 export interface KolamRowMetrics {
-  readonly rowIndex: 0 | 1 | 2 | 3;
+  readonly rowIndex: 0 | 1 | 2;
   readonly rowCenterY: number;
   readonly bandHeight: number;
   readonly wordCenterX: number;
@@ -588,106 +588,6 @@ function addAboutBraidNode(
 }
 
 /**
- * Row 4 (NOTES): 8 dots on a circle + 1 centre dot, {8/3} star with
- * smooth bowed petals and a surrounding 8-lobed loop opening into the strands.
- * Width ~ 2.52 * rx; height ~ 2.52 * ry.
- */
-function addNotesStarNode(
-  col: PointCollector,
-  cx: number,
-  cy: number,
-  targetW: number,
-  maxH: number,
-  loopGroup: number,
-  isEndNode: boolean,
-): void {
-  col.addDot(cx, cy);
-  const count = isEndNode ? 4 : 8;
-  const rx = targetW / 2.52;
-  const ry = Math.min(maxH / 2.52, rx * 1.3);
-
-  for (let k = 0; k < count; k++) {
-    const a = (k * Math.PI * 2) / count;
-    col.addDot(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry);
-  }
-
-  if (isEndNode) {
-    for (let k = 0; k < 4; k++) {
-      const a0 = (k * Math.PI) / 2;
-      const a1 = ((k + 1) * Math.PI) / 2;
-      const p0x = cx + Math.cos(a0) * (rx * 1.28);
-      const p0y = cy + Math.sin(a0) * (ry * 1.28);
-      const p1x = cx + Math.cos(a1) * (rx * 1.28);
-      const p1y = cy + Math.sin(a1) * (ry * 1.28);
-      const am = (a0 + a1) * 0.5;
-      col.addCubic(
-        p0x,
-        p0y,
-        cx + Math.cos(am) * (rx * 0.45),
-        cy + Math.sin(am) * (ry * 0.45),
-        cx + Math.cos(am) * (rx * 0.45),
-        cy + Math.sin(am) * (ry * 0.45),
-        p1x,
-        p1y,
-        loopGroup,
-        STRAND_STEP_PX,
-      );
-    }
-    return;
-  }
-
-  // {8/3} octagram star: smooth bowed cubic petals from vertex k to (k + 3) % 8
-  for (let k = 0; k < 8; k++) {
-    const next = (k + 3) % 8;
-    const a0 = (k * Math.PI * 2) / 8;
-    const a1 = (next * Math.PI * 2) / 8;
-    const aMid = a0 + (3 * Math.PI * 2) / 16;
-    const p0x = cx + Math.cos(a0) * (rx * 0.88);
-    const p0y = cy + Math.sin(a0) * (ry * 0.88);
-    const p1x = cx + Math.cos(a1) * (rx * 0.88);
-    const p1y = cy + Math.sin(a1) * (ry * 0.88);
-    const cX = cx + Math.cos(aMid) * (rx * 0.56);
-    const cY = cy + Math.sin(aMid) * (ry * 0.56);
-    col.addCubic(p0x, p0y, cX, cY, cX, cY, p1x, p1y, loopGroup, STRAND_STEP_PX);
-  }
-
-  // Surrounding 8-lobed sikku loop hugging outer dots & opening toward strands
-  const outerRx = rx * 1.26;
-  const outerRy = ry * 1.26;
-  const waistRx = rx * 0.72;
-  const waistRy = ry * 0.72;
-  for (let k = 0; k < 8; k++) {
-    const a0 = (k * Math.PI * 2) / 8;
-    const a1 = ((k + 1) * Math.PI * 2) / 8;
-    const aMid = (a0 + a1) * 0.5;
-    col.addCubic(
-      cx + Math.cos(a0) * outerRx,
-      cy + Math.sin(a0) * outerRy,
-      cx + Math.cos(a0 + 0.18) * outerRx,
-      cy + Math.sin(a0 + 0.18) * outerRy,
-      cx + Math.cos(aMid) * waistRx,
-      cy + Math.sin(aMid) * waistRy,
-      cx + Math.cos(aMid) * waistRx,
-      cy + Math.sin(aMid) * waistRy,
-      loopGroup,
-      STRAND_STEP_PX,
-    );
-    col.addCubic(
-      cx + Math.cos(aMid) * waistRx,
-      cy + Math.sin(aMid) * waistRy,
-      cx + Math.cos(aMid) * waistRx,
-      cy + Math.sin(aMid) * waistRy,
-      cx + Math.cos(a1 - 0.18) * outerRx,
-      cy + Math.sin(a1 - 0.18) * outerRy,
-      cx + Math.cos(a1) * outerRx,
-      cy + Math.sin(a1) * outerRy,
-      loopGroup,
-      STRAND_STEP_PX,
-    );
-  }
-}
-
-/**
  * Pure geometry builder for one row's sikku kolam from measured spread letter boxes.
  */
 export function buildRowKolam(metrics: KolamRowMetrics): KolamGeometry {
@@ -728,10 +628,8 @@ export function buildRowKolam(metrics: KolamRowMetrics): KolamGeometry {
       addHomeDiamondNode(col, node.x, cy, node.targetW, node.maxH, loopGroup, node.isEnd);
     } else if (metrics.rowIndex === 1) {
       addWorkInterlacedNode(col, node.x, cy, node.targetW, node.maxH, loopGroup, node.isEnd);
-    } else if (metrics.rowIndex === 2) {
-      addAboutBraidNode(col, node.x, cy, node.targetW, node.maxH, loopGroup, node.isEnd);
     } else {
-      addNotesStarNode(col, node.x, cy, node.targetW, node.maxH, loopGroup, node.isEnd);
+      addAboutBraidNode(col, node.x, cy, node.targetW, node.maxH, loopGroup, node.isEnd);
     }
   });
 

@@ -6,9 +6,6 @@ import { AboutPage } from './pages/AboutPage';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { WorkPage } from './pages/WorkPage';
-import { NoteDetailPage } from './pages/NoteDetailPage';
-import { NotesIndexPage } from './pages/NotesIndexPage';
-import { NotesStudioPage } from './pages/NotesStudioPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -58,21 +55,6 @@ function RouteTitleSync() {
       return;
     }
 
-    if (pathname === '/notes') {
-      document.title = `Notes — ${fullName}`;
-      return;
-    }
-
-    if (pathname === '/notes/studio') {
-      document.title = `Notes Studio — ${fullName}`;
-      return;
-    }
-
-    if (pathname.startsWith('/notes/')) {
-      document.title = `Notes — ${fullName}`;
-      return;
-    }
-
     document.title = `404 — ${fullName}`;
   }, [pathname, fullName, roleHeadline]);
 
@@ -84,11 +66,6 @@ export default function App() {
     <>
       <RouteTitleSync />
       <Routes>
-        {/* Completely isolated Ellipsus-inspired Notes blog universe */}
-        <Route path="/notes" element={<NotesIndexPage />} />
-        <Route path="/notes/studio" element={<NotesStudioPage />} />
-        <Route path="/notes/:slug" element={<NoteDetailPage />} />
-
         {/* New standalone Home and Menu */}
         <Route path="/" element={<HomePage />} />
         <Route path="/menu" element={<MenuPage />} />
@@ -118,14 +95,7 @@ export default function App() {
             </Layout>
           }
         />
-        <Route
-          path="/about"
-          element={
-            <Layout>
-              <AboutPage />
-            </Layout>
-          }
-        />
+        <Route path="/about" element={<AboutPage />} />
         <Route
           path="/roadmap"
           element={

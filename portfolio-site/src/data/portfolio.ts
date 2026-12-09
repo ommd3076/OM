@@ -436,12 +436,10 @@ export const PORTFOLIO_DATA: PortfolioData = {
       { id: 'focus', label: 'Focus', href: '/work#pricing', hasAccentDot: true },
       { id: 'qa', label: 'Q&A', href: '/work#faq' },
       { id: 'about', label: 'About', href: '/about', isRoute: true },
-      { id: 'notes', label: 'Notes', href: '/notes', isRoute: true },
     ],
     footerNavLinks: [
       { id: 'f-home', label: 'Home', href: '/', isRoute: true },
       { id: 'f-projects', label: 'Projects', href: '/projects', isRoute: true },
-      { id: 'f-notes', label: 'Notes', href: '/notes', isRoute: true },
       { id: 'f-about', label: 'About', href: '/about', isRoute: true },
       { id: 'f-roadmap', label: 'Roadmap', href: '/roadmap', isRoute: true },
       { id: 'f-faq', label: 'Q&A', href: '/work#faq' },

@@ -1,9 +1,8 @@
-// Mohanam raga notes (Sa, Ri2, Ga3, Pa) in Hz for HOME, WORK, ABOUT, NOTES
-export const MENU_RAGA_FREQUENCIES: readonly [number, number, number, number] = [
+// Mohanam raga notes (Sa, Ri2, Ga3) in Hz for HOME, WORK, ABOUT
+export const MENU_RAGA_FREQUENCIES: readonly [number, number, number] = [
   261.63,
   294.33,
   327.03,
-  392.44,
 ];
 
 let sharedAudioCtx: AudioContext | null = null;
@@ -33,7 +32,7 @@ export function unlockMenuAudio(): void {
 }
 
 /**
- * Play one soft plucked Mohanam raga tone for rowIndex (0..3).
+ * Play one soft plucked Mohanam raga tone for rowIndex (0..2).
  * Caller must pass soundEnabled === true; never plays on its own.
  */
 export function playMenuRowTone(rowIndex: number, soundEnabled: boolean): void {

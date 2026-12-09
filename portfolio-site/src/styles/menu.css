@@ -58,7 +58,6 @@
   height: 28px;
   padding: 0 0 6px;
   border: 0;
-  border-bottom: 1px solid var(--menu-cue-rule);
   background: transparent;
   color: var(--menu-fg-70);
   cursor: pointer;
@@ -202,7 +201,7 @@
 .menu-row {
   position: relative;
   height: var(--menu-band-h, 68px);
-  margin-bottom: 20px;
+  margin-bottom: clamp(28px, 4.5vh, 48px);
 }
 
 .menu-row:last-child {

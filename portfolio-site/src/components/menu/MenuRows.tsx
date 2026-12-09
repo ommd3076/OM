@@ -21,12 +21,11 @@ export const MENU_ROWS: readonly MenuRowItem[] = [
   { id: 'home', word: 'HOME', ariaLabel: 'Home', href: '/', number: '(01)' },
   { id: 'work', word: 'WORK', ariaLabel: 'Work', href: '/work', number: '(02)' },
   { id: 'about', word: 'ABOUT', ariaLabel: 'About', href: '/about', number: '(03)' },
-  { id: 'notes', word: 'NOTES', ariaLabel: 'Notes', href: '/notes', number: '(04)' },
 ];
 
 const GHOST_OPACITIES = [0.32, 0.25, 0.18, 0.12, 0.06] as const;
 const GHOST_INDICES = [1, 2, 3, 4, 5] as const;
-const ALL_MENU_CAPS = 'HOMEWORKABUTNS';
+const ALL_MENU_CAPS = 'HOMEWORKABUT';
 
 export interface MenuRowsProps {
   activeRow: number | null;
@@ -240,7 +239,7 @@ export function MenuRows({
         (letterBoxes[0]?.left ?? restLeft);
 
       nextMetrics.push({
-        rowIndex: r as 0 | 1 | 2 | 3,
+        rowIndex: r as 0 | 1 | 2,
         rowCenterY,
         bandHeight: rowRect.height,
         wordCenterX,

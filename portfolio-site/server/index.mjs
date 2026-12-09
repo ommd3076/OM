@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { handleNotesApi } from './notes-api.mjs';
 
 const DIST_DIR = path.join(process.cwd(), 'dist');
 const PORT = Number.parseInt(process.env.PORT || '4173', 10);
@@ -19,10 +18,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
-const server = http.createServer(async (req, res) => {
-  const handled = await handleNotesApi(req, res);
-  if (handled) return;
-
+const server = http.createServer((req, res) => {
   const urlObj = new URL(req.url || '/', `http://${HOST}:${PORT}`);
   const reqPath = decodeURIComponent(urlObj.pathname);
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');

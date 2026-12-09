@@ -28,13 +28,13 @@ test.describe('Tier 4 — Real-World Visitor Journeys', () => {
     await waitForFontsAndMain(page);
     await expect(page.locator('main h1').first()).toBeVisible();
 
-    // 3. Read /about (Cerenetics, VVCE, PRISM, IEEE AIEI)
+    // 3. Read /about (Cerenetics, VVCE, ICIDTSM, IEEE AIEI)
     await page.goto('/about', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);
     const aboutText = await page.locator('main').innerText();
     expect(aboutText).toMatch(/Cerenetics/i);
     expect(aboutText).toMatch(/Vidyavardhaka|VVCE/i);
-    expect(aboutText).toMatch(/PRISM/i);
+    expect(aboutText).toMatch(/ICIDTSM/i);
     expect(aboutText).toMatch(/IEEE\s*AIEI/i);
 
     // 4. Inspect /roadmap Kanban

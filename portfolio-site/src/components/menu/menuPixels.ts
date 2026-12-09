@@ -1,7 +1,7 @@
 import { buildRowKolam, type KolamRowMetrics } from './menuKolam';
 
 const PIXELS_PER_ROW = 2400;
-const ROW_COUNT = 4;
+const ROW_COUNT = 3;
 const TOTAL_PIXELS = PIXELS_PER_ROW * ROW_COUNT;
 
 const ROW_PHASES = [0.0, 1.7, 3.1, 4.4] as const;

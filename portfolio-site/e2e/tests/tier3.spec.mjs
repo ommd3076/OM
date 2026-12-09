@@ -71,15 +71,16 @@ test.describe('Tier 3 — Cross-Feature Pairwise Workflows', () => {
     await page.locator('a[href="/about"]:visible').first().click();
     await page.waitForURL(/\/about/);
     await waitForFontsAndMain(page);
-    await expect(menuBtn).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('header')).toHaveCount(0);
+    await expect(page.locator('main h1')).toContainText('Om M Doddamani');
 
     // Resize to desktop 1440x900
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.waitForTimeout(150);
     await assertZeroOverflow(page, 'resized 390->1440 on /about');
 
-    const visibleNavLinks = await page.locator('header a[href]:visible').count();
-    expect(visibleNavLinks).toBeGreaterThanOrEqual(5);
+    await expect(page.locator('header')).toHaveCount(0);
+    await expect(page.locator('a[href="/menu"]:visible')).toBeVisible();
 
     errors.assertClean();
   });

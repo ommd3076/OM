@@ -214,12 +214,6 @@ export function ShowcaseSection() {
           <p className="font-mono text-ui uppercase text-mid-grey">
             FIELD NOTES & BLOG
           </p>
-          <Link
-            to="/notes"
-            className="font-mono text-ui uppercase text-ghost-grey underline decoration-white/25 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white"
-          >
-            Read all notes →
-          </Link>
         </div>
 
         <div
