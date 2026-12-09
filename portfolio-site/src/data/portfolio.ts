@@ -354,7 +354,7 @@ export const TODO_FIELDS: TodoRegistry = {
     id: 'prismCitation',
     fieldPath: 'TODO_FIELDS.prismCitation',
     label: 'PRISM Offline AI Paper Citation & Venue',
-    reason: 'Accepted for conference presentation; formal venue name, dates, author order, and citation URL require confirmation.',
+    reason: 'Formal venue name, dates, author order, and citation URL require confirmation.',
     status: 'TODO',
     safeDefault: { venue: null, dates: null, authorOrder: null, citationUrl: null },
     value: { venue: null, dates: null, authorOrder: null, citationUrl: null },
@@ -528,7 +528,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       {
         code: '05 / RESEARCH',
         label: 'PRISM & IEEE AIEI',
-        detail: 'Offline AI research (accepted) and Deep RL for game systems (presented at IEEE AIEI).',
+        detail: 'Offline AI research and Deep RL for game systems (presented at IEEE AIEI).',
       },
     ],
   },
@@ -589,7 +589,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         title: 'RESEARCH & FIELD NOTES',
         summaryTag: 'OUTPUTS',
         rows: [
-          { label: 'Offline AI paper', artifact: 'PRISM (Accepted)' },
+          { label: 'Offline AI paper', artifact: 'PRISM' },
           { label: 'Game systems DRL', artifact: 'IEEE AIEI' },
           { label: 'Applied AI & lessons', artifact: 'Cerenetics + EVA' },
         ],
@@ -1346,7 +1346,7 @@ export async function handleSyncRequest(request: Request, env: Env, vaultId: str
       quote:
         '“Across 8,921 HYG stars in Costellar and offline inference in PRISM, the standard stays constant: verify every transition step, state clearly what is not yet proven, and ship clean code.”',
       author: 'COSTELLAR & PRISM',
-      role: '74 / 74 AUTOMATA TESTS · ACCEPTED OFFLINE AI PAPER',
+      role: '74 / 74 AUTOMATA TESTS · OFFLINE AI RESEARCH',
       monogram: 'CP',
       seed: 'note-costellar-prism',
     },
@@ -1381,7 +1381,7 @@ export async function handleSyncRequest(request: Request, env: Env, vaultId: str
         metricCaption: 'Year CSE · VVCE Mysuru',
         rows: [
           { index: '01', label: 'Focus Areas', value: 'Hybrid AI, QML & optimization' },
-          { index: '02', label: 'Offline AI', value: 'PRISM (accepted for presentation)' },
+          { index: '02', label: 'Offline AI', value: 'PRISM (Offline AI research)' },
           { index: '03', label: 'Game Systems', value: 'Deep RL presented at IEEE AIEI' },
           { index: '04', label: 'Formal Systems', value: 'Automata & orbital propagation' },
           { index: '05', label: 'Pedagogy', value: 'First-principles math explainers' },
@@ -1450,7 +1450,7 @@ export async function handleSyncRequest(request: Request, env: Env, vaultId: str
         index: 'Q.009',
         question: 'Where are the formal citations for PRISM and your IEEE AIEI paper?',
         answer:
-          'PRISM (Offline AI research) has been accepted for conference presentation, and my Deep Reinforcement Learning work for game systems was presented at IEEE AIEI. Exact venue metadata, dates, and proceedings links are tracked in TODO_FIELDS rather than guessed.',
+          'My Deep Reinforcement Learning work for game systems was presented at IEEE AIEI. Exact venue metadata, dates, and proceedings links are tracked in TODO_FIELDS rather than guessed.',
       },
       {
         index: 'Q.010',
@@ -1836,7 +1836,7 @@ export const DEFAULT_LABELS = {
           'Alongside open-source software, I have worked on two research tracks with explicit citation tracking so unconfirmed publication details are never guessed:',
         ],
         bullets: [
-          'PRISM (Offline AI): Accepted for conference presentation. Formal venue name, dates, author order, and citation URL are marked pending verification in TODO_FIELDS.prismCitation.',
+          'PRISM (Offline AI research).',
           'Deep Reinforcement Learning for Game Systems: Presented at IEEE AIEI. Exact paper title, year, and proceedings link are marked pending verification in TODO_FIELDS.ieeeAieiPaper.',
         ],
       },

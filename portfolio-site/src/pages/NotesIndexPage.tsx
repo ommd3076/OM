@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MenuPill } from '../components/menu/MenuPill';
 import {
   NotebookStackSketch,
   PaperWaveEdge,
@@ -273,6 +274,10 @@ export function NotesIndexPage() {
           )}
         </div>
       </section>
+
+      <div className="bg-[#020203] px-20 pt-64 pb-16 lg:px-48">
+        <MenuPill withBackdrop />
+      </div>
     </NotesShell>
   );
 }

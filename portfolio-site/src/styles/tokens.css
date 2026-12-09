@@ -13,6 +13,7 @@
   /* Typography */
   --font-sans: "Geist Variable", "GeistSans Fallback", ui-sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-display-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   /* 1px Base Spacing Scale */

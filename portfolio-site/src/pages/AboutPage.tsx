@@ -1,3 +1,4 @@
+import { MenuPill } from '../components/menu/MenuPill';
 import { AsciiCanvas } from '../components/ui/AsciiCanvas';
 import { ArrowUpRightIcon } from '../components/ui/Icons';
 import { SplitPillButton } from '../components/ui/SplitPillButton';
@@ -102,6 +103,8 @@ export function AboutPage() {
             </a>
           </div>
         </div>
+
+        <MenuPill withBackdrop className="mt-64" />
       </div>
     </section>
   );

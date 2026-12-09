@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { MenuPill } from '../components/menu/MenuPill';
 import {
   ArticleHeaderLineArt,
   PaperWaveEdge,
@@ -359,6 +360,10 @@ export function NoteDetailPage() {
             </div>
           </div>
         </section>
+
+        <div className="bg-[#020203] px-20 pt-64 pb-16 lg:px-48">
+          <MenuPill withBackdrop />
+        </div>
       </article>
     </NotesShell>
   );

@@ -142,13 +142,56 @@ Instead of matching toy strings, Costellar compiles star-pattern queries through
 
 ### Carrying the habit into AI systems
 
-Whether presenting **Deep Reinforcement Learning for game systems** at IEEE AIEI or designing **PRISM** for constrained offline AI inference (accepted for conference presentation), the principle transfers cleanly:
+Whether presenting **Deep Reinforcement Learning for game systems** at IEEE AIEI or designing **PRISM** for constrained offline AI inference, the principle transfers cleanly:
 
 - Keep state transitions deterministic wherever possible.
 - Measure failure modes explicitly rather than hiding behind averages.
 - Separate draft exploration from published claims until the evidence holds.`,
   },
 ];
+
+const PRISM_ACCEPTED_FRAGMENT = ' (accepted for conference presentation)';
+
+function fixSeededPrismClaim(db) {
+  const stmt = db.prepare(`
+    UPDATE notes
+    SET
+      draft_title = REPLACE(draft_title, ?, ''),
+      draft_excerpt = REPLACE(draft_excerpt, ?, ''),
+      draft_body = REPLACE(draft_body, ?, ''),
+      published_title = CASE
+        WHEN published_title IS NOT NULL THEN REPLACE(published_title, ?, '')
+        ELSE NULL
+      END,
+      published_excerpt = CASE
+        WHEN published_excerpt IS NOT NULL THEN REPLACE(published_excerpt, ?, '')
+        ELSE NULL
+      END,
+      published_body = CASE
+        WHEN published_body IS NOT NULL THEN REPLACE(published_body, ?, '')
+        ELSE NULL
+      END
+    WHERE draft_title LIKE '%(accepted for conference presentation)%'
+       OR draft_excerpt LIKE '%(accepted for conference presentation)%'
+       OR draft_body LIKE '%(accepted for conference presentation)%'
+       OR published_title LIKE '%(accepted for conference presentation)%'
+       OR published_excerpt LIKE '%(accepted for conference presentation)%'
+       OR published_body LIKE '%(accepted for conference presentation)%'
+  `);
+  const info = stmt.run(
+    PRISM_ACCEPTED_FRAGMENT,
+    PRISM_ACCEPTED_FRAGMENT,
+    PRISM_ACCEPTED_FRAGMENT,
+    PRISM_ACCEPTED_FRAGMENT,
+    PRISM_ACCEPTED_FRAGMENT,
+    PRISM_ACCEPTED_FRAGMENT,
+  );
+  if ((info?.changes ?? 0) > 0) {
+    console.info(
+      `[notes-api] Removed unconfirmed PRISM acceptance fragment from ${info.changes} note row(s).`,
+    );
+  }
+}
 
 let cachedCtx = null;
 
@@ -213,6 +256,8 @@ function getContext() {
     }
     fs.writeFileSync(seedMarker, new Date().toISOString());
   }
+
+  fixSeededPrismClaim(db);
 
   const auth = ensureAuthConfig(dataDir);
   cachedCtx = { dataDir, db, auth };

@@ -1,0 +1,610 @@
+@import "@fontsource/instrument-serif/400.css";
+
+:root {
+  --menu-bg: #000000;
+  --menu-fg: #f0ede8;
+  --menu-fg-70: rgba(240, 237, 232, 0.7);
+  --menu-rule: rgba(240, 237, 232, 0.13);
+  --menu-cue-rule: rgba(240, 237, 232, 0.35);
+  --menu-pill-fill: rgba(187, 194, 204, 0.055);
+  --menu-pill-border: rgba(229, 227, 222, 0.32);
+  --menu-pill-shadow: rgba(0, 0, 0, 0.68);
+  --menu-pill-inner: rgba(255, 255, 255, 0.15);
+  --menu-pill-sheen: rgba(255, 255, 255, 0.06);
+  --menu-pill-sheen-zero: rgba(255, 255, 255, 0);
+  --menu-backdrop-core: rgba(119, 122, 128, 0.16);
+  --menu-backdrop-mid: rgba(23, 25, 29, 0.072);
+  --menu-backdrop-edge: rgba(0, 0, 0, 0);
+  --menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --menu-ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Smoked Glass Menu Pill & Home Optical Backdrop / Scroll Cue
+   ========================================================================== */
+
+.menu-pill-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.menu-pill-backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(920px, 100vw);
+  height: 390px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    var(--menu-backdrop-core) 0%,
+    var(--menu-backdrop-mid) 45%,
+    var(--menu-backdrop-edge) 70%
+  );
+  z-index: 0;
+}
+
+.menu-scroll-cue {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 108px;
+  height: 28px;
+  padding: 0 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--menu-cue-rule);
+  background: transparent;
+  color: var(--menu-fg-70);
+  cursor: pointer;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 400ms;
+  transition-timing-function: var(--menu-ease-out);
+}
+
+.menu-scroll-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+.menu-scroll-cue[data-visible="true"] {
+  opacity: 1;
+}
+
+.menu-scroll-cue:focus-visible {
+  outline: 1px solid var(--menu-fg);
+  outline-offset: 6px;
+}
+
+.menu-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(740px, calc(100% - 48px));
+  height: 112px;
+  border-radius: 9999px;
+  background-color: var(--menu-pill-fill);
+  border: 1.2px solid var(--menu-pill-border);
+  box-shadow:
+    0 32px 72px var(--menu-pill-shadow),
+    inset 0 1px 2px var(--menu-pill-inner);
+  color: var(--menu-fg);
+  font-family: var(--font-display-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: 0;
+  text-decoration: none;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: transform;
+  transition-duration: 120ms;
+  transition-timing-function: var(--menu-ease-out);
+}
+
+@media (min-width: 640px) {
+  .menu-pill {
+    height: 172px;
+    font-size: 54px;
+    line-height: 62px;
+  }
+}
+
+.menu-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    var(--menu-pill-sheen-zero) 18%,
+    var(--menu-pill-sheen) 50%,
+    var(--menu-pill-sheen-zero) 82%
+  );
+  opacity: 0;
+  transform: translateX(-35%);
+  transition-property: transform, opacity;
+  transition-duration: 600ms, 600ms;
+  transition-timing-function: var(--menu-ease-out);
+}
+
+@media (hover: hover) {
+  .menu-pill:hover::before {
+    opacity: 1;
+    transform: translateX(35%);
+  }
+}
+
+.menu-pill:active {
+  transform: scale(0.985);
+}
+
+.menu-pill:focus-visible {
+  outline: 1px solid var(--menu-fg);
+  outline-offset: 6px;
+}
+
+.menu-pill-label {
+  position: relative;
+  z-index: 1;
+  color: var(--menu-fg);
+}
+
+/* ==========================================================================
+   Full-Viewport /menu Page
+   ========================================================================== */
+
+.menu-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--menu-bg);
+  color: var(--menu-fg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.menu-canvas[data-pixels-off="true"] {
+  display: none;
+}
+
+.menu-nav {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.menu-row {
+  position: relative;
+  height: var(--menu-band-h, 68px);
+  margin-bottom: 20px;
+}
+
+.menu-row:last-child {
+  margin-bottom: 0;
+}
+
+.menu-rule {
+  position: absolute;
+  left: 27px;
+  right: 27px;
+  height: 1px;
+  background-color: var(--menu-rule);
+  pointer-events: none;
+  transform-origin: center;
+  transform: scaleX(1);
+}
+
+.menu-rule-top {
+  top: 0;
+}
+
+.menu-rule-bottom {
+  bottom: -1px;
+}
+
+.menu-root[data-entering="true"] .menu-rule {
+  transform: scaleX(0);
+  animation: menuRuleExpand 600ms var(--menu-ease) 500ms forwards;
+}
+
+@keyframes menuRuleExpand {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.menu-row-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--menu-fg);
+  font-family: var(--font-display-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(56px, min(7vw, 15vh), 120px);
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-row-link:focus-visible {
+  outline: 1px solid var(--menu-fg);
+  outline-offset: -2px;
+}
+
+.menu-word-clip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 28px;
+  overflow: visible;
+  transition-property: opacity;
+  transition-duration: 340ms;
+  transition-timing-function: var(--menu-ease);
+}
+
+.menu-root[data-exiting="true"] .menu-word-clip {
+  opacity: 0;
+}
+
+.menu-root[data-entering="true"] .menu-word-clip {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(40%);
+  animation: menuWordRise 540ms var(--menu-ease) var(--row-enter-delay, 380ms) forwards;
+}
+
+@keyframes menuWordRise {
+  0% {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(40%);
+  }
+  100% {
+    clip-path: inset(-10% -40% -10% -40%);
+    transform: translateY(0);
+  }
+}
+
+.menu-word {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  transform: translateY(var(--menu-word-shift, 0px));
+}
+
+.menu-letter-slot {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-letter {
+  display: inline-block;
+  color: var(--menu-fg);
+  transition-property: transform;
+  transition-duration: 900ms;
+  transition-timing-function: var(--menu-ease);
+}
+
+.menu-root[data-exiting="true"] .menu-letter {
+  transition-duration: 340ms;
+}
+
+.menu-letter[data-moving="true"] {
+  will-change: transform;
+}
+
+.menu-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  color: var(--menu-fg);
+  transition-property: transform, opacity;
+  transition-duration: 900ms, 520ms;
+  transition-timing-function: var(--menu-ease), var(--menu-ease-out);
+}
+
+.menu-root[data-exiting="true"] .menu-ghost {
+  opacity: 0 !important;
+  transition-duration: 300ms, 220ms;
+}
+
+.menu-num {
+  position: absolute;
+  right: calc(100% + 0.32em);
+  top: clamp(8.5px, min(1.05vw, 2.25vh), 18px);
+  font-family: var(--font-display-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--menu-fg);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Rails & Footer Chrome (z: 2)
+   ========================================================================== */
+
+.menu-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+}
+
+.menu-root[data-entering="true"] .menu-chrome {
+  opacity: 0;
+  animation: menuChromeFade 280ms var(--menu-ease-out) 860ms forwards;
+}
+
+@keyframes menuChromeFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.menu-mono-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--menu-fg);
+}
+
+.menu-rail-item {
+  pointer-events: auto;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--menu-fg);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-rail-item:focus-visible {
+  outline: 1px solid var(--menu-fg);
+  outline-offset: 6px;
+}
+
+/* Desktop vertical edge rails */
+.menu-rails-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .menu-rails-desktop {
+    display: block;
+  }
+
+  .menu-rail-left-top {
+    position: fixed;
+    left: 24px;
+    top: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .menu-rail-left-bottom {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    pointer-events: none;
+  }
+
+  .menu-rail-right-top {
+    position: fixed;
+    right: 24px;
+    top: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .menu-rail-right-mid {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+
+  .menu-rail-right-bottom {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
+
+/* Mobile top & bottom bars */
+.menu-rails-mobile-top {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-rails-mobile-bottom {
+  position: fixed;
+  bottom: 44px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-mobile-edu {
+  max-width: 55%;
+  white-space: normal;
+  pointer-events: none;
+}
+
+.menu-mobile-toggles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .menu-rails-mobile-top,
+  .menu-rails-mobile-bottom {
+    display: none;
+  }
+}
+
+/* Toggle ON / OFF with pixel circle around active value */
+.menu-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.menu-toggle-opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 6px;
+  padding-block: 4px;
+}
+
+.menu-pixel-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Footer links at 10%, 50%, 89% */
+.menu-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .menu-footer {
+    bottom: 24px;
+  }
+}
+
+.menu-footer-link {
+  position: absolute;
+  bottom: 0;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.menu-footer-link-1 {
+  left: 10%;
+}
+
+.menu-footer-link-2 {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.menu-footer-link-3 {
+  left: 89%;
+  transform: translateX(-100%);
+}
+
+@media (min-width: 768px) {
+  .menu-footer-link-3 {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Fallbacks
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-scroll-cue {
+    transition: none;
+  }
+
+  .menu-pill {
+    transition: none;
+  }
+
+  .menu-pill::before {
+    display: none;
+  }
+
+  .menu-pill:active {
+    transform: none;
+  }
+
+  .menu-root[data-entering="true"] .menu-rule,
+  .menu-root[data-entering="true"] .menu-word-clip,
+  .menu-root[data-entering="true"] .menu-chrome {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .menu-word-clip,
+  .menu-letter,
+  .menu-ghost {
+    transition: none;
+  }
+}
