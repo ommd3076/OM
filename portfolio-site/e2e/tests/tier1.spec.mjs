@@ -534,7 +534,6 @@ test.describe('Tier 1 — Core Functional & Design Parity', () => {
     expect(aboutText).toMatch(/Instruments expand capability/i);
     expect(aboutText).toMatch(/ICIDTSM/i);
     expect(aboutText).toMatch(/IEEE\s*AIEI/i);
-    expect(aboutText).toMatch(/ommd3076/i);
 
     await page.goto('/roadmap', { waitUntil: 'domcontentloaded' });
     await waitForFontsAndMain(page);

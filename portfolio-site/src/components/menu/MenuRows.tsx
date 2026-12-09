@@ -6,8 +6,11 @@ import {
   useState,
   type MouseEvent,
 } from 'react';
-import type { KolamRowMetrics, SpreadLetterBox } from './menuKolam';
-import type { RowGlyphPaintInfo } from './menuPixels';
+import type {
+  KolamRowMetrics,
+  RowGlyphPaintInfo,
+  SpreadLetterBox,
+} from './menuPixels';
 
 export interface MenuRowItem {
   readonly id: string;

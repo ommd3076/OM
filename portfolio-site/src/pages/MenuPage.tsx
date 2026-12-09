@@ -8,9 +8,9 @@ import {
 } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { PORTFOLIO_DATA } from '../data/portfolio';
-import { type KolamRowMetrics } from '../components/menu/menuKolam';
 import {
   MenuPixelEngine,
+  type KolamRowMetrics,
   type RowGlyphPaintInfo,
 } from '../components/menu/menuPixels';
 import {
@@ -131,7 +131,8 @@ export function MenuPage() {
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(() =>
     typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.documentElement.getAttribute('data-motion') === 'reduce'
       : false,
   );
   const [soundOn, setSoundOn] = useState<boolean>(() => getSoundPref());
@@ -144,17 +145,28 @@ export function MenuPage() {
   const engineRef = useRef<MenuPixelEngine | null>(null);
   const navTimerRef = useRef<number | null>(null);
 
-  // Listen to OS reduced motion preference
+  // Listen to OS reduced motion preference and html[data-motion="reduce"]
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e: MediaQueryListEvent) => {
-      setReducedMotion(e.matches);
-      if (e.matches) setEntering(false);
-      engineRef.current?.setReducedMotion(e.matches);
+    const sync = () => {
+      const next =
+        media.matches ||
+        document.documentElement.getAttribute('data-motion') === 'reduce';
+      setReducedMotion(next);
+      if (next) setEntering(false);
+      engineRef.current?.setReducedMotion(next);
     };
-    setReducedMotion(media.matches);
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
+    sync();
+    media.addEventListener('change', sync);
+    const attrObserver = new MutationObserver(sync);
+    attrObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-motion'],
+    });
+    return () => {
+      media.removeEventListener('change', sync);
+      attrObserver.disconnect();
+    };
   }, []);
 
   // End entrance flag cleanly after 1150 ms
@@ -280,9 +292,10 @@ export function MenuPage() {
         window.matchMedia('(pointer: coarse)').matches;
 
       if (isMobileTap) {
-        // Mobile tap: spread and weave the row, then navigate after ~450 ms
+        // Mobile tap: spread and burst row squares, then navigate after ~450 ms
         setActiveRow(rowIndex);
         engineRef.current?.setRowHover(rowIndex, true);
+        engineRef.current?.burst(rowIndex);
         if (soundOn) {
           playMenuRowTone(rowIndex, true);
         }
@@ -290,12 +303,13 @@ export function MenuPage() {
           navigate(href);
         }, 450);
       } else {
-        // Desktop exit: reverse spread (<= 400ms) and fade words out, then navigate
+        // Desktop exit: outward burst (<= 350ms), reverse spread, fade words out, then navigate
         setExitingRow(rowIndex);
         setActiveRow(null);
-        for (let r = 0; r < 4; r++) {
+        for (let r = 0; r < 3; r++) {
           engineRef.current?.setRowHover(r, false);
         }
+        engineRef.current?.burst(rowIndex);
         navTimerRef.current = window.setTimeout(() => {
           navigate(href);
         }, 360);
