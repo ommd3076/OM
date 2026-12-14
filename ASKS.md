@@ -36,3 +36,10 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - Study the links in refs/links.txt frame by frame: DONE (docs/new-build/REFERENCE-STUDY.md).
 - Build the new portfolio with AGY in the browser, Haiku agents only (max 2, prefer 1): IN PROGRESS (docs/new-build/PLAN.md, tickets N1 to N7).
 - Workbench variation: do not touch (it lives in the backup tag).
+
+## 2026-12-14 build status (new single page)
+- Done: N1 foundation, N2 hero sphere + opening helix, N3 spiral clock + arc + ink reveal, N4 pill carousel + drum, N5 capsules + bento + footer helix + rail, N7 QA. Each checked live: 16.7 ms/frame, no sideways scroll at 390 (scrollWidth 390), 1536x864 and 1536x690 screenshots, one h1, lang en, canvases aria-hidden. typecheck passes.
+- Not checked live: reduced-motion emulation (code paths exist), keyboard focus ring walk-through, opening skip by click.
+- Small carry: clock tracer moves by arc length, not by clock angle; numerals 5 and 8 sit close to the centre.
+- Waiting on owner: "Eight public repositories" heading vs five projects shown (QUESTIONS.md).
+- Workbench: not touched. Old work page is in github.com/ommd3076/cerenetics-work-page (private).

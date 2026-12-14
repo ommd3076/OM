@@ -298,3 +298,17 @@
   filter: none;
   transition: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .work-pills-track,
+  .work-pill-card {
+    transition: none;
+  }
+
+  .drum-anim-down,
+  .drum-anim-up,
+  .drum-pill-anim-down,
+  .drum-pill-anim-up {
+    animation: none;
+  }
+}

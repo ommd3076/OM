@@ -57,6 +57,7 @@ export default function SpiralClock() {
 
     const numX = new Float32Array(12);
     const numY = new Float32Array(12);
+    const angleToArc = new Float32Array(720);
     let numeralFontSize = 22;
     let eyeX = 220;
     let eyeY = 280;
@@ -223,9 +224,40 @@ export default function SpiralClock() {
           }
         }
 
-        const pull = Math.max(22, (bestT > 0 ? bestT : 60) - 18);
+        const minPull = i === 5 || i === 8 ? 40 : 22;
+        const pull = Math.max(minPull, (bestT > 0 ? bestT : 60) - 18);
         numX[i] = eyeX + dirX * pull;
         numY[i] = eyeY + dirY * pull;
+      }
+
+      // 720-entry (0.5 deg) lookup mapping clock angle to outermost spiral arc position
+      for (let step = 0; step < 720; step++) {
+        const clockAngle = step * 0.5 * (Math.PI / 180);
+        const dirX = Math.sin(clockAngle);
+        const dirY = -Math.cos(clockAngle);
+        const v3x = -dirY;
+        const v3y = dirX;
+
+        let bestT = -1;
+        let bestArc = 0;
+        for (let seg = 0; seg < TOTAL_POINTS; seg++) {
+          const ax = ptsX[seg];
+          const ay = ptsY[seg];
+          const v2x = ptsX[seg + 1] - ax;
+          const v2y = ptsY[seg + 1] - ay;
+          const dot = v2x * v3x + v2y * v3y;
+          if (Math.abs(dot) < 1e-6) continue;
+
+          const v1x = eyeX - ax;
+          const v1y = eyeY - ay;
+          const tRay = (v2x * v1y - v2y * v1x) / dot;
+          const uSeg = (v1x * v3x + v1y * v3y) / dot;
+          if (tRay > 0 && uSeg >= 0 && uSeg <= 1 && tRay > bestT) {
+            bestT = tRay;
+            bestArc = cumLen[seg] + uSeg * (cumLen[seg + 1] - cumLen[seg]);
+          }
+        }
+        angleToArc[step] = bestT > 0 ? bestArc : 0;
       }
 
       // Render static layer once
@@ -273,14 +305,16 @@ export default function SpiralClock() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const secTotal = s + (isReduced ? 0 : ms / 1000);
-      const frac = (secTotal / 60) % 1;
-      const pos = frac * totalLen;
+      const idxFloat = ((secTotal * 12) % 720 + 720) % 720;
+      const i0 = Math.floor(idxFloat) % 720;
+      const i1 = (i0 + 1) % 720;
+      const f = idxFloat - Math.floor(idxFloat);
+      const a0 = angleToArc[i0];
+      const a1 = angleToArc[i1];
+      const pos = Math.abs(a1 - a0) < totalLen * 0.25 ? a0 + (a1 - a0) * f : a0;
       const [dotX, dotY] = sampleAtArc(pos);
 
-      // Active numeral is the one whose clock angle the second hand (pivot -> dot) most recently passed
-      const rawClockAngle = Math.atan2(dotX - eyeX, -(dotY - eyeY));
-      const normClockAngle = (rawClockAngle + Math.PI * 2) % (Math.PI * 2);
-      const activeNumeralIdx = Math.floor(normClockAngle / (Math.PI / 6)) % 12;
+      const activeNumeralIdx = Math.floor(((secTotal % 60) * 6) / 30) % 12;
 
       // Top-right corner label: live HH:MM:SS
       ctx.font = '10px "Geist Mono Variable", "Geist Mono", ui-monospace, monospace';

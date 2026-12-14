@@ -3,8 +3,8 @@ import { PORTFOLIO_DATA } from '../../data/portfolio';
 
 const HELIX_LABELS = new Set(['LinkedIn', 'GitHub', 'Email']);
 const SEPARATOR = '  \u2731  ';
-const RADIUS = 70;
-const PITCH = 30;
+const RADIUS = 90;
+const PITCH = 36;
 const PITCH_PER_RAD = PITCH / (2 * Math.PI);
 const TURNS = 3;
 const ROTATION_SPEED = 0.3; // rad/s
