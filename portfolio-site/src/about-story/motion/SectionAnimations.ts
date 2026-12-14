@@ -2,7 +2,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import { formatClockHour } from '../utils/sleepExperienceLogic';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
@@ -105,9 +104,6 @@ export class SectionAnimations {
     const tlsSplits: gsap.core.Timeline[] = [];
     const rowStride = 110;
     spans.forEach((el, i) => {
-      if (i === spans.length - 1) {
-        el.textContent = '08h00';
-      }
       gsap.set(el, { yPercent: rowStride * i });
       const split = SplitText.create(el, { type: 'chars, words', wordsClass: 'js-words' });
       const tl = gsap.timeline({ paused: true }).to(split.chars, {
@@ -253,12 +249,19 @@ export class SectionAnimations {
     const lineSvg = document.querySelectorAll('.onclock__spiral__original .onclock__lines__solid path');
     const eachText = document.querySelectorAll<HTMLElement>('.onclock__word');
 
-    eachText.forEach((wordEl, idx) => {
+    const istFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+
+    eachText.forEach((wordEl) => {
       const textNode = wordEl.querySelector<HTMLElement>('.onclock__word__text');
       if (!textNode) return;
       const originalLabel = textNode.textContent || '';
       const onEnter = () => {
-        textNode.textContent = formatClockHour(idx);
+        textNode.textContent = istFormatter.format(new Date());
       };
       const onLeave = () => {
         textNode.textContent = originalLabel;

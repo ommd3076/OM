@@ -14,10 +14,10 @@ export function formatClockHour(hourIndex: number): string {
 
 export function getTunnelHeadlineForProgress(progress: number): string {
   if (progress < 0.3) {
-    return "Don't Pill Up";
+    return 'Instruments Over Hype';
   }
   if (progress < 0.4) {
-    return 'Respect your Body';
+    return 'Honest Provenance';
   }
   return 'Independent Verifiers';
 }

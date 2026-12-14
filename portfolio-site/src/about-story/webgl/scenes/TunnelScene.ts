@@ -43,10 +43,11 @@ export class TunnelScene {
     this.app.scene.add(this.group);
 
     const rope = this.app.resources.items.Rope.scene;
-    const pillModels = [
-      this.app.resources.items.Pill1.scene,
-      this.app.resources.items.Pill2.scene,
-      this.app.resources.items.Pill3.scene,
+    const cubeSizes = [0.18, 0.12, 0.08];
+    const cubeGeometries = cubeSizes.map((s) => new THREE.BoxGeometry(s, s, s));
+    const cubeMaterials = [
+      new THREE.MeshStandardMaterial({ color: 0xfef1d0, roughness: 0.45, metalness: 0.1 }),
+      new THREE.MeshStandardMaterial({ color: 0x010d6e, roughness: 0.45, metalness: 0.1 }),
     ];
 
     const staggerFactor = 5.25;
@@ -82,10 +83,13 @@ export class TunnelScene {
     this.loopDistance = Math.max(0.0001, Math.abs(size.z));
 
     for (let i = 0; i < qty; i++) {
-      const pill = pillModels[i % pillModels.length].clone();
-      pill.scale.setScalar(2);
-      this.pills.push(pill);
-      this.group.add(pill);
+      const cube = new THREE.Mesh(
+        cubeGeometries[i % cubeGeometries.length],
+        cubeMaterials[i % cubeMaterials.length],
+      );
+      cube.scale.setScalar(2);
+      this.pills.push(cube);
+      this.group.add(cube);
     }
 
     this.animateTunnel();
