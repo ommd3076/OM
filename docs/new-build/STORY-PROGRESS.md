@@ -1,16 +1,9 @@
 # STORY progress (resume note)
 
-Updated 2026-12-14. Owner ask: About = copy of github.com/ommd3076/animated-storytelling, modified for Om (not rebuilt). Hard stop at 63% weekly usage (was 51% at this note).
+Updated 2026-12-14. About = the animated-storytelling copy, modified for Om. Served at `/about/` (SPA `/about` redirects there). Preview: launch config "story" (port 4341).
 
-Done
-- S0: reference cloned to `refs/animated-storytelling`; copied into `portfolio-site/src/about-story/`, entry `portfolio-site/about/index.html` (served at `/about/`); assets copied to `portfolio-site/public/{models,textures,audio,videos,draco,fonts}`; gsap, three, @types/three installed. Runs unmodified at http://localhost:4341/about/ (launch.json config "story"). Commit 8c04f76 (code only; binary assets not committed yet).
-- Analysis: `docs/new-build/STORY-ANALYSIS.md`. Plan and beat map: `docs/new-build/PLAN-STORY.md`. Decisions: `QUESTIONS.md` (2026-12-14 overnight).
-- S1 brief written: `docs/briefs/S1-story-plumbing.md`.
+Done: S0 copy, S1 plumbing/preloader/hero/sound, S2 beats 2-7, S3 beats 8-14, S4 beats 15-18 + HabitCanvas + note + asset cleanup, S5-S8 live-check fixes. All committed. Briefs and AGY reports in `docs/briefs/S*.md`.
 
-Blocked
-- AGY instance om-solar-crater was Offline (Antigravity desktop app not connected), so S1 was not sent.
-
-Next
-1. Open AGY (https://antigravity.google.com/u/6/r/e6ab82eb-d703-4bfa-a356-e905020b49c9-v2), send: "Read docs/briefs/S1-story-plumbing.md and do it; write docs/briefs/S1-report.md."
-2. Check live at http://localhost:4341/about/ (1536x864, 1536x690, 390), commit, then S2, S3, S4, S5 per PLAN-STORY (write each brief from the plan's beat map).
-3. Note: the owner's dev server on 5199 has stale Vite deps after the install; it needs a restart (owner's server, not mine).
+Checked live: 1536x864, 1536x690, 390x844; 60 fps (16.5 ms avg); no sideways scroll; no console errors on fresh load.
+Not checked: reduced motion (browser can't emulate), keyboard walk, side by side with the running reference.
+Open for the owner: own voice clips for the 6 insights? rights to the reference's 3D models, fonts, textures? The owner's dev server on 5199 needs a restart (new deps).
