@@ -204,7 +204,7 @@ export class PhoneScene {
     console.info('[PhoneScene] AssetsPhoneScene children:', childNames);
 
     const cardLabels = ['BUILD', 'TEST', 'SHIP', 'VERIFY'];
-    const cardGeo = new THREE.BoxGeometry(0.5, 0.5, 0.04);
+    const cardGeo = new THREE.BoxGeometry(1.8, 1.8, 0.12);
     const sideMat = new THREE.MeshStandardMaterial({ color: 0xfef1d0, roughness: 0.6, metalness: 0.05 });
 
     const createWordCardTexture = (label: string): THREE.CanvasTexture => {
@@ -235,16 +235,16 @@ export class PhoneScene {
       return tex;
     };
 
-    const fallbackPositions = [
-      new THREE.Vector3(7.2, 0.1, -1.58),
-      new THREE.Vector3(2.1, 0.5, 5.8),
-      new THREE.Vector3(-5.84, 0.5, 5.8),
-      new THREE.Vector3(-3.97, -0.06, -4.9),
+    const cardPositions = [
+      new THREE.Vector3(-3.8, 1.4, 2.2),
+      new THREE.Vector3(3.8, 1.2, 2.2),
+      new THREE.Vector3(-3.4, -1.3, 2.8),
+      new THREE.Vector3(3.5, -1.1, 2.8),
     ];
 
     cardLabels.forEach((label, idx) => {
       const slot = propTargets[idx];
-      const targetPos = slot ? slot.pos : fallbackPositions[idx];
+      const targetPos = cardPositions[idx] ?? slot?.pos ?? new THREE.Vector3();
       const targetRot = slot ? slot.rot : new THREE.Euler(0, 0, 0);
       const frontMat = new THREE.MeshStandardMaterial({
         map: createWordCardTexture(label),
@@ -254,7 +254,7 @@ export class PhoneScene {
       const card = new THREE.Mesh(cardGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, frontMat]);
       card.position.copy(targetPos);
       card.rotation.copy(targetRot);
-      (slot?.parent ?? this.assetsGroup).add(card);
+      this.assetsGroup.add(card);
 
       this.tlRevealAssets
         .fromTo(
@@ -313,7 +313,7 @@ export class PhoneScene {
       )
       .to(this.handsPhoneGroup.position, { x: 0, y: -0.4, z: 0 })
       .to(this.handsPhoneGroup.rotation, { x: 0.43, y: 0.9, z: `+=${Math.PI}` }, '<')
-      .add(this.tlRevealAssets, '<50%');
+      .add(this.tlRevealAssets, 0.8);
   }
 
   private scrollGroup(): void {

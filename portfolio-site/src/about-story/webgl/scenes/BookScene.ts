@@ -200,7 +200,12 @@ export class BookScene {
               ctx.stroke();
             }
 
-            // Right page: papers note in Editorial font, wrapped
+            // Right page: papers note in Editorial font, wrapped (flipped 180deg for GLTF UV)
+            ctx.save();
+            ctx.translate(w * 0.75, h * 0.5);
+            ctx.rotate(Math.PI);
+            ctx.translate(-w * 0.75, -h * 0.5);
+
             const rightX = w * 0.57;
             const rightW = w * 0.36;
             const fontSize = Math.round(w * 0.032);
@@ -225,6 +230,7 @@ export class BookScene {
             lines.forEach((line, idx) => {
               ctx.fillText(line, rightX, h * 0.22 + idx * lineH);
             });
+            ctx.restore();
 
             tex.needsUpdate = true;
           };

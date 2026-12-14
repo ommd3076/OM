@@ -235,8 +235,11 @@ export class FollowPathScene {
 
     const tlTravelSolutions = gsap
       .timeline({ paused: true, defaults: { duration: 1, ease: 'linear' } })
-      .fromTo(this.groupParticles.position, { x: 4.5 }, { x: -4.5 })
-      .to('.solution__travel', { xPercent: -100, x: '100vw' }, 0);
+      .fromTo(this.groupParticles.position, { x: 4.5 }, { x: -4.5 });
+
+    if (window.innerWidth >= 768) {
+      tlTravelSolutions.to('.solution__travel', { xPercent: -100, x: '100vw' }, 0);
+    }
 
     const trigger = document.querySelector('.scene-follow');
     const tlScrollGroup = gsap
