@@ -324,6 +324,309 @@
   color: rgba(0, 98, 255, 0.18);
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Band 1: Hero */
+.amogha .amogha-hero {
+  position: relative;
+  width: 100%;
+  background-color: var(--amogha-light);
+  color: var(--amogha-ink);
+}
+
+.amogha .amogha-frame-light {
+  position: relative;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-frame-light {
+    padding-inline: 1px;
+  }
+
+  .amogha .amogha-frame-light::before,
+  .amogha .amogha-frame-light::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--amogha-light-hairline);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .amogha .amogha-frame-light::before {
+    left: 0;
+  }
+
+  .amogha .amogha-frame-light::after {
+    right: 0;
+  }
+
+  .amogha .amogha-frame-light.frame-hero::before,
+  .amogha .amogha-frame-light.frame-hero::after {
+    top: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 20%);
+    mask-image: linear-gradient(transparent, #000 20%);
+  }
+}
+
+.amogha .hero-scene {
+  position: relative;
+}
+
+.amogha .hero-stage {
+  position: relative;
+}
+
+.amogha .hero-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(600px, calc(100svh - 52px));
+  padding-inline: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 700px) {
+  .amogha .hero-canvas {
+    padding-inline: 32px;
+  }
+}
+
+.amogha .hero-scene.is-pinned {
+  height: calc((100svh - 52px) + 220svh);
+}
+
+.amogha .hero-scene.is-pinned .hero-stage {
+  position: sticky;
+  top: 52px;
+  height: calc(100svh - 52px);
+  overflow: hidden;
+}
+
+.amogha .hero-scene.is-pinned .hero-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.amogha .hero-text {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.amogha .amogha-hero-name {
+  margin: 64px 0 0;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--amogha-ink);
+  font-synthesis: none;
+  animation: heroFadeUp 600ms var(--amogha-ease) 0ms both;
+}
+
+.amogha .amogha-hero-name-second {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-hero-name {
+    margin-top: 80px;
+    font-size: clamp(72px, 12.2vw, 112px);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .amogha .amogha-hero-name-second {
+    display: inline;
+  }
+}
+
+.amogha .amogha-hero-desc {
+  margin: 16px auto 0;
+  max-width: 560px;
+  text-align: center;
+  font-family: var(--amogha-ui);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--amogha-ink-secondary);
+  animation: heroFadeUp 600ms var(--amogha-ease) 80ms both;
+}
+
+.amogha .amogha-hero-line {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-hero-desc {
+    margin-top: 24px;
+    font-size: 19px;
+    line-height: 27.55px;
+  }
+}
+
+.amogha .amogha-hero-btn-wrap {
+  margin-top: 32px;
+  animation: heroFadeUp 600ms var(--amogha-ease) 160ms both;
+}
+
+.amogha .hero-card-track {
+  position: absolute;
+  top: var(--card-top-mobile);
+  left: calc(50% + (var(--k) * 162px) - 75px);
+  width: 150px;
+  height: 570px;
+  z-index: var(--card-z);
+}
+
+@media (min-width: 700px) {
+  .amogha .hero-card-track {
+    --card-w: min(248px, (100vw - 88px) / 5);
+    top: var(--card-top-desktop);
+    left: calc(50% + (var(--k) * (var(--card-w) + 14px)) - (var(--card-w) / 2));
+    width: var(--card-w);
+  }
+}
+
+.amogha .amogha-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  border: 1px solid #e4e4e4;
+  box-shadow: none;
+  overflow: hidden;
+  animation: heroCardRise 800ms var(--amogha-ease) var(--card-delay) both;
+}
+
+.amogha .amogha-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.amogha .amogha-card-fallback {
+  margin: 0;
+  padding: 20px;
+  text-align: left;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  color: var(--amogha-ink);
+  font-synthesis: none;
+}
+
+/* Band 2: Selected projects */
+.amogha .amogha-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--amogha-light);
+  color: var(--amogha-ink);
+  border-top: 1px solid var(--amogha-light-hairline);
+}
+
+.amogha .scroll-mt-52 {
+  scroll-margin-top: 52px;
+}
+
+.amogha .intro-block {
+  padding: 40px 20px 48px;
+}
+
+@media (min-width: 700px) {
+  .amogha .intro-block {
+    padding: 60px 50px 80px;
+  }
+}
+
+.amogha .intro-copy {
+  max-width: 860px;
+  min-width: 0;
+}
+
+.amogha .intro-tag {
+  display: block;
+  font-family: var(--amogha-ui);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 26px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--amogha-ink-secondary);
+}
+
+.amogha .intro-heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 39px;
+  letter-spacing: 0;
+  color: var(--amogha-ink);
+  font-synthesis: none;
+}
+
+.amogha .intro-caption {
+  margin: 8px 0 0;
+  font-family: var(--amogha-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--amogha-ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.amogha .amogha-work-body {
+  padding: 0 20px 64px;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-work-body {
+    padding: 0 32px 80px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amogha .amogha-header-link,
   .amogha .glow-btn::after,
@@ -333,5 +636,12 @@
 
   .amogha .amogha-giant {
     transform: translateY(0);
+  }
+
+  .amogha .amogha-hero-name,
+  .amogha .amogha-hero-desc,
+  .amogha .amogha-hero-btn-wrap,
+  .amogha .amogha-card {
+    animation: none;
   }
 }

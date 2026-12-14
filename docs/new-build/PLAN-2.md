@@ -32,3 +32,4 @@ Today's page as it is: opening helix, sphere hero, arc and spiral clock, pill ca
 - **P5:** QA at 1536×864, 1536×690 and 390; reduced motion; side by side with 4331 and audienceful.
 
 Rules as before: facts only from the owner and `portfolio.ts`, no placeholders, 60 fps, still versions, no git, packages or `.env` for AGY.
+- P5 carry: on Home only, the #work pill carousel and drum use the /about colours (ultramarine pills, cream card). Restyle them on Home to AMOGHA's blue and light-grey card; leave /about as it is.
