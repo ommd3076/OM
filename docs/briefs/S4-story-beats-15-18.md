@@ -1,0 +1,19 @@
+# S4 — About story: beats 15 to 18, HabitCanvas, note modal, asset cleanup
+
+Read `docs/new-build/PLAN-STORY.md` (Global rules; beat map rows 15–18; "Media") and `docs/new-build/STORY-ANALYSIS.md` A1–A3. Modify the copied code in `portfolio-site/src/about-story/`; keep every timing, ease, pin and scroll length. Text from `PORTFOLIO_DATA`, imported.
+
+## Do (SolutionAndFooter.tsx, HudAndPreloader.tsx / note markup, NoteModalController.ts, FollowPathScene.ts, BookScene.ts, SectionAnimations.ts)
+1. `src/about-story/components/HabitCanvas.tsx`: a `<canvas>` that fills the box the `<video>` used (same classes/size), DPR-aware (max 2), draws a slow looping line drawing in cream `#fef1d0` on blue `#0042af`, 1.5px lines, period 8 s, seeded by `index` with 10 motifs: 0 orbit ellipses with a moving dot; 1 a 12×12 cell automaton stepping; 2 a node graph with edges drawing in; 3 a padlock outline with a shackle drawing; 4 a waveform; 5 nested squares rotating; 6 a sine field; 7 a spiral; 8 a pendulum; 9 a grid of dots pulsing. Runs only while on screen (IntersectionObserver), pauses off-screen; under reduced motion draws one still frame.
+2. Beat 15 `.solution` (index 07): eyebrow "TEN HABITS :" ; heading = `benefits.heading` split "Ten habits behind / every system I ship."; the line "Now, we rebuild…" → `benefits` summary/description if present, else remove that line. The 6 tips become 10 (same markup per tip, number 01–10, habit title, first sentence of its description), each tip media = `<HabitCanvas index={i}/>`. Make sure the horizontal travel (`xPercent -100`, `x 100vw`) still ends with the last tip fully visible: if the track is wider now, the existing math must still map; adjust only the travel distance, not the timing feel.
+3. Beat 16 `.ender`: "NOW IT'S TIME TO APPLY" → "NOW, LET'S BUILD."; p1 = first sentence of about section 001; p2 = "Email, GitHub and LinkedIn are just below." The 6 drifting videos → 6 `<HabitCanvas>` (indices 0,2,4,5,7,9), same drift.
+4. Beat 17 footer: book stays. Copy: name "Om M Doddamani"; links email (mailto), GitHub, LinkedIn from `identity`; "Cerenetics" text (no link unless a URL exists in data); "© 2026 Om M Doddamani · Mysuru, India". Remove "© ALL RIGHTS RESERVED" style leftovers if any.
+5. Beat 18 note modal: button "THE NOTE" → "A NOTE". Title "A note from Om". Body = readme section "Who is behind it" body, then about section 001 paragraphs (all, verbatim). Replace the video player with `<img src="/om-portrait.png">` cropped (object-fit cover, object-position top left so the bottom-right sparkle is out), same mask animation the video used. Credits line "Om M Doddamani · Mysuru". Remove the bunny player code paths that no longer have an element (no dead listeners).
+6. Remove from `public/` the files nothing uses any more: `models/SceneWoman.glb`, `models/Pills*.glb`, `models/CanCoffee2.glb`, `models/Butterfly.glb`, all of `videos/`, all of `audio/`, `textures/cover.png`, `textures/logo.svg`, `textures/group31.avif`, `textures/ender_cover.webp`, and any texture no longer referenced (grep first; list what you removed). Remove them from `Resources.ts` lists too. Keep `IntroScene2.glb`, `Rope.glb`, `HandsPhone.glb`, `AssetsPhoneScene.glb`, `SceneLamp.glb`, `BookRiggedwithTexture.glb`, `draco/`, fonts, `px.jpeg`, `z.png`, `pattern.webp` if used.
+7. Final grep over `src/about-story` and `about/` for the reference's old copy words: sleep, pill, can, coffee, bedtime, dream, REM, melatonin, caffeine, blue light (case-insensitive, visible text only; class names are fine). Replace any visible leftover with Om's content from the plan or remove it. List what you found.
+8. `npm run typecheck` and `npm run build` pass.
+
+## Do not
+Touch Home, `src/pages`, `src/components`. No git, installs, `.env*`, `portfolio-site/data/`, screenshots.
+
+## Report
+`docs/briefs/S4-report.md`: files changed, files removed, leftovers found and fixed, typecheck/build tails.

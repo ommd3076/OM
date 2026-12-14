@@ -1,5 +1,8 @@
 import React from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
+import { createPixelTextureUrl } from '../utils/pixelTexture';
+
+const ONCLOCK_CENTER_TEX = createPixelTextureUrl(201);
 
 const LEFT_PARAG = PORTFOLIO_DATA.identity.readmeSections[2].body[1];
 const RIGHT_PARAG = PORTFOLIO_DATA.about.sections[0].paragraphs[2];
@@ -57,7 +60,7 @@ export const ImportanceAndClock: React.FC = () => {
 <path d="M843.696 0C600.696 662 600.696 1058.08 843.696 1809" stroke="var(--color-soft)" strokeOpacity="0.35"/>
 <path d="M1042.7 4C534.196 681.358 534.196 1073.5 1042.7 1795" stroke="var(--color-soft)" strokeOpacity="0.35"/>
 <path d="M1322.7 0C441.362 677.095 441.362 1073.18 1322.7 1809" stroke="var(--color-soft)" strokeOpacity="0.35"/>
-</svg></div><div className="onclock__spiral__center"><img src="/textures/tunnel_texture.webp" loading="lazy" alt="" referrerPolicy="no-referrer" /></div><ul role="list" className="onclock__words w-list-unstyled">{OVAL_WORDS.map((word, idx) => (<li key={`${word}-${idx}`} className="onclock__word"><div className="onclock__word__text">{word}</div></li>))}</ul><div data-audio="overheat" data-iscursor="" role="button" tabIndex={0} aria-label="Play Location Insight" data-insight="Mysuru, India · India Standard Time" className="onclock__spiral__boder"></div></div></div><div className="onclock__bottom"><div data-anima="parag" className="onclock__bottom__left"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">BUILT IN MYSURU</div></div><p className="parag">{PORTFOLIO_DATA.about.deck}</p></div><div data-anima="parag" className="encounter__bottom__right"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">INDIA STANDARD TIME</div></div><p className="parag">{PORTFOLIO_DATA.about.sections[1].paragraphs[1]}</p></div></div></div></section>
+</svg></div><div className="onclock__spiral__center"><img src={ONCLOCK_CENTER_TEX} loading="lazy" alt="" /></div><ul role="list" className="onclock__words w-list-unstyled">{OVAL_WORDS.map((word, idx) => (<li key={`${word}-${idx}`} className="onclock__word"><div className="onclock__word__text">{word}</div></li>))}</ul><div data-audio="overheat" data-iscursor="" role="button" tabIndex={0} aria-label="Play Location Insight" data-insight="Mysuru, India · India Standard Time" className="onclock__spiral__boder"></div></div></div><div className="onclock__bottom"><div data-anima="parag" className="onclock__bottom__left"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">BUILT IN MYSURU</div></div><p className="parag">{PORTFOLIO_DATA.about.deck}</p></div><div data-anima="parag" className="encounter__bottom__right"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">INDIA STANDARD TIME</div></div><p className="parag">{PORTFOLIO_DATA.about.sections[1].paragraphs[1]}</p></div></div></div></section>
     </>
   );
 };

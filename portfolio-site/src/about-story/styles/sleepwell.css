@@ -2896,6 +2896,37 @@ body {
   display: flex;
 }
 
+@media screen and (min-width: 1024px) {
+  .cycle__top__parags {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+  }
+  .cycle__top__parags .cycle__bottom__left,
+  .cycle__top__parags .cycle__bottom__right {
+    width: auto;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .cycle__top__parags,
+  .cycle__bottom {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .cycle__top__parags .cycle__bottom__left,
+  .cycle__top__parags .cycle__bottom__right,
+  .cycle__bottom .cycle__bottom__left,
+  .cycle__bottom .cycle__bottom__right {
+    width: 100%;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
 .webgl {
   pointer-events: none;
   width: 100vw;
