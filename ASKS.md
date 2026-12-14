@@ -43,3 +43,6 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - Small carry: clock tracer moves by arc length, not by clock angle; numerals 5 and 8 sit close to the centre.
 - Waiting on owner: "Eight public repositories" heading vs five projects shown (QUESTIONS.md).
 - Workbench: not touched. Old work page is in github.com/ommd3076/cerenetics-work-page (private).
+
+## 2026-12-14 new ask (owner)
+- Home `/` must take its layout from AMOGHA (localhost:4331 `/`) and the structure of https://www.audienceful.com/, using the non-Indian components in `refs/`. The current blue single page can become the About page. Ask questions first, then plan and execute. Status: in progress (questions).

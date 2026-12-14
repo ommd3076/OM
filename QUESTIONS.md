@@ -96,3 +96,7 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - posts.design has no connector here; its two posts were studied in the browser instead.
 - Palette and section map follow the references (cream and ultramarine from sleep-well-creatives, capsules from the shader and carousel posts). See PLAN.md.
 - Work heading (portfolio.ts showcaseIntro) says "Eight public repositories and initiatives" while the new page shows five projects. Not changed (it is the owner's text). Owner: keep, or give the right number?
+
+## 2026-12-14 Plan 2 (owner answered)
+- Home = AMOGHA order + audienceful light/dark rhythm + AMOGHA taste; blue page -> /about; owner supplies hero screenshots. Full map in docs/new-build/PLAN-2.md.
+- My calls (easy to change): hero cards show the project name in type until screenshots land in `portfolio-site/public/projects/hero-1..5`; spiral clock sits in the dark "Where I am now" band; pill reel is the Featured project; orbital sphere illustrates "How a project goes"; capsules follow the bento.

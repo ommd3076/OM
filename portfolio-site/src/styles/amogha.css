@@ -1,0 +1,337 @@
+@font-face {
+  font-family: 'Inter AMOGHA';
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.amogha {
+  --amogha-light: #ffffff;
+  --amogha-dark: #131313;
+  --amogha-ink: #131313;
+  --amogha-ink-secondary: rgba(19, 19, 19, 0.56);
+  --amogha-blue: #0062ff;
+  --amogha-blue-hover: #0055dd;
+  --amogha-dark-text: #ffffff;
+  --amogha-dark-secondary: rgba(255, 255, 255, 0.56);
+  --amogha-dark-hairline: rgba(255, 255, 255, 0.07);
+  --amogha-dark-rule: rgba(255, 255, 255, 0.14);
+  --amogha-light-hairline: rgba(19, 19, 19, 0.08);
+  --amogha-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --amogha-ui: 'Inter AMOGHA', 'Geist Variable', system-ui, -apple-system, sans-serif;
+}
+
+.amogha-home {
+  min-height: 60vh;
+  background-color: var(--amogha-light);
+  color: var(--amogha-ink);
+}
+
+/* SiteHeader */
+.amogha .amogha-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  height: 52px;
+  background-color: var(--amogha-light);
+  color: var(--amogha-ink);
+}
+
+.amogha .amogha-header-inner {
+  max-width: 1320px;
+  height: 52px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-header-inner {
+    padding-inline: 32px;
+  }
+}
+
+.amogha .amogha-header-brand {
+  justify-self: start;
+  font-family: var(--amogha-ui);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--amogha-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.amogha .amogha-header-nav {
+  display: none;
+  justify-self: center;
+  align-items: center;
+  gap: 32px;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-header-nav {
+    display: flex;
+  }
+}
+
+.amogha .amogha-header-link {
+  font-family: var(--amogha-ui);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--amogha-ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 200ms var(--amogha-ease);
+}
+
+.amogha .amogha-header-link:hover,
+.amogha .amogha-header-link:focus-visible,
+.amogha .amogha-header-link[aria-current='page'] {
+  color: var(--amogha-ink);
+}
+
+.amogha .amogha-header-cta {
+  justify-self: end;
+}
+
+/* GlowButton */
+.amogha .glow-btn {
+  position: relative;
+  display: inline-flex;
+  isolation: isolate;
+  border-radius: 999px;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    #0062ff 0%,
+    #7c3aed 30%,
+    #f5a623 60%,
+    #22c55e 85%,
+    #0062ff 100%
+  );
+  text-decoration: none;
+}
+
+.amogha .glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(14px);
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 300ms var(--amogha-ease);
+}
+
+.amogha .glow-btn:hover::after,
+.amogha .glow-btn:focus-visible::after {
+  opacity: 0.9;
+}
+
+.amogha .glow-btn__fill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #ffffff;
+  font: 400 16px/24px var(--amogha-ui);
+  white-space: nowrap;
+  padding: 0 25px;
+}
+
+.amogha .glow-btn--md {
+  height: 44px;
+}
+
+.amogha .glow-btn--sm {
+  height: 40px;
+  min-width: 105px;
+}
+
+.amogha .glow-btn--sm .glow-btn__fill {
+  font-size: 15px;
+  padding: 0 21px;
+}
+
+/* SiteFooter (dark) */
+.amogha .amogha-footer {
+  background-color: var(--amogha-dark);
+  color: var(--amogha-dark-text);
+  border-top: 1px solid var(--amogha-dark-rule);
+}
+
+.amogha .amogha-frame {
+  position: relative;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-frame {
+    padding-inline: 1px;
+  }
+
+  .amogha .amogha-frame::before,
+  .amogha .amogha-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--amogha-dark-hairline);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .amogha .amogha-frame::before {
+    left: 0;
+  }
+
+  .amogha .amogha-frame::after {
+    right: 0;
+  }
+}
+
+.amogha .amogha-footer-inner {
+  padding: 80px 20px 0;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-footer-inner {
+    padding: 120px 32px 0;
+  }
+}
+
+.amogha .amogha-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 80px;
+  font-family: var(--amogha-ui);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--amogha-dark-secondary);
+}
+
+.amogha .amogha-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.amogha .amogha-footer-link {
+  font-family: var(--amogha-ui);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--amogha-dark-secondary);
+  text-decoration: none;
+}
+
+.amogha .amogha-footer-link:hover,
+.amogha .amogha-footer-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--amogha-dark-text);
+}
+
+.amogha .amogha-giant-clip {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.amogha .amogha-giant {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(42px, 12.4vw, 188px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--amogha-dark-text);
+  white-space: nowrap;
+  padding: 0.1em 0.08em 0.3em;
+  font-synthesis: none;
+  transform: translateY(40%);
+  transition: transform 850ms var(--amogha-ease);
+}
+
+.amogha .amogha-giant.is-entered {
+  transform: translateY(0);
+}
+
+.amogha .amogha-end-glow {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-image:
+    radial-gradient(ellipse 190px 150px at 50% 50%, #000 0%, rgba(0, 0, 0, 0.97) 14%, rgba(0, 0, 0, 0.86) 29%, rgba(0, 0, 0, 0.66) 43%, rgba(0, 0, 0, 0.4) 57%, rgba(0, 0, 0, 0.18) 71%, rgba(0, 0, 0, 0.05) 86%, transparent 100%),
+    radial-gradient(ellipse 120px 110px at calc(50% + 95px) calc(50% - 40px), rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.82) 14%, rgba(0, 0, 0, 0.73) 29%, rgba(0, 0, 0, 0.56) 43%, rgba(0, 0, 0, 0.34) 57%, rgba(0, 0, 0, 0.15) 71%, rgba(0, 0, 0, 0.04) 86%, transparent 100%),
+    radial-gradient(ellipse 110px 90px at calc(50% - 105px) calc(50% + 50px), rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.82) 14%, rgba(0, 0, 0, 0.73) 29%, rgba(0, 0, 0, 0.56) 43%, rgba(0, 0, 0, 0.34) 57%, rgba(0, 0, 0, 0.15) 71%, rgba(0, 0, 0, 0.04) 86%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 190px 150px at 50% 50%, #000 0%, rgba(0, 0, 0, 0.97) 14%, rgba(0, 0, 0, 0.86) 29%, rgba(0, 0, 0, 0.66) 43%, rgba(0, 0, 0, 0.4) 57%, rgba(0, 0, 0, 0.18) 71%, rgba(0, 0, 0, 0.05) 86%, transparent 100%),
+    radial-gradient(ellipse 120px 110px at calc(50% + 95px) calc(50% - 40px), rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.82) 14%, rgba(0, 0, 0, 0.73) 29%, rgba(0, 0, 0, 0.56) 43%, rgba(0, 0, 0, 0.34) 57%, rgba(0, 0, 0, 0.15) 71%, rgba(0, 0, 0, 0.04) 86%, transparent 100%),
+    radial-gradient(ellipse 110px 90px at calc(50% - 105px) calc(50% + 50px), rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.82) 14%, rgba(0, 0, 0, 0.73) 29%, rgba(0, 0, 0, 0.56) 43%, rgba(0, 0, 0, 0.34) 57%, rgba(0, 0, 0, 0.15) 71%, rgba(0, 0, 0, 0.04) 86%, transparent 100%);
+}
+
+.amogha .amogha-end-glow-text {
+  position: absolute;
+  inset: 0;
+  display: block;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  padding: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  color: #0062ff;
+}
+
+.amogha .amogha-end-glow-reduced {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  pointer-events: none;
+  user-select: none;
+  color: rgba(0, 98, 255, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amogha .amogha-header-link,
+  .amogha .glow-btn::after,
+  .amogha .amogha-giant {
+    transition: none;
+  }
+
+  .amogha .amogha-giant {
+    transform: translateY(0);
+  }
+}

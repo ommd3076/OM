@@ -1,11 +1,17 @@
 import { useEffect } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import SiteFooter from './components/shell/SiteFooter';
+import SiteHeader from './components/shell/SiteHeader';
 import { startLenis, stopLenis } from './lib/lenis';
+import AboutPage from './pages/AboutPage';
 import HomePage from './pages/HomePage';
 import NotFound from './pages/NotFound';
 import ProjectDetail from './pages/ProjectDetail';
+import './styles/amogha.css';
 
 export default function App() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const lenis = startLenis();
     return () => {
@@ -13,11 +19,18 @@ export default function App() {
     };
   }, []);
 
+  const showSiteFooter = pathname !== '/about';
+
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/projects/:slug" element={<ProjectDetail />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <div className="amogha">
+      <SiteHeader />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      {showSiteFooter ? <SiteFooter /> : null}
+    </div>
   );
 }
