@@ -7,6 +7,10 @@ gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
 export class SectionAnimations {
   private cleanupFns: Array<() => void> = [];
+  private splits: SplitText[] = [];
+  private readonly reducedMotion =
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
   constructor() {
     this.initTypographyAndIndices();
@@ -31,14 +35,18 @@ export class SectionAnimations {
       const targets = sec.querySelectorAll('.title_serif, .title_sans, .description');
       if (!targets.length) return;
       const split = SplitText.create(targets, { type: 'chars, words', wordsClass: 'js-words' });
-      gsap
+      this.splits.push(split);
+      const tl = gsap
         .timeline({
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 80%',
-          },
+          scrollTrigger: this.reducedMotion
+            ? undefined
+            : {
+                trigger: sec,
+                start: 'top 80%',
+              },
         })
         .from(split.chars, { opacity: 0, duration: 2, ease: 'power1.out', stagger: 0.02 });
+      if (this.reducedMotion) tl.progress(1);
     });
 
     const parags = document.querySelectorAll('.parag');
@@ -62,9 +70,13 @@ export class SectionAnimations {
       const txt = sub.querySelector('.subtitle__text');
       if (!txt) return;
       const split = SplitText.create(txt, { type: 'chars, words', wordsClass: 'js-words' });
+      this.splits.push(split);
       const tl = gsap
         .timeline({ paused: true })
         .from(split.chars, { opacity: 0, duration: 2, ease: 'power1.out', stagger: 0.02 });
+      if (this.reducedMotion) {
+        tl.progress(1);
+      }
       ScrollTrigger.create({
         trigger: sub,
         start: 'top 100%',
@@ -106,6 +118,7 @@ export class SectionAnimations {
     spans.forEach((el, i) => {
       gsap.set(el, { yPercent: rowStride * i });
       const split = SplitText.create(el, { type: 'chars, words', wordsClass: 'js-words' });
+      this.splits.push(split);
       const tl = gsap.timeline({ paused: true }).to(split.chars, {
         delay: i * 0.1,
         duration: 2,
@@ -113,6 +126,7 @@ export class SectionAnimations {
         ease: 'power3.out',
         stagger: 0.075,
       });
+      if (this.reducedMotion) tl.progress(1);
       tlsSplits.push(tl);
     });
 
@@ -514,6 +528,8 @@ export class SectionAnimations {
   }
 
   destroy(): void {
+    this.splits.forEach((s) => s.revert());
+    this.splits = [];
     this.cleanupFns.forEach((fn) => fn());
     this.cleanupFns = [];
   }

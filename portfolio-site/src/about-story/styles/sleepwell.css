@@ -4277,11 +4277,14 @@ body {
 .ender__content__subt {
   position: relative;
   top: -18.2rem;
+  z-index: 10;
 }
 
 .ender__content__descr, .ender__content__descr2 {
   text-align: center;
-  width: 78rem;
+  width: min(96rem, 90vw);
+  position: relative;
+  z-index: 10;
 }
 
 .ender__media {
@@ -4292,6 +4295,7 @@ body {
   width: 22.2rem;
   display: flex;
   position: relative;
+  z-index: 1;
   top: auto;
   overflow: hidden;
 }
@@ -6373,6 +6377,31 @@ body:has(.is-footer-active) .insigh-pannel {
 @media screen and (max-width: 568px) {
 	html {
 		font-size: calc(100vw / 767 * 10);
+	}
+	html, body {
+		overflow-x: clip;
+		max-width: 100%;
+	}
+	.title_serif, .title_sans {
+		max-width: 100%;
+		overflow-wrap: break-word;
+	}
+	.hero__title__h1 {
+		font-size: clamp(2.8rem, 11vw, 6.5rem);
+	}
+	.solution__hero {
+		max-width: 92vw;
+	}
+	.solutions__each {
+		width: 88vw;
+		max-width: 88vw;
+	}
+	.ender__content__descr, .ender__content__descr2 {
+		width: 90vw;
+		max-width: 90vw;
+	}
+	.cycle__hold {
+		overflow-x: clip;
 	}
   .insights {
   	height: calc(var(--vh)*100);

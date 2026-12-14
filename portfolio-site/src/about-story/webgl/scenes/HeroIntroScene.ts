@@ -362,6 +362,19 @@ export class HeroIntroScene {
       )
       .from(itemsToAppear, { ease: 'sine.out', opacity: 0 }, '<30%');
 
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) {
+      masterIntro.progress(1);
+      if (preloader) preloader.style.display = 'none';
+      animalines.pause();
+      document.body.classList.remove('is-loading');
+      document.body.dataset.experienceState = 'entered';
+      return;
+    }
+
     const onEnterClick = () => {
       if (masterIntro.progress() === 0 && !masterIntro.isActive()) {
         document.body.dataset.experienceState = 'entering';

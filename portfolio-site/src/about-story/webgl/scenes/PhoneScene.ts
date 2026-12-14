@@ -134,7 +134,13 @@ export class PhoneScene {
     this.tlRevealAssets = gsap.timeline({ defaults: { duration: 3, ease: 'power3.out' } });
     let indexAsset = 0;
 
+    const childNames: string[] = [];
+    const propTargets: Array<{ parent: THREE.Object3D; pos: THREE.Vector3; rot: THREE.Euler }> = [];
+
     this.assetsGroup.traverse((child) => {
+      if (child.name) {
+        childNames.push(child.name);
+      }
       if (child instanceof THREE.Group) {
         if (child.name.includes('STOP_BLACK')) {
           child.position.set(7.2, 0.1, -1.58);
@@ -158,12 +164,6 @@ export class PhoneScene {
         }
         if (child.name === 'BEND_PLANES') {
           this.bendPlanes = child;
-        }
-        if (
-          child.name.includes('STOP') ||
-          child.name.includes('_') ||
-          child.name.includes('BALLZ')
-        ) {
           this.tlRevealAssets
             .fromTo(
               child.position,
@@ -177,17 +177,105 @@ export class PhoneScene {
               { x: child.scale.x, y: child.scale.y, z: child.scale.z, duration: 1.5 },
               '<',
             );
-          if (child.name !== 'BEND_PLANES') {
-            this.tlRevealAssets.fromTo(
-              child.rotation,
-              { x: child.rotation.x, y: child.rotation.y - Math.PI, z: child.rotation.z },
-              { x: child.rotation.x, y: child.rotation.y, z: child.rotation.z },
-              '<',
-            );
-          }
           indexAsset += 1;
         }
       }
+      if (
+        child.name.startsWith('STOP') ||
+        child.name.startsWith('Z_') ||
+        child.name.startsWith('BALLZ')
+      ) {
+        child.visible = false;
+        if (
+          child.name === 'STOP_BLACK' ||
+          child.name === 'Z_BEGE' ||
+          child.name === 'Z_BLUE' ||
+          child.name === 'STOP'
+        ) {
+          propTargets.push({
+            parent: child.parent ?? this.assetsGroup,
+            pos: child.position.clone(),
+            rot: child.rotation.clone(),
+          });
+        }
+      }
+    });
+
+    console.info('[PhoneScene] AssetsPhoneScene children:', childNames);
+
+    const cardLabels = ['BUILD', 'TEST', 'SHIP', 'VERIFY'];
+    const cardGeo = new THREE.BoxGeometry(0.5, 0.5, 0.04);
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0xfef1d0, roughness: 0.6, metalness: 0.05 });
+
+    const createWordCardTexture = (label: string): THREE.CanvasTexture => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const draw = () => {
+        if (!ctx) return;
+        ctx.fillStyle = '#fef1d0';
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.strokeStyle = 'rgba(0, 66, 175, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(10, 10, 236, 236);
+        ctx.fillStyle = '#0042af';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '600 44px NM_Medium, NM_Regular, Arial, sans-serif';
+        ctx.fillText(label, 128, 128);
+        tex.needsUpdate = true;
+      };
+      draw();
+      if (typeof document !== 'undefined' && document.fonts?.ready) {
+        void document.fonts.ready.then(draw);
+      }
+      return tex;
+    };
+
+    const fallbackPositions = [
+      new THREE.Vector3(7.2, 0.1, -1.58),
+      new THREE.Vector3(2.1, 0.5, 5.8),
+      new THREE.Vector3(-5.84, 0.5, 5.8),
+      new THREE.Vector3(-3.97, -0.06, -4.9),
+    ];
+
+    cardLabels.forEach((label, idx) => {
+      const slot = propTargets[idx];
+      const targetPos = slot ? slot.pos : fallbackPositions[idx];
+      const targetRot = slot ? slot.rot : new THREE.Euler(0, 0, 0);
+      const frontMat = new THREE.MeshStandardMaterial({
+        map: createWordCardTexture(label),
+        roughness: 0.6,
+        metalness: 0.05,
+      });
+      const card = new THREE.Mesh(cardGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, frontMat]);
+      card.position.copy(targetPos);
+      card.rotation.copy(targetRot);
+      (slot?.parent ?? this.assetsGroup).add(card);
+
+      this.tlRevealAssets
+        .fromTo(
+          card.position,
+          { x: 0, y: -5, z: 0 },
+          { x: targetPos.x, y: targetPos.y, z: targetPos.z },
+          indexAsset * 0.12,
+        )
+        .fromTo(
+          card.scale,
+          { x: 0.001, y: 0.001, z: 0.001 },
+          { x: 1, y: 1, z: 1, duration: 1.5 },
+          '<',
+        )
+        .fromTo(
+          card.rotation,
+          { x: targetRot.x, y: targetRot.y - Math.PI, z: targetRot.z },
+          { x: targetRot.x, y: targetRot.y, z: targetRot.z },
+          '<',
+        );
+      indexAsset += 1;
     });
 
     this.revealScene = new PhoneNoiseWipe(this.group, this.app.camera.instance);

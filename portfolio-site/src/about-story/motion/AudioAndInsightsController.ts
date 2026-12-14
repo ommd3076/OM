@@ -59,6 +59,7 @@ export class AudioAndInsightsController {
   private wave = new SoundWaveVisualizer();
   private tracker: InsightTrackerState;
   private cleanupFns: Array<() => void> = [];
+  private insightSplit: SplitText | null = null;
 
   private audioCtx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -217,10 +218,12 @@ export class AudioAndInsightsController {
     const words = quote.trim().split(/\s+/).filter(Boolean).length;
     const duration = Math.max(3.5, words * 0.32);
 
+    this.insightSplit?.revert();
     const split = SplitText.create(this.insightTextEl, {
       type: 'chars, words',
       wordsClass: 'js-words',
     });
+    this.insightSplit = split;
 
     const tl = gsap
       .timeline({ paused: true })
@@ -245,6 +248,8 @@ export class AudioAndInsightsController {
   }
 
   destroy(): void {
+    this.insightSplit?.revert();
+    this.insightSplit = null;
     this.wave.stop();
     try {
       this.osc1?.stop();

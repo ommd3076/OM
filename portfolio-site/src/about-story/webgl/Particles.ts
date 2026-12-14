@@ -189,6 +189,26 @@ export class Particles {
     this.material.uniforms.uTime.value = elapsedMs * 0.0002;
   }
 
+  useCanvasAtlas(canvas: HTMLCanvasElement, cols = 1, rows = 1): void {
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.needsUpdate = true;
+
+    const total = Math.max(1, cols * rows);
+    this.material.uniforms.uTexture.value = tex;
+    this.material.uniforms.uAtlasCols.value = cols;
+    this.material.uniforms.uAtlasRows.value = rows;
+    this.material.uniforms.uUseAtlas.value = 1;
+
+    const attr = this.instancedGeometry.getAttribute('aTileIndex') as THREE.InstancedBufferAttribute;
+    for (let i = 0; i < attr.count; i++) {
+      attr.setX(i, Math.floor(Math.random() * total));
+    }
+    attr.needsUpdate = true;
+  }
+
   async useTextures(urls: string[] = []): Promise<void> {
     if (!urls.length) {
       this.material.uniforms.uUseAtlas.value = 0;
