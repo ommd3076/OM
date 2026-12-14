@@ -4,6 +4,7 @@ import SpiralClock from '../components/about/SpiralClock';
 import OrbitalType from '../components/hero/OrbitalType';
 import HelixOpening from '../components/opening/HelixOpening';
 import InkReveal from '../components/text/InkReveal';
+import PillCarousel from '../components/work/PillCarousel';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 const WORK_SLUGS = [
@@ -186,33 +187,7 @@ export default function HomePage() {
           <SectionMarker number="03" />
           <h2 className="section-heading">{showcaseIntro.heading}</h2>
           <p className="body-copy">{showcaseIntro.summary}</p>
-
-          <div className="work-grid">
-            {workProjects.map((project) => (
-              <Link
-                key={project.slug}
-                to={`/projects/${project.slug}`}
-                className="work-card"
-              >
-                <h3 className="sub-heading" style={{ marginBottom: 0 }}>
-                  {project.title}
-                </h3>
-                <p className="label-caps" style={{ margin: 0 }}>
-                  {project.subtitle}
-                </p>
-                <p className="body-copy" style={{ marginBottom: 0 }}>
-                  {project.previewSummary}
-                </p>
-                <ul className="stack-list">
-                  {project.stack.map((tech) => (
-                    <li key={tech} className="stack-pill">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </Link>
-            ))}
-          </div>
+          <PillCarousel projects={workProjects} />
         </section>
 
         <section id="principles" className="section-block">

@@ -95,3 +95,4 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - The new repo ommd3076/cerenetics-work-page was made PRIVATE (the owner can make it public on GitHub).
 - posts.design has no connector here; its two posts were studied in the browser instead.
 - Palette and section map follow the references (cream and ultramarine from sleep-well-creatives, capsules from the shader and carousel posts). See PLAN.md.
+- Work heading (portfolio.ts showcaseIntro) says "Eight public repositories and initiatives" while the new page shows five projects. Not changed (it is the owner's text). Owner: keep, or give the right number?
