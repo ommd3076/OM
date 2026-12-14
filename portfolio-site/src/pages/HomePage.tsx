@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import OrbitalType from '../components/hero/OrbitalType';
+import HelixOpening from '../components/opening/HelixOpening';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 const WORK_SLUGS = [
@@ -38,6 +40,10 @@ export default function HomePage() {
     showcaseProjects.find((project) => project.slug === slug),
   ).filter((project): project is NonNullable<typeof project> => Boolean(project));
 
+  const nameParts = identity.fullName.split(' ');
+  const heroNameFirstLine = nameParts.slice(0, 2).join(' ');
+  const heroNameSecondLine = nameParts.slice(2).join(' ');
+
   return (
     <>
       <nav className="dot-rail" aria-label={identity.fullName}>
@@ -52,16 +58,26 @@ export default function HomePage() {
       </nav>
 
       <main className="page-container">
-        {/* Section 0 (opening): placeholder */}
+        <HelixOpening />
 
         <section id="hero" className="section-block">
           <SectionMarker number="01" />
-          <p className="label-caps">{identity.roleHeadline}</p>
-          <h1 className="hero-name">{identity.fullName}</h1>
-          <p className="body-copy">{hero.summary}</p>
-          <p className="label-caps" style={{ marginTop: '32px' }}>
-            {hero.scrollCue}
-          </p>
+          <div className="hero-layout">
+            <div className="hero-copy">
+              <p className="label-caps">{identity.roleHeadline}</p>
+              <h1 className="hero-name">
+                <span className="hero-name-line">{heroNameFirstLine}</span>
+                <span className="hero-name-line">{heroNameSecondLine}</span>
+              </h1>
+              <p className="body-copy">{hero.summary}</p>
+              <p className="label-caps" style={{ marginTop: '32px' }}>
+                {hero.scrollCue}
+              </p>
+            </div>
+            <div className="hero-visual">
+              <OrbitalType />
+            </div>
+          </div>
         </section>
 
         <section id="about" className="section-block">

@@ -17,7 +17,7 @@
   --section-padding-y: 96px;
 
   /* Type Scale */
-  --hero-name-size: clamp(56px, 9vw, 152px);
+  --hero-name-size: clamp(52px, 7.2vw, 124px);
   --hero-name-line: 0.95;
 
   --label-size: 11px;
@@ -121,7 +121,14 @@ a {
   font-weight: 400;
   color: var(--ultramarine);
   margin: 0 0 24px;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: none;
+}
+
+.hero-name-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .section-heading {
@@ -290,4 +297,49 @@ a {
   text-decoration: underline;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
+}
+
+/* Hero layout with OrbitalType canvas */
+.hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.hero-orbital-canvas {
+  display: block;
+  width: 340px;
+  height: 340px;
+  max-width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 560px;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .hero-orbital-canvas {
+    width: 560px;
+    height: 560px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-layout {
+    gap: 48px;
+  }
 }

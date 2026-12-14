@@ -38,3 +38,4 @@ Route `/projects/:slug` holds a project detail page in the same system. There is
 6. **N7:** a QA pass covering reduced motion, 390 px mobile and 60 fps checks.
 
 Checks for every ticket are `npm run typecheck` and `npm run build`, plus my live check at 1536x864, 1536x690 and 390 wide.
+- N7 carry: hide the lower-left progress rail below 900px wide (it overlaps the hero sphere at 390).
