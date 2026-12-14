@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "portfolio-site",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4340",
+        "--strictPort"
+      ],
+      "port": 4340
+    },
+    {
+      "name": "story",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "portfolio-site",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4341",
+        "--strictPort",
+        "--force"
+      ],
+      "port": 4341
+    }
+  ]
+}

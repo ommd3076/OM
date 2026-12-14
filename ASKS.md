@@ -56,3 +56,7 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - Too cluttered, AI slop. Plan properly, then build.
 - 2026-12-14 Plan 3 done (Q1–Q3): glow buttons gone; AMOGHA sequence hero > big window > tools strip; project reel to the recording's timing; story with AMOGHA panels; AMOGHA footer; sphere, capsules, helix off Home. Checked live: 60 fps, 1536x864, 1536x690, 390 no overflow. Not checked: reduced motion, keyboard. Open: story's paper/code panels are AMOGHA's abstract ruled lines and grey bars (owner to judge); screenshots still awaited.
 - 2026-12-14 owner: hero cards never seen in full; want full fan, then separate and move out, then big window rises slowly, then tools strip with more spacing (audienceful pacing). Status: done (R1), checked live at 1536x864 in 200px steps and at 390.
+
+## 2026-12-14 overnight ask (owner, away)
+- Study github.com/ommd3076/animated-storytelling (a scroll story about a girl, "Sleep Well"): its motion choreography, design and storytelling. Build something like it for the About page, about Om. Keep every content beat and asset slot, but change everything to his taste and personality. Hard stop at 63% weekly usage. Status: in progress (cloned to refs/animated-storytelling, analysing).
+- Earlier the same day (suggestions only, nothing changed): clock ideas for the About spiral clock. Waiting on owner to choose.
