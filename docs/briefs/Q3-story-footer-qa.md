@@ -70,3 +70,6 @@ Write `C:\ommd3076\Proejcts\OM\docs\briefs\Q3-report.md` (under 50 lines): files
 ## Decisions from the main session (these override the text above)
 - No empty panels. Until `public/projects/featured.png` exists, the "done" panel shows the Constellation Lab title (italic serif) and its one-line description from portfolio.ts on #F4F4F5.
 - Story chapters: use benefits items [0], [3], [9] word for word, as proposed.
+
+## Carry from the Q2 live check
+- Reel details panel: the old and new texts overlap mid-cross-fade, so both are readable on top of each other. Make it sequential. The old text fades out over 180 ms (opacity, plus translateY 0 to -6px), then the new text fades in over 220 ms (translateY 6px to 0). Start the swap when the reel move starts. Only one text may be visible at any moment.

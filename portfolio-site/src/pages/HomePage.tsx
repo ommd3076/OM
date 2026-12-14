@@ -2,13 +2,26 @@ import { useEffect } from 'react';
 import CollegeBento from '../components/home/CollegeBento';
 import HeroFan from '../components/home/HeroFan';
 import NowBand from '../components/home/NowBand';
+import ProjectReel from '../components/home/ProjectReel';
 import SayHello from '../components/home/SayHello';
 import StoryPinned from '../components/home/StoryPinned';
 import ToolsStrip from '../components/home/ToolsStrip';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
+const WORK_SLUGS = [
+  'constellation-lab',
+  'costellar',
+  'rulecanvas',
+  'super-harness',
+  'meridian-folio',
+] as const;
+
 export default function HomePage() {
-  const { identity, showcaseIntro } = PORTFOLIO_DATA;
+  const { identity, showcaseIntro, showcaseProjects } = PORTFOLIO_DATA;
+
+  const workProjects = WORK_SLUGS.map((slug) =>
+    showcaseProjects.find((project) => project.slug === slug),
+  ).filter((project): project is NonNullable<typeof project> => Boolean(project));
 
   useEffect(() => {
     document.title = `${identity.fullName} — ${identity.roleHeadline}`;
@@ -37,7 +50,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="amogha-work-body" />
+          <div className="amogha-work-body">
+            <ProjectReel projects={workProjects} />
+          </div>
         </div>
       </section>
 
