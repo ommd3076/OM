@@ -28,7 +28,6 @@ export const WEBGL_SOURCES: ResourceSource[] = [
   { name: 'Rope', type: 'gltfModel', path: '/models/Rope.glb' },
   { name: 'LampScene', type: 'gltfModel', path: '/models/SceneLamp.glb' },
   { name: 'IntroScene', type: 'gltfModel', path: '/models/IntroScene2.glb' },
-  { name: 'Butterfly', type: 'gltfModel', path: '/models/Butterfly.glb' },
 ];
 
 export interface LoadedItems {
@@ -39,7 +38,6 @@ export interface LoadedItems {
   Rope: GLTF;
   LampScene: GLTF;
   IntroScene: GLTF;
-  Butterfly: GLTF;
   [key: string]: unknown;
 }
 
