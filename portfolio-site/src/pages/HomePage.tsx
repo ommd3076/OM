@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import SpiralClock from '../components/about/SpiralClock';
 import OrbitalType from '../components/hero/OrbitalType';
 import HelixOpening from '../components/opening/HelixOpening';
+import InkReveal from '../components/text/InkReveal';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 
 const WORK_SLUGS = [
@@ -32,9 +34,80 @@ function SectionMarker({ number }: { number: string }) {
 export default function HomePage() {
   const { identity, hero, about, showcaseIntro, showcaseProjects, benefits } = PORTFOLIO_DATA;
 
+  const aboutRef = useRef<HTMLElement | null>(null);
+  const arcBandRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     document.title = `${identity.fullName} — ${identity.roleHeadline}`;
   }, [identity.fullName, identity.roleHeadline]);
+
+  useEffect(() => {
+    const aboutEl = aboutRef.current;
+    const bandEl = arcBandRef.current;
+    if (!aboutEl || !bandEl) return;
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isReduced = mq.matches;
+    let rafId: number | null = null;
+    let destroyed = false;
+
+    const applyArc = (progress: number) => {
+      const vh = window.innerHeight || 864;
+      const maxRise = vh * 0.09;
+      const rise = maxRise * (1 - progress);
+      const bandH = bandEl.offsetHeight || 360;
+
+      if (rise < 0.25) {
+        const flatTop = Math.round(maxRise);
+        bandEl.style.clipPath = `ellipse(2000% 10000px at 50% ${10000 + flatTop}px)`;
+        return;
+      }
+
+      const ry = Math.max(bandH, maxRise / 0.30015);
+      const c = Math.max(0, Math.min(0.999999, 1 - rise / ry));
+      const rxPct = 50 / Math.sqrt(1 - c * c);
+      const cy = ry + (maxRise - rise);
+      bandEl.style.clipPath = `ellipse(${rxPct.toFixed(2)}% ${ry.toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
+    };
+
+    const update = () => {
+      rafId = null;
+      if (destroyed) return;
+      if (isReduced) {
+        applyArc(0);
+        return;
+      }
+      const vh = window.innerHeight || 864;
+      const rect = aboutEl.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.8)));
+      applyArc(progress);
+    };
+
+    const scheduleUpdate = () => {
+      if (destroyed || isReduced || rafId !== null) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    const onReducedChange = (e: MediaQueryListEvent) => {
+      isReduced = e.matches;
+      update();
+    };
+
+    update();
+    mq.addEventListener('change', onReducedChange);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      destroyed = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      mq.removeEventListener('change', onReducedChange);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
+  }, []);
 
   const workProjects = WORK_SLUGS.map((slug) =>
     showcaseProjects.find((project) => project.slug === slug),
@@ -69,7 +142,7 @@ export default function HomePage() {
                 <span className="hero-name-line">{heroNameFirstLine}</span>
                 <span className="hero-name-line">{heroNameSecondLine}</span>
               </h1>
-              <p className="body-copy">{hero.summary}</p>
+              <InkReveal text={hero.summary} className="body-copy" />
               <p className="label-caps" style={{ marginTop: '32px' }}>
                 {hero.scrollCue}
               </p>
@@ -80,25 +153,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="about" className="section-block">
-          <SectionMarker number="02" />
-          <p className="label-caps">{about.eyebrow}</p>
-          <h2 className="section-heading" style={{ marginTop: '12px' }}>
-            {about.title}
-          </h2>
-          <p className="body-copy">{about.deck}</p>
+        <section ref={aboutRef} id="about" className="section-block about-section">
+          <div ref={arcBandRef} className="about-arc-band">
+            <div className="page-container">
+              <SectionMarker number="02" />
+              <p className="label-caps">{about.eyebrow}</p>
+              <h2 className="section-heading" style={{ marginTop: '12px' }}>
+                {about.title}
+              </h2>
+              <InkReveal text={about.deck} className="body-copy" />
+            </div>
+          </div>
 
-          <div style={{ display: 'grid', gap: '32px', marginTop: '40px' }}>
-            {about.sections.map((section) => (
-              <div key={section.index}>
-                <h3 className="sub-heading">{section.heading}</h3>
-                {section.paragraphs.map((paragraph, idx) => (
-                  <p key={idx} className="body-copy">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            ))}
+          <div className="about-content-grid">
+            <div style={{ display: 'grid', gap: '32px' }}>
+              {about.sections.map((section) => (
+                <div key={section.index}>
+                  <h3 className="sub-heading">{section.heading}</h3>
+                  {section.paragraphs.map((paragraph, idx) => (
+                    <p key={idx} className="body-copy">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <SpiralClock />
           </div>
         </section>
 

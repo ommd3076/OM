@@ -39,3 +39,4 @@ Route `/projects/:slug` holds a project detail page in the same system. There is
 
 Checks for every ticket are `npm run typecheck` and `npm run build`, plus my live check at 1536x864, 1536x690 and 390 wide.
 - N7 carry: hide the lower-left progress rail below 900px wide (it overlaps the hero sphere at 390).
+- N7 carry: SpiralClock tracer should sit at the spiral point on the clock angle seconds × 6° (as R1), not move by arc length; numerals 5 and 8 sit within about 15 px of the pivot, so push them to the next turn outward.

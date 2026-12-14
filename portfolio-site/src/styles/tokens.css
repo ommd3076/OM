@@ -338,6 +338,69 @@ a {
   }
 }
 
+/* About section: arc horizon band + two-column grid with SpiralClock */
+.about-section {
+  padding-top: 0;
+}
+
+.about-arc-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background-color: var(--ultramarine);
+  color: var(--cream);
+  padding-top: calc(9vh + 64px);
+  padding-bottom: 72px;
+  clip-path: ellipse(70% 100% at 50% 100%);
+}
+
+.about-arc-band .section-marker {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.about-arc-band .label-caps,
+.about-arc-band .section-heading,
+.about-arc-band .body-copy {
+  color: var(--cream);
+}
+
+.about-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  margin-top: 64px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .about-content-grid {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 48px;
+  }
+}
+
+.spiral-clock-panel {
+  width: 100%;
+  aspect-ratio: 440 / 560;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: var(--cobalt);
+}
+
+@media (min-width: 768px) {
+  .spiral-clock-panel {
+    width: 440px;
+    height: 560px;
+    aspect-ratio: auto;
+  }
+}
+
+.spiral-clock-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 @media (min-width: 1200px) {
   .hero-layout {
     gap: 48px;
