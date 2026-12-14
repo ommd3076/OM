@@ -119,3 +119,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Reference voice/music clips removed from use (another creator's). Sound off by default; the toggle plays a quiet generated drone. Insights show as timed text. Ask: do you want your own voice clips for the 6 insights?
 - Rights: the 3D models, fonts and textures came with that repo. If they are not yours to use, say so and they get replaced.
 - Not shown (unconfirmed in data): "presented at IEEE AIEI", PRISM status, EVA, SOMU, Kannada film.
+
+## 2026-12-15: AI Studio prompt choices (easy to change in docs/new-build/AI-STUDIO-PROMPT.md)
+- Lamp replaced by an open laptop on a desk with a glowing terminal screen (same timing as the lamp).
+- The man: low-poly figure built from three.js primitives unless AI Studio can load a man GLB; the figure slot in beat 6 uses om-portrait.png.
+- Particles keep their motion with a thin stroke sprite instead of dots; insight indicator dots kept as UI.
+- "A note from Om" letter modal kept on the About page (not a Notes page).

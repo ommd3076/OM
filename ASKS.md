@@ -60,3 +60,7 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 ## 2026-12-14 overnight ask (owner, away)
 - Study github.com/ommd3076/animated-storytelling (a scroll story about a girl, "Sleep Well"): its motion choreography, design and storytelling. Build something like it for the About page, about Om. Keep every content beat and asset slot, but change everything to his taste and personality. Hard stop at 63% weekly usage. Status: done (S0-S8, commits 8c04f76..latest). Checked live at 1536x864, 1536x690 and 390: every section, 60 fps, no sideways scroll, no console errors on a fresh load. Not checked: reduced motion (can't emulate), keyboard walk, side by side with the running reference (not installed). Waiting on owner: voice clips, model rights (QUESTIONS.md).
 - Earlier the same day (suggestions only, nothing changed): clock ideas for the About spiral clock. Waiting on owner to choose.
+
+## 2026-12-15: About story via Google AI Studio
+- Owner: the AGY version removed animations, used placeholder cards, changed too little; wants no top symbol, no dots, a man instead of the girl, something else instead of the lamp; wants an exhaustive prompt to paste into an AI Studio Remix of animated-storytelling.
+- Status: done. Prompt at docs/new-build/AI-STUDIO-PROMPT.md (Haiku draft, main-session review: original cans kept with new labels, phone sleep props hidden, EVA removed, only GitHub/LinkedIn/email links). Not tested in AI Studio.
