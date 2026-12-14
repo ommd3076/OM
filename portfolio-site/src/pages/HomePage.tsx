@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SpiralClock from '../components/about/SpiralClock';
+import FooterHelix from '../components/footer/FooterHelix';
 import OrbitalType from '../components/hero/OrbitalType';
 import HelixOpening from '../components/opening/HelixOpening';
+import CapsuleStack from '../components/principles/CapsuleStack';
 import InkReveal from '../components/text/InkReveal';
 import PillCarousel from '../components/work/PillCarousel';
 import { PORTFOLIO_DATA } from '../data/portfolio';
@@ -37,10 +39,44 @@ export default function HomePage() {
 
   const aboutRef = useRef<HTMLElement | null>(null);
   const arcBandRef = useRef<HTMLDivElement | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('hero');
 
   useEffect(() => {
     document.title = `${identity.fullName} — ${identity.roleHeadline}`;
   }, [identity.fullName, identity.roleHeadline]);
+
+  useEffect(() => {
+    const ratios = new Map<string, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          ratios.set(entry.target.id, entry.intersectionRatio);
+        }
+        let bestId = '';
+        let bestScore = 0;
+        for (const item of RAIL_SECTIONS) {
+          const r = ratios.get(item.id) ?? 0;
+          // #work is 500vh tall on desktop, so its max intersectionRatio is ~0.2
+          const threshold = item.id === 'work' ? 0.12 : 0.5;
+          if (r >= threshold && r > bestScore) {
+            bestScore = r;
+            bestId = item.id;
+          }
+        }
+        if (bestId) {
+          setActiveSection(bestId);
+        }
+      },
+      { threshold: [0.12, 0.5] },
+    );
+
+    for (const item of RAIL_SECTIONS) {
+      const el = document.getElementById(item.id);
+      if (el) io.observe(el);
+    }
+
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const aboutEl = aboutRef.current;
@@ -127,6 +163,7 @@ export default function HomePage() {
             href={`#${item.id}`}
             className="dot-rail-link"
             aria-label={item.marker}
+            aria-current={activeSection === item.id ? 'true' : undefined}
           />
         ))}
       </nav>
@@ -194,36 +231,37 @@ export default function HomePage() {
           <SectionMarker number="04" />
           <h2 className="section-heading">{benefits.heading}</h2>
           <p className="body-copy">{benefits.summary}</p>
-
-          <ol className="principles-list">
-            {benefits.items.map((item) => (
-              <li key={item.index} className="principle-item">
-                <span className="label-caps">{item.index}</span>
-                <strong className="sub-heading" style={{ marginBottom: 0 }}>
-                  {item.title}
-                </strong>
-                <p className="body-copy" style={{ marginBottom: 0 }}>
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <CapsuleStack items={benefits.items} />
         </section>
 
         <section id="notes" className="section-block">
           <SectionMarker number="05" />
-          <div className="notes-grid">
-            <img
-              src="/om-portrait.png"
-              alt="Portrait of Om M Doddamani"
-              className="portrait-img"
-            />
-            <div>
-              <p className="body-copy">{identity.education}</p>
-              <p className="body-copy">
+          <div className="bento-grid">
+            <div className="bento-card bento-card--ultramarine bento-card--portrait">
+              <img
+                src="/om-portrait.png"
+                alt="Portrait of Om M Doddamani"
+                className="portrait-img"
+              />
+            </div>
+
+            <div className="bento-card bento-card--cream bento-card--education">
+              <h3 className="bento-heading">Education</h3>
+              <p className="body-copy" style={{ marginBottom: 0 }}>
+                {identity.education}
+              </p>
+            </div>
+
+            <div className="bento-card bento-card--ultramarine bento-card--papers">
+              <h3 className="bento-heading">Papers</h3>
+              <p className="body-copy" style={{ marginBottom: 0 }}>
                 A few papers are under review. One is accepted at Elsevier and not yet published.
               </p>
-              <ul className="link-row">
+            </div>
+
+            <div className="bento-card bento-card--cream bento-card--contact">
+              <h3 className="bento-heading">Contact</h3>
+              <ul className="link-row" style={{ margin: 0 }}>
                 <li>
                   <a className="inline-link label-caps" href={`mailto:${identity.email}`}>
                     {identity.email}
@@ -258,26 +296,29 @@ export default function HomePage() {
           <SectionMarker number="06" />
           <h2 className="section-heading">{identity.fullName}</h2>
           <p className="body-copy">{identity.footerBio}</p>
-          <ul className="link-row">
-            {identity.footerProfileLinks.map((link) => (
-              <li key={link.id}>
-                {link.isRoute ? (
-                  <Link className="inline-link label-caps" to={link.href}>
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    className="inline-link label-caps"
-                    href={link.href}
-                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
+          <div className="footer-links-row">
+            <FooterHelix />
+            <ul className="link-row" style={{ margin: 0 }}>
+              {identity.footerProfileLinks.map((link) => (
+                <li key={link.id}>
+                  {link.isRoute ? (
+                    <Link className="inline-link label-caps" to={link.href}>
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a
+                      className="inline-link label-caps"
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
           <p className="label-caps" style={{ marginTop: '32px' }}>
             {identity.copyrightLine}
           </p>
