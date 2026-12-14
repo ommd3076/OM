@@ -5749,12 +5749,13 @@ body {
 
 html {
 	font-size: calc(100vw / 1920 * 10);
+	overflow-x: clip;
 }
 
 body {
 	width: 100svw;
-	overflow: hidden;
-	overflow-y: auto;
+	overflow-x: clip;
+	overflow-y: visible;
 	scrollbar-width: none;
 }
 
