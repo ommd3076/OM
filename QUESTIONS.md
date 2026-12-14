@@ -100,3 +100,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 ## 2026-12-14 Plan 2 (owner answered)
 - Home = AMOGHA order + audienceful light/dark rhythm + AMOGHA taste; blue page -> /about; owner supplies hero screenshots. Full map in docs/new-build/PLAN-2.md.
 - My calls (easy to change): hero cards show the project name in type until screenshots land in `portfolio-site/public/projects/hero-1..5`; spiral clock sits in the dark "Where I am now" band; pill reel is the Featured project; orbital sphere illustrates "How a project goes"; capsules follow the bento.
+
+## 2026-12-14 P3/P4 calls (easy to change)
+- Pill reel uses blue and black pills (no orange, no photos); the centre card shows Constellation Lab.
+- Portrait stays only on /about (CLAUDE.md rule), so the Home bento has Education, Papers and Contact.
+- "How a project goes" uses three of your existing principle lines word for word; those also appear in the capsules further down. Say if you want different text there.
+- "Say hello" line uses your existing toast title text from portfolio.ts.

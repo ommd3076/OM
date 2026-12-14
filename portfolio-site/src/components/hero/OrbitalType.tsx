@@ -16,10 +16,15 @@ const COLOR_CREAM = '#FEF1D0';
 const COLOR_INK = '#0E0E2C';
 const COLOR_ORANGE = '#F5A623';
 const COLOR_COBALT = '#2348D8';
+const COLOR_DARK_BASE = '#E8E6F0';
+const COLOR_DARK_BLUE = '#3D7BFF';
 
-// Highlight styles: 0 = ultramarine bg + cream text, 1 = orange bg + ink text, 2 = cobalt bg + cream text
-const HL_BG = [COLOR_ULTRAMARINE, COLOR_ORANGE, COLOR_COBALT] as const;
-const HL_ATLAS_IDX = [1, 2, 1] as const; // 0: ultramarine, 1: cream, 2: ink
+export type OrbitalPalette = 'cream' | 'dark';
+
+// Highlight styles: 0 = ultramarine bg + light text, 1 = orange bg + ink text, 2 = blue bg + light text
+const HL_BG_CREAM = [COLOR_ULTRAMARINE, COLOR_ORANGE, COLOR_COBALT] as const;
+const HL_BG_DARK = [COLOR_ULTRAMARINE, COLOR_ORANGE, COLOR_DARK_BLUE] as const;
+const HL_ATLAS_IDX = [1, 2, 1] as const; // 0: base, 1: light, 2: ink
 
 interface StreamToken {
   text: string;
@@ -87,6 +92,7 @@ function buildAtlasSet(
   fontSize: number,
   dpr: number,
   measureChar: (ch: string) => number,
+  palette: OrbitalPalette,
 ): AtlasSet {
   const cellH = Math.ceil(fontSize * 1.45);
   const metrics: GlyphMetric[] = [];
@@ -109,7 +115,10 @@ function buildAtlasSet(
     totalW += cellW;
   }
 
-  const colors = [COLOR_ULTRAMARINE, COLOR_CREAM, COLOR_INK] as const;
+  const colors =
+    palette === 'dark'
+      ? ([COLOR_DARK_BASE, COLOR_DARK_BASE, COLOR_INK] as const)
+      : ([COLOR_ULTRAMARINE, COLOR_CREAM, COLOR_INK] as const);
   const canvases = colors.map((color) => {
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.ceil(totalW * dpr));
@@ -168,10 +177,13 @@ function fillHighlights(out: Int8Array, seeded: boolean): void {
   }
 }
 
-export default function OrbitalType() {
+export default function OrbitalType({ palette = 'cream' }: { palette?: OrbitalPalette }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const isDark = palette === 'dark';
+    const hlBg = isDark ? HL_BG_DARK : HL_BG_CREAM;
+    const backAlpha = isDark ? 0.35 : 0.25;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -250,7 +262,7 @@ export default function OrbitalType() {
         return w;
       };
 
-      atlasSet = buildAtlasSet(uniqueChars, fontSpec, fontSize, dpr, measureChar);
+      atlasSet = buildAtlasSet(uniqueChars, fontSpec, fontSize, dpr, measureChar, palette);
 
       const R = 0.42 * cssSize;
       const tmpRingIdx: number[] = [];
@@ -414,8 +426,8 @@ export default function OrbitalType() {
       const hlHalfH = (fontSize + 4) * 0.5;
       const hlH = fontSize + 4;
 
-      // Pass 1: back half (z < 0) at 25% alpha
-      ctx.globalAlpha = 0.25;
+      // Pass 1: back half (z < 0)
+      ctx.globalAlpha = backAlpha;
       for (let i = 0; i < glyphCount; i++) {
         if (!pVisible[i] || pZ[i] >= 0) continue;
         const m11 = pM11[i];
@@ -428,7 +440,7 @@ export default function OrbitalType() {
 
         if (hl >= 0) {
           const adv = gAdvance[i];
-          ctx.fillStyle = HL_BG[hl];
+          ctx.fillStyle = hlBg[hl];
           ctx.fillRect(-adv * 0.5, -hlHalfH, adv, hlH);
           ctx.drawImage(
             canvases[HL_ATLAS_IDX[hl]],
@@ -470,7 +482,7 @@ export default function OrbitalType() {
 
         if (hl >= 0) {
           const adv = gAdvance[i];
-          ctx.fillStyle = HL_BG[hl];
+          ctx.fillStyle = hlBg[hl];
           ctx.fillRect(-adv * 0.5, -hlHalfH, adv, hlH);
           ctx.drawImage(
             canvases[HL_ATLAS_IDX[hl]],
@@ -601,7 +613,7 @@ export default function OrbitalType() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotionQuery.removeEventListener('change', onReducedChange);
     };
-  }, []);
+  }, [palette]);
 
   return <canvas ref={canvasRef} className="hero-orbital-canvas" aria-hidden="true" />;
 }
