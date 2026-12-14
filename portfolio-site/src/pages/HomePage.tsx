@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
+import CollegeBento from '../components/home/CollegeBento';
 import FeaturedReel from '../components/home/FeaturedReel';
 import HeroFan from '../components/home/HeroFan';
 import NowBand from '../components/home/NowBand';
+import PrinciplesBand from '../components/home/PrinciplesBand';
+import SayHello from '../components/home/SayHello';
 import StoryPinned from '../components/home/StoryPinned';
 import PillCarousel from '../components/work/PillCarousel';
 import { PORTFOLIO_DATA } from '../data/portfolio';
@@ -56,6 +59,9 @@ export default function HomePage() {
       <NowBand />
       <FeaturedReel />
       <StoryPinned />
+      <CollegeBento />
+      <PrinciplesBand />
+      <SayHello />
     </main>
   );
 }

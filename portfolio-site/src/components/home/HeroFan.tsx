@@ -27,9 +27,12 @@ export default function HeroFan() {
   const { identity, hero, showcaseProjects } = PORTFOLIO_DATA;
   const cards = showcaseProjects.slice(0, 5);
 
-  const spaceIdx = identity.fullName.indexOf(' ');
-  const firstName = spaceIdx > 0 ? identity.fullName.slice(0, spaceIdx) : identity.fullName;
-  const lastName = spaceIdx > 0 ? identity.fullName.slice(spaceIdx + 1) : '';
+  const lastSpaceIdx = identity.fullName.lastIndexOf(' ');
+  const firstName =
+    lastSpaceIdx > 0
+      ? identity.fullName.slice(0, lastSpaceIdx).replace(/ /g, '\u00A0')
+      : identity.fullName;
+  const lastName = lastSpaceIdx > 0 ? identity.fullName.slice(lastSpaceIdx + 1) : '';
 
   const [cardImages, setCardImages] = useState<Array<string | null>>(() =>
     Array.from({ length: 5 }, () => null),

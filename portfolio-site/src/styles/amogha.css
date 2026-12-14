@@ -164,6 +164,23 @@
   padding: 0 21px;
 }
 
+@media (max-width: 639px) {
+  .amogha .amogha-header-inner {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+
+  .amogha .glow-btn--sm {
+    height: 36px;
+    min-width: 0;
+  }
+
+  .amogha .glow-btn--sm .glow-btn__fill {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+}
+
 /* SiteFooter (dark) */
 .amogha .amogha-footer {
   background-color: var(--amogha-dark);
@@ -219,11 +236,21 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 24px;
-  margin-bottom: 80px;
+  margin-bottom: 40px;
   font-family: var(--amogha-ui);
   font-size: 14px;
   line-height: 20px;
   color: var(--amogha-dark-secondary);
+}
+
+.amogha .amogha-footer-helix-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.amogha .amogha-footer-helix-row .footer-helix-wrap {
+  margin: 0 auto;
 }
 
 .amogha .amogha-footer-links {
@@ -449,7 +476,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: 64px;
+  font-size: clamp(48px, 14vw, 64px);
   line-height: 1;
   letter-spacing: 0;
   color: var(--amogha-ink);
@@ -1055,6 +1082,150 @@
   .amogha .story-wrap.story-motion .story-mark::before {
     transition: none;
   }
+}
+
+/* Home #work carry item: AMOGHA blue #0A66FF pills + #F4F4F5 card with #131313 text */
+.amogha-home #work .work-pill-card {
+  background-color: #0A66FF;
+  color: #FFFFFF;
+}
+
+.amogha-home #work .work-pill-index,
+.amogha-home #work .work-pill-title,
+.amogha-home #work .work-pill-stack {
+  color: #FFFFFF;
+}
+
+.amogha-home #work .drum-card-expanded,
+.amogha-home #work .drum-pill-collapsed {
+  background-color: #F4F4F5;
+  border-color: rgba(19, 19, 19, 0.12);
+  color: #131313;
+}
+
+.amogha-home #work .drum-card-title,
+.amogha-home #work .drum-card-subtitle,
+.amogha-home #work .drum-card-summary,
+.amogha-home #work .inline-link {
+  color: #131313;
+}
+
+.amogha-home #work .stack-pill {
+  border-color: rgba(19, 19, 19, 0.22);
+  color: #131313;
+}
+
+/* Band 6: College & papers bento */
+.amogha .amogha-college-body {
+  padding: 0 20px 80px;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-college-body {
+    padding: 0 50px 80px;
+  }
+}
+
+.amogha .amogha-bento-grid {
+  margin-top: 0;
+}
+
+.amogha-home #college .bento-card--cream {
+  background-color: #F4F4F5;
+  color: #131313;
+  border: 1px solid rgba(19, 19, 19, 0.08);
+}
+
+.amogha-home #college .bento-card--cream:hover {
+  border-color: rgba(19, 19, 19, 0.22);
+}
+
+.amogha-home #college .bento-card--cream .bento-heading,
+.amogha-home #college .bento-card--cream .body-copy,
+.amogha-home #college .bento-card--cream .inline-link {
+  color: #131313;
+}
+
+.amogha-home #college .bento-card--ultramarine {
+  background-color: #0A66FF;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+}
+
+.amogha-home #college .bento-card--ultramarine:hover {
+  border-color: #3D7BFF;
+}
+
+.amogha-home #college .bento-card--ultramarine .bento-heading,
+.amogha-home #college .bento-card--ultramarine .body-copy {
+  color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  .amogha .amogha-bento-grid .bento-card--education,
+  .amogha .amogha-bento-grid .bento-card--papers {
+    grid-column: span 6;
+  }
+
+  .amogha .amogha-bento-grid .bento-card--contact {
+    grid-column: span 12;
+  }
+}
+
+/* Band 7: Principles */
+.amogha .amogha-principles-body {
+  padding: 0 20px 80px;
+}
+
+@media (min-width: 700px) {
+  .amogha .amogha-principles-body {
+    padding: 0 50px 80px;
+  }
+}
+
+.amogha .amogha-principles-body .capsule-stack {
+  margin-top: 0;
+}
+
+/* Band 8: Say hello */
+.amogha .cta-band {
+  min-height: 724px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+}
+
+@media (min-width: 700px) {
+  .amogha .cta-band {
+    padding: 60px 50px;
+  }
+}
+
+.amogha .cta-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 39px;
+  color: #ffffff;
+  font-synthesis: none;
+}
+
+.amogha .cta-line {
+  margin: 12px 0 0;
+  font-family: var(--amogha-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.amogha .cta-btn-wrap {
+  margin-top: 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -63,9 +63,71 @@ const CAPSULE_PALETTES: readonly CapsulePalette[] = [
   },
 ];
 
+const AMOGHA_PALETTES: readonly CapsulePalette[] = [
+  {
+    gradient:
+      'radial-gradient(circle at 22% 35%, #3D7BFF 0%, transparent 60%), radial-gradient(circle at 78% 65%, #0A66FF 0%, #0A66FF 100%)',
+    textColor: '#FFFFFF',
+  },
+  {
+    // Capsule 2: single #F5A623 stop + blue family
+    gradient:
+      'radial-gradient(circle at 24% 50%, #F5A623 0%, transparent 45%), radial-gradient(circle at 75% 40%, #9DBBFF 0%, #E9EEF9 100%)',
+    textColor: '#131313',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 30% 30%, #9DBBFF 0%, transparent 55%), radial-gradient(circle at 80% 70%, #0A66FF 0%, #3D7BFF 100%)',
+    textColor: '#FFFFFF',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 20% 60%, #9DBBFF 0%, transparent 58%), radial-gradient(circle at 76% 35%, #E9EEF9 0%, #E9EEF9 100%)',
+    textColor: '#131313',
+  },
+  {
+    // Capsule 5: single #F5A623 stop + blue family
+    gradient:
+      'radial-gradient(circle at 35% 40%, #F5A623 0%, transparent 42%), radial-gradient(circle at 72% 60%, #3D7BFF 0%, #0A66FF 100%)',
+    textColor: '#FFFFFF',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 22% 45%, #E9EEF9 0%, transparent 60%), radial-gradient(circle at 78% 55%, #9DBBFF 0%, #9DBBFF 100%)',
+    textColor: '#131313',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 28% 55%, #0A66FF 0%, transparent 58%), radial-gradient(circle at 82% 30%, #9DBBFF 0%, #3D7BFF 100%)',
+    textColor: '#FFFFFF',
+  },
+  {
+    // Capsule 8: single #F5A623 stop + blue family
+    gradient:
+      'radial-gradient(circle at 20% 45%, #F5A623 0%, transparent 44%), radial-gradient(circle at 75% 65%, #E9EEF9 0%, #9DBBFF 100%)',
+    textColor: '#131313',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 30% 65%, #3D7BFF 0%, transparent 58%), radial-gradient(circle at 75% 35%, #0A66FF 0%, #0A66FF 100%)',
+    textColor: '#FFFFFF',
+  },
+  {
+    gradient:
+      'radial-gradient(circle at 25% 35%, #9DBBFF 0%, transparent 60%), radial-gradient(circle at 80% 70%, #E9EEF9 0%, #E9EEF9 100%)',
+    textColor: '#131313',
+  },
+];
+
 const REDUCED_WIDTHS = [0.58, 0.84, 0.66, 1.0, 0.72, 0.9, 0.6, 0.96, 0.78, 0.88] as const;
 
-export default function CapsuleStack({ items }: { items: readonly BenefitItem[] }) {
+export default function CapsuleStack({
+  items,
+  palette = 'cream',
+}: {
+  items: readonly BenefitItem[];
+  palette?: 'cream' | 'amogha';
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [isReduced, setIsReduced] = useState<boolean>(() =>
     typeof window !== 'undefined'
@@ -236,10 +298,12 @@ export default function CapsuleStack({ items }: { items: readonly BenefitItem[] 
     };
   }, [isReduced, items.length]);
 
+  const palettes = palette === 'amogha' ? AMOGHA_PALETTES : CAPSULE_PALETTES;
+
   return (
     <div ref={stackRef} className="capsule-stack">
       {items.map((item, i) => {
-        const palette = CAPSULE_PALETTES[i % CAPSULE_PALETTES.length];
+        const activePalette = palettes[i % palettes.length];
         const isOpen = openIndex === i;
         const shortIndex = String(i + 1).padStart(2, '0');
 
@@ -276,7 +340,7 @@ export default function CapsuleStack({ items }: { items: readonly BenefitItem[] 
                     meshRefs.current[i] = el;
                   }}
                   className="capsule-mesh"
-                  style={{ background: palette.gradient }}
+                  style={{ background: activePalette.gradient }}
                 />
               </span>
               <span
@@ -284,7 +348,7 @@ export default function CapsuleStack({ items }: { items: readonly BenefitItem[] 
                   labelRefs.current[i] = el;
                 }}
                 className="capsule-label"
-                style={{ color: palette.textColor }}
+                style={{ color: activePalette.textColor }}
               >
                 <span className="capsule-index">{shortIndex}</span>
                 <span className="capsule-title">{item.title}</span>

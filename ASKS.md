@@ -46,3 +46,4 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 
 ## 2026-12-14 new ask (owner)
 - Home `/` must take its layout from AMOGHA (localhost:4331 `/`) and the structure of https://www.audienceful.com/, using the non-Indian components in `refs/`. The current blue single page can become the About page. Ask questions first, then plan and execute. Status: in progress (questions).
+- 2026-12-14 Plan 2 status: Home rebuilt in AMOGHA order with audienceful light/dark rhythm (P1–P4 + fixes), blue page at /about. Checked live: 60 fps, 1536x864, 1536x690, 390 (no sideways scroll), side by side with AMOGHA hero. Not checked: reduced-motion emulation, keyboard walk. Waiting on owner: hero screenshots in portfolio-site/public/projects/hero-1..5.

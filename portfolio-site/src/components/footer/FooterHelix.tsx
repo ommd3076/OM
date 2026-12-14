@@ -13,6 +13,10 @@ const HIGHLIGHT_RATIO = 0.12;
 const COLOR_ULTRAMARINE = '#1C1C8C';
 const COLOR_INK = '#0E0E2C';
 const COLOR_ORANGE = '#F5A623';
+const COLOR_DARK_BASE = '#E8E6F0';
+const COLOR_DARK_BLUE = '#3D7BFF';
+
+export type HelixPalette = 'cream' | 'dark';
 
 interface StreamToken {
   text: string;
@@ -57,6 +61,7 @@ function buildAtlasSet(
   fontSize: number,
   dpr: number,
   measureChar: (ch: string) => number,
+  palette: HelixPalette,
 ): AtlasSet {
   const cellH = Math.ceil(fontSize * 1.45);
   const metrics: GlyphMetric[] = [];
@@ -79,7 +84,8 @@ function buildAtlasSet(
     totalW += cellW;
   }
 
-  const colors = [COLOR_ULTRAMARINE, COLOR_INK] as const;
+  const baseColor = palette === 'dark' ? COLOR_DARK_BASE : COLOR_ULTRAMARINE;
+  const colors = [baseColor, COLOR_INK] as const;
   const canvases = colors.map((color) => {
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.ceil(totalW * dpr));
@@ -105,7 +111,7 @@ function buildAtlasSet(
   return { canvases, metrics, charToIdx };
 }
 
-function fillHighlights(out: Uint8Array, seeded: boolean): void {
+function fillHighlights(out: Uint8Array, seeded: boolean, isDark: boolean): void {
   out.fill(0);
   if (out.length === 0) return;
 
@@ -117,7 +123,7 @@ function fillHighlights(out: Uint8Array, seeded: boolean): void {
     };
     for (let i = 0; i < out.length; i++) {
       if (nextRand() < HIGHLIGHT_RATIO) {
-        out[i] = 1;
+        out[i] = isDark ? (i % 2 === 0 ? 1 : 2) : 1;
       }
     }
     return;
@@ -125,16 +131,18 @@ function fillHighlights(out: Uint8Array, seeded: boolean): void {
 
   for (let i = 0; i < out.length; i++) {
     if (Math.random() < HIGHLIGHT_RATIO) {
-      out[i] = 1;
+      out[i] = isDark ? (Math.random() < 0.5 ? 1 : 2) : 1;
     }
   }
 }
 
-export default function FooterHelix() {
+export default function FooterHelix({ palette = 'cream' }: { palette?: HelixPalette }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const isDark = palette === 'dark';
+    const backAlpha = isDark ? 0.35 : 0.25;
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
@@ -210,7 +218,7 @@ export default function FooterHelix() {
         return w;
       };
 
-      atlasSet = buildAtlasSet(uniqueChars, fontSpec, fontSize, dpr, measureChar);
+      atlasSet = buildAtlasSet(uniqueChars, fontSpec, fontSize, dpr, measureChar, palette);
 
       const dsPerRad = Math.sqrt(RADIUS * RADIUS + PITCH_PER_RAD * PITCH_PER_RAD);
       const totalArc = TURNS * 2 * Math.PI * dsPerRad;
@@ -279,7 +287,7 @@ export default function FooterHelix() {
       pM12 = new Float32Array(glyphCount);
 
       wordHighlights = new Uint8Array(nextWordId);
-      fillHighlights(wordHighlights, isReduced);
+      fillHighlights(wordHighlights, isReduced, isDark);
     };
 
     const drawFrame = (t: number) => {
@@ -326,8 +334,8 @@ export default function FooterHelix() {
       const hlHalfH = (fontSize + 4) * 0.5;
       const hlH = fontSize + 4;
 
-      // Pass 1: back half (z < 0) at 25% alpha
-      ctx.globalAlpha = 0.25;
+      // Pass 1: back half (z < 0)
+      ctx.globalAlpha = backAlpha;
       for (let i = 0; i < glyphCount; i++) {
         if (pZ[i] >= 0) continue;
         const m11 = pM11[i];
@@ -335,15 +343,15 @@ export default function FooterHelix() {
         ctx.setTransform(m11, m12, -m12, m11, pSX[i], pSY[i]);
 
         const wid = gWordId[i];
-        const isHl = wid >= 0 && wordHighlights[wid] === 1;
+        const hl = wid >= 0 ? wordHighlights[wid] : 0;
         const m = metrics[gAtlasIdx[i]];
 
-        if (isHl) {
+        if (hl > 0) {
           const adv = gAdvance[i];
-          ctx.fillStyle = COLOR_ORANGE;
+          ctx.fillStyle = hl === 2 ? COLOR_DARK_BLUE : COLOR_ORANGE;
           ctx.fillRect(-adv * 0.5, -hlHalfH, adv, hlH);
           ctx.drawImage(
-            canvases[1],
+            canvases[hl === 2 ? 0 : 1],
             m.sx,
             m.sy,
             m.sw,
@@ -377,15 +385,15 @@ export default function FooterHelix() {
         ctx.setTransform(m11, m12, -m12, m11, pSX[i], pSY[i]);
 
         const wid = gWordId[i];
-        const isHl = wid >= 0 && wordHighlights[wid] === 1;
+        const hl = wid >= 0 ? wordHighlights[wid] : 0;
         const m = metrics[gAtlasIdx[i]];
 
-        if (isHl) {
+        if (hl > 0) {
           const adv = gAdvance[i];
-          ctx.fillStyle = COLOR_ORANGE;
+          ctx.fillStyle = hl === 2 ? COLOR_DARK_BLUE : COLOR_ORANGE;
           ctx.fillRect(-adv * 0.5, -hlHalfH, adv, hlH);
           ctx.drawImage(
-            canvases[1],
+            canvases[hl === 2 ? 0 : 1],
             m.sx,
             m.sy,
             m.sw,
@@ -424,7 +432,7 @@ export default function FooterHelix() {
 
       frameCount++;
       if (frameCount % 2 === 0) {
-        fillHighlights(wordHighlights, false);
+        fillHighlights(wordHighlights, false, isDark);
       }
 
       drawFrame(elapsed);
@@ -479,7 +487,7 @@ export default function FooterHelix() {
 
     const onReducedChange = (e: MediaQueryListEvent) => {
       isReduced = e.matches;
-      fillHighlights(wordHighlights, isReduced);
+      fillHighlights(wordHighlights, isReduced, isDark);
       syncLoop();
     };
     reducedMotionQuery.addEventListener('change', onReducedChange);
@@ -503,7 +511,7 @@ export default function FooterHelix() {
       document.removeEventListener('visibilitychange', onVisibility);
       reducedMotionQuery.removeEventListener('change', onReducedChange);
     };
-  }, []);
+  }, [palette]);
 
   return (
     <div ref={containerRef} className="footer-helix-wrap">
