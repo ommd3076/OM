@@ -1,5 +1,4 @@
 import { PORTFOLIO_DATA } from '../../data/portfolio';
-import GlowButton from '../ui/GlowButton';
 
 export default function SayHello() {
   const { identity } = PORTFOLIO_DATA;
@@ -17,9 +16,9 @@ export default function SayHello() {
           </h2>
           <p className="cta-line">{identity.toastTitle}</p>
           <div className="cta-btn-wrap">
-            <GlowButton size="md" href={`mailto:${identity.email}`}>
+            <a className="cta-btn" href={`mailto:${identity.email}`}>
               Contact me
-            </GlowButton>
+            </a>
           </div>
         </div>
       </div>

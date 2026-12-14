@@ -106,3 +106,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Portrait stays only on /about (CLAUDE.md rule), so the Home bento has Education, Papers and Contact.
 - "How a project goes" uses three of your existing principle lines word for word; those also appear in the capsules further down. Say if you want different text there.
 - "Say hello" line uses your existing toast title text from portfolio.ts.
+
+## 2026-12-14 Plan 3 calls (easy to change)
+- Big window after the hero holds Constellation Lab; drop a screenshot at portfolio-site/public/projects/featured.png.
+- Project reel pills use the same hero-1..5 screenshots; until then solid blue/black pills with the title.
+- Capsules and the sphere leave Home (they stay on /about). Clock stays in the dark band.
+- Plan 3 details: blue is AMOGHA's #0062ff; marquee cells are TypeScript, React, Three.js, Express, Vite, Tailwind CSS v4 (Python is not in your data, so it is left out); story uses your principles Independent Verifiers, Explainable Logic, Clean Stack Discipline; the reel's moving edge is blue and black (no orange).

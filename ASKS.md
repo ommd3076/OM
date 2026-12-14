@@ -47,3 +47,10 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 ## 2026-12-14 new ask (owner)
 - Home `/` must take its layout from AMOGHA (localhost:4331 `/`) and the structure of https://www.audienceful.com/, using the non-Indian components in `refs/`. The current blue single page can become the About page. Ask questions first, then plan and execute. Status: in progress (questions).
 - 2026-12-14 Plan 2 status: Home rebuilt in AMOGHA order with audienceful light/dark rhythm (P1–P4 + fixes), blue page at /about. Checked live: 60 fps, 1536x864, 1536x690, 390 (no sideways scroll), side by side with AMOGHA hero. Not checked: reduced-motion emulation, keyboard walk. Waiting on owner: hero screenshots in portfolio-site/public/projects/hero-1..5.
+
+## 2026-12-14 owner feedback on Plan 2 (open)
+- Use AMOGHA's accent blue and its minimalism; remove the glowing border buttons (solid blue pills like AMOGHA).
+- Scroll: AMOGHA shows a big window popping up after the hero, then a marquee, before the next section. Ours jumps straight to section 2. Match AMOGHA's sequence.
+- Selected projects pill reel must be highly animated and smooth like the screen recording; current motion is not smooth.
+- The "instruments over hype" sphere is glitchy and not good; the footer (helix) is not good.
+- Too cluttered, AI slop. Plan properly, then build.

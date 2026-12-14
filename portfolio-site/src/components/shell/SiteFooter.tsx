@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
-import FooterHelix from '../footer/FooterHelix';
 
 const FOOTER_LINK_LABELS = new Set(['GitHub', 'LinkedIn', 'Email']);
 
@@ -184,10 +183,6 @@ export default function SiteFooter() {
                 </a>
               ))}
             </div>
-          </div>
-
-          <div className="amogha-footer-helix-row">
-            <FooterHelix palette="dark" />
           </div>
 
           <div className="amogha-giant-clip">

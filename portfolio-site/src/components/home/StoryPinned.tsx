@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
-import OrbitalType from '../hero/OrbitalType';
 
 interface ChapterSpec {
   num: string;
@@ -322,9 +321,7 @@ export default function StoryPinned() {
               })}
             </div>
 
-            <div className="story-visual-frame">
-              <OrbitalType palette="dark" />
-            </div>
+            <div className="story-visual-frame" />
           </div>
         </div>
       </div>

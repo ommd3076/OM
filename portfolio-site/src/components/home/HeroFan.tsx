@@ -1,11 +1,14 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
-import GlowButton from '../ui/GlowButton';
 
 const EXTENSIONS = ['.png', '.jpg', '.webp'] as const;
 
 function in2(x: number): number {
   return x * x;
+}
+
+function out2(x: number): number {
+  return 1 - (1 - x) * (1 - x);
 }
 
 function inOut2(x: number): number {
@@ -37,16 +40,25 @@ export default function HeroFan() {
   const [cardImages, setCardImages] = useState<Array<string | null>>(() =>
     Array.from({ length: 5 }, () => null),
   );
+  const [featuredLoaded, setFeaturedLoaded] = useState<boolean>(false);
   const [pinned, setPinned] = useState<boolean>(isScrollDriverActive);
 
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const heroTextRef = useRef<HTMLDivElement | null>(null);
   const trackRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const windowRef = useRef<HTMLDivElement | null>(null);
 
-  // Probe /projects/hero-{i}.png, .jpg, .webp in order at mount
+  // Probe /projects/featured.png and /projects/hero-{i}.png, .jpg, .webp in order at mount
   useEffect(() => {
     let cancelled = false;
     const loaders: HTMLImageElement[] = [];
+
+    const featImg = new Image();
+    loaders.push(featImg);
+    featImg.onload = () => {
+      if (!cancelled) setFeaturedLoaded(true);
+    };
+    featImg.src = '/projects/featured.png';
 
     cards.forEach((_, idx) => {
       const i = idx + 1;
@@ -114,6 +126,11 @@ export default function HeroFan() {
           tr.style.willChange = 'auto';
         }
       }
+      const winEl = windowRef.current;
+      if (winEl) {
+        winEl.style.transform = '';
+        winEl.style.willChange = 'auto';
+      }
     };
 
     if (!pinned) {
@@ -136,6 +153,8 @@ export default function HeroFan() {
         const tr = trackRefs.current[i];
         if (tr) tr.style.willChange = active ? 'transform' : 'auto';
       }
+      const winEl = windowRef.current;
+      if (winEl) winEl.style.willChange = active ? 'transform' : 'auto';
     };
 
     const applyTransforms = (val: number) => {
@@ -154,6 +173,13 @@ export default function HeroFan() {
         const tx = k * 0.12 * vw * fanT;
         const rot = k * 4 * fanT;
         tr.style.transform = `translate3d(${tx.toFixed(2)}px, ${sink.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
+      }
+
+      const winEl = windowRef.current;
+      if (winEl) {
+        const winT = out2(clamp01((val - 0.4) / 0.6));
+        const winY = vh * (1 - winT);
+        winEl.style.transform = `translate3d(0, ${winY.toFixed(2)}px, 0)`;
       }
     };
 
@@ -236,11 +262,9 @@ export default function HeroFan() {
                   ))}
                 </p>
 
-                <div className="amogha-hero-btn-wrap">
-                  <GlowButton size="md" href="#work">
-                    See my work
-                  </GlowButton>
-                </div>
+                <a href="#work" className="hero-btn">
+                  See my work
+                </a>
               </div>
 
               {cards.map((project, idx) => {
@@ -288,6 +312,23 @@ export default function HeroFan() {
                   </div>
                 );
               })}
+            </div>
+
+            <div className="hero-window-layer">
+              <div ref={windowRef} className="featured-window">
+                {featuredLoaded ? (
+                  <img
+                    src="/projects/featured.png"
+                    alt={cards[0].title}
+                    className="featured-window-img"
+                  />
+                ) : (
+                  <div className="featured-window-plate">
+                    <h2 className="featured-window-title">{cards[0].title}</h2>
+                    <p className="featured-window-sub">{cards[0].subtitle}</p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

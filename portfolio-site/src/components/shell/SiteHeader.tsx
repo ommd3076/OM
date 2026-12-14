@@ -1,6 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
-import GlowButton from '../ui/GlowButton';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -42,9 +41,9 @@ export default function SiteHeader() {
         </nav>
 
         <div className="amogha-header-cta">
-          <GlowButton size="sm" href={`mailto:${identity.email}`}>
+          <a className="amogha-header-btn" href={`mailto:${identity.email}`}>
             Contact me
-          </GlowButton>
+          </a>
         </div>
       </div>
     </header>
