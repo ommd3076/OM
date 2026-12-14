@@ -112,3 +112,10 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Project reel pills use the same hero-1..5 screenshots; until then solid blue/black pills with the title.
 - Capsules and the sphere leave Home (they stay on /about). Clock stays in the dark band.
 - Plan 3 details: blue is AMOGHA's #0062ff; marquee cells are TypeScript, React, Three.js, Express, Vite, Tailwind CSS v4 (Python is not in your data, so it is left out); story uses your principles Independent Verifiers, Explainable Logic, Clean Stack Discipline; the reel's moving edge is blue and black (no orange).
+
+## 2026-12-14 overnight: About story (owner away, my calls; easy to change)
+- About is now a copy of github.com/ommd3076/animated-storytelling, served as its own Vite page at `/about/` (code in `portfolio-site/src/about-story/`). The old blue About page stays in git (`src/pages/AboutPage.tsx`, last at 85f94f1); SPA `/about` redirects to `/about/`.
+- Beat-by-beat remap in `docs/new-build/PLAN-STORY.md`. Kept: every section, motion system, palette (cream/blue), fonts, the 3D dunes, hands+phone, lamp and book models. Replaced: the woman (hidden in the hero; the portrait scene uses om-portrait.png), pills (cubes), cans (project cards), videos (procedural canvases), all copy.
+- Reference voice/music clips removed from use (another creator's). Sound off by default; the toggle plays a quiet generated drone. Insights show as timed text. Ask: do you want your own voice clips for the 6 insights?
+- Rights: the 3D models, fonts and textures came with that repo. If they are not yours to use, say so and they get replaced.
+- Not shown (unconfirmed in data): "presented at IEEE AIEI", PRISM status, EVA, SOMU, Kannada film.
