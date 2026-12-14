@@ -84,15 +84,16 @@ export default function ProjectReel({
     Array.from({ length: count }, () => null),
   );
 
-  // step = resting centre project index; displayStep = details/corners index (updates at move start)
+  // step = resting centre project index; displayStep = corners index; detailStep = sequential details index
   const [step, setStep] = useState<number>(0);
   const [displayStep, setDisplayStep] = useState<number>(0);
-  const [prevDisplayStep, setPrevDisplayStep] = useState<number | null>(null);
-  const [isFadingIn, setIsFadingIn] = useState<boolean>(false);
+  const [detailStep, setDetailStep] = useState<number>(0);
+  const [detailPhase, setDetailPhase] = useState<'idle' | 'out' | 'in-start' | 'in'>('idle');
 
   const frameRef = useRef<HTMLDivElement | null>(null);
   const pillRefs = useRef<Array<HTMLDivElement | null>>([]);
   const lastFilterRef = useRef<string[]>(Array.from({ length: 5 }, () => ''));
+  const swapTimerRef = useRef<number | null>(null);
 
   // Probe /projects/hero-{i}.png, .jpg, .webp in order at mount
   useEffect(() => {
@@ -172,7 +173,8 @@ export default function ProjectReel({
     if (isReduced) {
       setStep(0);
       setDisplayStep(0);
-      setPrevDisplayStep(null);
+      setDetailStep(0);
+      setDetailPhase('idle');
       applyStatic();
       return;
     }
@@ -268,12 +270,21 @@ export default function ProjectReel({
 
       if (inMove && !wasInMove) {
         const incoming = (stepLocal + 1) % count;
-        setPrevDisplayStep(stepLocal);
         setDisplayStep(incoming);
-        setIsFadingIn(false);
-        fadeRafId = window.requestAnimationFrame(() => {
-          if (!destroyed) setIsFadingIn(true);
-        });
+        setDetailPhase('out');
+
+        if (swapTimerRef.current !== null) {
+          window.clearTimeout(swapTimerRef.current);
+        }
+        swapTimerRef.current = window.setTimeout(() => {
+          swapTimerRef.current = null;
+          if (destroyed) return;
+          setDetailStep(incoming);
+          setDetailPhase('in-start');
+          fadeRafId = window.requestAnimationFrame(() => {
+            if (!destroyed) setDetailPhase('in');
+          });
+        }, 180);
       }
       wasInMove = inMove;
 
@@ -326,6 +337,10 @@ export default function ProjectReel({
       destroyed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (fadeRafId !== null) window.cancelAnimationFrame(fadeRafId);
+      if (swapTimerRef.current !== null) {
+        window.clearTimeout(swapTimerRef.current);
+        swapTimerRef.current = null;
+      }
       io.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
       setWillChange(false);
@@ -335,7 +350,7 @@ export default function ProjectReel({
   if (count === 0) return null;
 
   const currentProject = projects[displayStep % count];
-  const prevProject = prevDisplayStep !== null ? projects[prevDisplayStep % count] : null;
+  const detailProject = projects[detailStep % count];
   const corners = [
     currentProject.stack[0] ?? null,
     currentProject.stack[1] ?? null,
@@ -376,25 +391,10 @@ export default function ProjectReel({
       </div>
 
       <div className="reel-details">
-        <div className="reel-details-stack">
-          {!isReduced && prevProject && prevDisplayStep !== displayStep ? (
-            <div
-              key={`out-${prevProject.slug}-${prevDisplayStep}`}
-              className={`reel-detail-layer ${isFadingIn ? 'is-out' : ''}`}
-              aria-hidden="true"
-            >
-              <DetailContent project={prevProject} />
-            </div>
-          ) : null}
-
-          <div
-            key={`in-${currentProject.slug}-${displayStep}`}
-            className={`reel-detail-layer ${
-              !isReduced && prevDisplayStep !== null && !isFadingIn ? 'is-entering' : 'is-in'
-            }`}
-          >
-            <DetailContent project={currentProject} />
-          </div>
+        <div
+          className={`reel-detail-layer reel-detail-layer--${isReduced ? 'idle' : detailPhase}`}
+        >
+          <DetailContent project={detailProject} />
         </div>
       </div>
     </div>

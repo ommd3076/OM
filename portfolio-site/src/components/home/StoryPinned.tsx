@@ -1,118 +1,138 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { type CSSProperties, Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { PORTFOLIO_DATA } from '../../data/portfolio';
 
 interface ChapterSpec {
   num: string;
   itemIndex: number;
-  marks: readonly [string, string];
+  panel: 'paper' | 'code' | 'done';
 }
 
 const CHAPTER_SPECS: readonly ChapterSpec[] = [
-  { num: '01', itemIndex: 2, marks: ['live engines', '8,921 stars'] },
-  {
-    num: '02',
-    itemIndex: 0,
-    marks: ['every slew transition', 'checked independently of the solver'],
-  },
-  {
-    num: '03',
-    itemIndex: 3,
-    marks: ['reachability validation', 'versioned scenario replay'],
-  },
+  { num: '01', itemIndex: 0, panel: 'paper' },
+  { num: '02', itemIndex: 3, panel: 'code' },
+  { num: '03', itemIndex: 9, panel: 'done' },
 ];
 
-interface WordEntry {
-  text: string;
-  isSpace: boolean;
-  wordIndex: number;
-}
+const CODE_WIDTHS = ['52%', '78%', '44%', '68%', '34%', '80%', '58%', '40%', '64%'] as const;
+const PAPER_LINES = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 
-interface Segment {
-  markIndex: number; // -1 for plain text, 0 or 1 for mark
-  tokens: WordEntry[];
-  lastWordIndex: number;
-}
-
-function parseChapterSegments(
-  description: string,
-  marks: readonly [string, string],
-): { segments: Segment[]; totalWords: number } {
-  const ranges: Array<{ start: number; end: number; markIndex: number }> = [];
-  marks.forEach((phrase, mIdx) => {
-    const idx = description.indexOf(phrase);
-    if (idx !== -1) {
-      ranges.push({ start: idx, end: idx + phrase.length, markIndex: mIdx });
-    }
-  });
-  ranges.sort((a, b) => a.start - b.start);
-
-  const rawParts: Array<{ text: string; markIndex: number }> = [];
-  let cursor = 0;
-  for (const r of ranges) {
-    if (r.start > cursor) {
-      rawParts.push({ text: description.slice(cursor, r.start), markIndex: -1 });
-    }
-    rawParts.push({ text: description.slice(r.start, r.end), markIndex: r.markIndex });
-    cursor = r.end;
-  }
-  if (cursor < description.length) {
-    rawParts.push({ text: description.slice(cursor), markIndex: -1 });
-  }
-
-  let wordCounter = 0;
-  const segments: Segment[] = rawParts.map((part) => {
-    const split = part.text.split(/(\s+)/);
-    let lastWordIndex = -1;
-    const tokens: WordEntry[] = [];
-    for (const s of split) {
-      if (!s) continue;
-      if (/^\s+$/.test(s)) {
-        tokens.push({ text: s, isSpace: true, wordIndex: -1 });
-      } else {
-        const wi = wordCounter++;
-        lastWordIndex = wi;
-        tokens.push({ text: s, isSpace: false, wordIndex: wi });
-      }
-    }
-    return { markIndex: part.markIndex, tokens, lastWordIndex };
-  });
-
-  return { segments, totalWords: wordCounter };
-}
-
-function isStoryPinned(): boolean {
+function isStoryMotionEnabled(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  return window.innerWidth >= 900;
+  return window.innerWidth >= 900 && window.innerHeight >= 600;
+}
+
+function StoryPanel({
+  panel,
+  featuredLoaded,
+}: {
+  panel: 'paper' | 'code' | 'done';
+  featuredLoaded: boolean;
+}) {
+  const featured = PORTFOLIO_DATA.showcaseProjects[0];
+
+  if (panel === 'paper') {
+    return (
+      <div className="story-visual">
+        <div className="story-paper">
+          <div className="story-paper-lines">
+            {PAPER_LINES.map((line) => (
+              <div key={line} className="story-paper-line" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (panel === 'code') {
+    return (
+      <div className="story-visual">
+        <div className="story-code">
+          {CODE_WIDTHS.map((width, idx) => (
+            <div
+              key={idx}
+              className="story-code-bar"
+              style={{ width, '--bar-i': idx } as CSSProperties}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="story-visual">
+      <div className="story-done">
+        {featuredLoaded ? (
+          <img
+            src="/projects/featured.png"
+            alt={featured.title}
+            className="story-done-img"
+          />
+        ) : (
+          <div className="story-done-plate">
+            <h4 className="story-done-title">{featured.title}</h4>
+            <p className="story-done-sub">{featured.subtitle}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
 
 export default function StoryPinned() {
   const { benefits } = PORTFOLIO_DATA;
-  const [pinned, setPinned] = useState<boolean>(isStoryPinned);
+  const [motionEnabled, setMotionEnabled] = useState<boolean>(isStoryMotionEnabled);
   const [activeChapter, setActiveChapter] = useState<number>(0);
+  const [featuredLoaded, setFeaturedLoaded] = useState<boolean>(false);
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const wordRefs = useRef<Array<Array<HTMLSpanElement | null>>>([[], [], []]);
-  const markRefs = useRef<Array<Array<HTMLElement | null>>>([[], [], []]);
   const activeChapterRef = useRef<number>(0);
 
   const chapters = useMemo(
     () =>
       CHAPTER_SPECS.map((spec) => {
         const item = benefits.items[spec.itemIndex];
-        const parsed = parseChapterSegments(item.description, spec.marks);
+        const split = item.description.split(/(\s+)/);
+        let wordCount = 0;
+        const tokens = split
+          .filter((s) => s.length > 0)
+          .map((s) => {
+            if (/^\s+$/.test(s)) {
+              return { text: s, isSpace: true, wordIndex: -1 };
+            }
+            const wi = wordCount++;
+            return { text: s, isSpace: false, wordIndex: wi };
+          });
         return {
           num: spec.num,
+          panel: spec.panel,
           title: item.title,
-          ...parsed,
+          tokens,
+          totalWords: wordCount,
         };
       }),
     [benefits.items],
   );
 
   useEffect(() => {
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (!cancelled) setFeaturedLoaded(true);
+    };
+    img.src = '/projects/featured.png';
+    return () => {
+      cancelled = true;
+      img.onload = null;
+    };
+  }, []);
+
+  useEffect(() => {
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onUpdate = () => setPinned(isStoryPinned());
+    const onUpdate = () => setMotionEnabled(isStoryMotionEnabled());
     mqReduced.addEventListener('change', onUpdate);
     window.addEventListener('resize', onUpdate, { passive: true });
     return () => {
@@ -122,14 +142,10 @@ export default function StoryPinned() {
   }, []);
 
   useEffect(() => {
-    if (!pinned) {
-      // Clear inline opacities in static/reduced mode
+    if (!motionEnabled) {
       for (let c = 0; c < chapters.length; c++) {
         for (const el of wordRefs.current[c]) {
           if (el) el.style.removeProperty('--w-op');
-        }
-        for (const m of markRefs.current[c]) {
-          if (m) m.setAttribute('data-lit', 'true');
         }
       }
       return;
@@ -181,18 +197,8 @@ export default function StoryPinned() {
           const el = spans[i];
           if (!el) continue;
           const wStart = (i / N) * 0.78;
-          const wEnd = wStart + 0.14;
-          const wProg = Math.min(1, Math.max(0, (lp - wStart) / (wEnd - wStart)));
+          const wProg = Math.min(1, Math.max(0, (lp - wStart) / 0.14));
           el.style.setProperty('--w-op', (0.32 + 0.68 * wProg).toFixed(3));
-        }
-
-        const marks = markRefs.current[c];
-        for (const seg of chapters[c].segments) {
-          if (seg.markIndex < 0 || seg.lastWordIndex < 0) continue;
-          const markEl = marks[seg.markIndex];
-          if (!markEl) continue;
-          const wEnd = (seg.lastWordIndex / N) * 0.78 + 0.14;
-          markEl.setAttribute('data-lit', lp >= wEnd ? 'true' : 'false');
         }
       }
     };
@@ -243,15 +249,18 @@ export default function StoryPinned() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, [pinned, chapters]);
+  }, [motionEnabled, chapters]);
 
   return (
     <section
       id="story"
       aria-labelledby="heading-story"
-      className="amogha-dark-band"
+      className="amogha-section"
     >
-      <div className="amogha-frame-dark">
+      <div className="amogha-frame-light">
+        <span className="frame-marker frame-marker-left" aria-hidden="true" />
+        <span className="frame-marker frame-marker-right" aria-hidden="true" />
+
         <div className="intro-block">
           <div className="intro-copy">
             <span className="intro-tag" aria-hidden="true">
@@ -265,64 +274,87 @@ export default function StoryPinned() {
 
         <div
           ref={wrapRef}
-          className={`story-wrap ${pinned ? 'story-motion' : ''}`.trim()}
+          className={`story ${motionEnabled ? 'story-motion' : ''}`.trim()}
         >
-          <div className="story-stage">
-            <div className="story-chapters-col">
-              {chapters.map((chapter, cIdx) => {
-                const isActive = !pinned || activeChapter === cIdx;
-
-                return (
-                  <article
-                    key={chapter.num}
-                    className="story-chapter"
-                    data-active={isActive ? 'true' : 'false'}
+          {motionEnabled ? (
+            <div className="story-stage">
+              <div className="story-rail" aria-hidden="true">
+                <div className="story-rail-line" />
+                {chapters.map((ch, idx) => (
+                  <div
+                    key={ch.num}
+                    className="story-rail-node"
+                    data-active={activeChapter === idx ? 'true' : 'false'}
                   >
-                    <span className="story-num">{chapter.num}</span>
-                    <h3 className="story-title">{chapter.title}</h3>
-                    <p className="story-body">
-                      {chapter.segments.map((seg, sIdx) => {
-                        const content = seg.tokens.map((tok, tIdx) =>
-                          tok.isSpace ? (
-                            <Fragment key={tIdx}>{tok.text}</Fragment>
-                          ) : (
-                            <span
-                              key={tIdx}
-                              ref={(el) => {
-                                wordRefs.current[cIdx][tok.wordIndex] = el;
-                              }}
-                              className="story-word"
-                            >
-                              {tok.text}
-                            </span>
-                          ),
-                        );
+                    <div className="story-rail-fill" />
+                  </div>
+                ))}
+              </div>
 
-                        if (seg.markIndex >= 0) {
-                          return (
-                            <mark
-                              key={sIdx}
-                              ref={(el) => {
-                                markRefs.current[cIdx][seg.markIndex] = el;
-                              }}
-                              className="story-mark"
-                              data-lit={pinned ? 'false' : 'true'}
-                            >
-                              {content}
-                            </mark>
-                          );
-                        }
+              {chapters.map((chapter, cIdx) => (
+                <article
+                  key={chapter.num}
+                  className="story-chapter"
+                  data-active={activeChapter === cIdx ? 'true' : 'false'}
+                >
+                  <span className="story-num">{chapter.num}</span>
+                  <h3 className="story-title">{chapter.title}</h3>
+                  <p className="story-body">
+                    {chapter.tokens.map((tok, tIdx) =>
+                      tok.isSpace ? (
+                        <Fragment key={tIdx}>{tok.text}</Fragment>
+                      ) : (
+                        <span
+                          key={tIdx}
+                          ref={(el) => {
+                            wordRefs.current[cIdx][tok.wordIndex] = el;
+                          }}
+                          className="story-word"
+                        >
+                          {tok.text}
+                        </span>
+                      ),
+                    )}
+                  </p>
+                </article>
+              ))}
 
-                        return <Fragment key={sIdx}>{content}</Fragment>;
-                      })}
-                    </p>
-                  </article>
-                );
-              })}
+              <div className="story-visual-frame" aria-hidden="true" />
+
+              {chapters.map((chapter, cIdx) => (
+                <div
+                  key={`panel-${chapter.num}`}
+                  className="story-panel-slot"
+                  data-active={activeChapter === cIdx ? 'true' : 'false'}
+                >
+                  <StoryPanel panel={chapter.panel} featuredLoaded={featuredLoaded} />
+                </div>
+              ))}
             </div>
-
-            <div className="story-visual-frame" />
-          </div>
+          ) : (
+            <div className="story-static-stack">
+              {chapters.map((chapter) => (
+                <article key={chapter.num} className="story-static-item">
+                  <span className="story-num">{chapter.num}</span>
+                  <h3 className="story-title">{chapter.title}</h3>
+                  <p className="story-body">
+                    {chapter.tokens.map((tok, tIdx) =>
+                      tok.isSpace ? (
+                        <Fragment key={tIdx}>{tok.text}</Fragment>
+                      ) : (
+                        <span key={tIdx} className="story-word">
+                          {tok.text}
+                        </span>
+                      ),
+                    )}
+                  </p>
+                  <div className="story-static-panel">
+                    <StoryPanel panel={chapter.panel} featuredLoaded={featuredLoaded} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

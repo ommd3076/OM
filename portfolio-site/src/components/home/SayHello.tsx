@@ -10,6 +10,9 @@ export default function SayHello() {
       className="amogha-dark-band"
     >
       <div className="amogha-frame-dark">
+        <span className="frame-marker frame-marker-left" aria-hidden="true" />
+        <span className="frame-marker frame-marker-right" aria-hidden="true" />
+
         <div className="cta-band">
           <h2 id="heading-say-hello" className="cta-heading">
             Say hello
