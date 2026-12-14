@@ -1,0 +1,6 @@
+# S7 — About story: last two faults (measured live after S6)
+
+1. **Ender text still under the drifting tile** at 1536×864, 40% through `.ender`: the blue HabitCanvas tile is drawn on top of "LinkedIn" in "Email, GitHub and LinkedIn are just below." Find the actual stacking: check computed `z-index`/`position` of the text wrapper and of the media wrapper and any parent with `transform`, `opacity < 1`, `filter` or `will-change` (each creates a stacking context). Fix so every line of ender text paints above all six tiles at every scroll point (e.g. move the media container before the text in DOM order, give the text wrapper `position: relative; z-index: 2` inside the same stacking context, media `z-index: 1`). Do not change the drift timeline.
+2. **Ten habits at 390×844**: the stacked tips overlap: each tip's HabitCanvas covers the previous tip's paragraph. Under 768px every tip must be a normal-flow block: canvas (width 100%, aspect as now, `position: static`, no negative margins/transforms) then number, title, text, with 48px between tips; nothing overlaps; the horizontal travel transform must be off at this width (`transform: none` on the track, and the GSAP travel not created under 768px).
+
+Typecheck and build. Report `docs/briefs/S7-report.md`.
