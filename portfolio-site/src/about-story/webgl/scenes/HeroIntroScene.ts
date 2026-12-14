@@ -116,11 +116,30 @@ export class HeroIntroScene {
 
     this.particles = new Particles(this.group, { particleCount: 6000 });
     const introModel = this.app.resources.items.IntroScene.scene;
+
+    const isFigureNode = (name: string) =>
+      /woman|person|human|figure|body|girl|character|avatar|female/i.test(name) &&
+      !/dune|sand|ground|terrain|plane|mist/i.test(name);
+
+    const loggedNodes: string[] = [];
+    introModel.traverse((child) => {
+      if (child.name) {
+        loggedNodes.push(child.name);
+        if (isFigureNode(child.name)) {
+          child.visible = false;
+        }
+      }
+    });
+    console.info('[IntroScene GLTF nodes]', loggedNodes);
+
     this.group.add(introModel);
 
     // Dark blue silhouette clone revealed slightly ahead of the textured model
     const cloned = introModel.clone();
     cloned.traverse((child) => {
+      if (child.name && isFigureNode(child.name)) {
+        child.visible = false;
+      }
       if (child instanceof THREE.Mesh) {
         child.material = new THREE.MeshBasicMaterial({
           color: new THREE.Color('#00025b'),

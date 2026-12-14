@@ -3,11 +3,17 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import SiteFooter from './components/shell/SiteFooter';
 import SiteHeader from './components/shell/SiteHeader';
 import { startLenis, stopLenis } from './lib/lenis';
-import AboutPage from './pages/AboutPage';
 import HomePage from './pages/HomePage';
 import NotFound from './pages/NotFound';
 import ProjectDetail from './pages/ProjectDetail';
 import './styles/amogha.css';
+
+function AboutRedirect() {
+  useEffect(() => {
+    window.location.replace('/about/');
+  }, []);
+  return null;
+}
 
 export default function App() {
   const { pathname } = useLocation();
@@ -26,7 +32,7 @@ export default function App() {
       <SiteHeader />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
+        <Route path="/about" element={<AboutRedirect />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
