@@ -1,88 +1,217 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { MenuHomeAccent } from '../components/menu/MenuHomeAccent';
-import { MenuPill } from '../components/menu/MenuPill';
-import {
-  HomeOpening,
-  isReducedMotion,
-  markOpeningSeen,
-  shouldRunOpening,
-} from '../components/opening/HomeOpening';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { PORTFOLIO_DATA } from '../data/portfolio';
 
-export function HomePage() {
-  const [openingActive, setOpeningActive] = useState<boolean>(() =>
-    shouldRunOpening(),
+const WORK_SLUGS = [
+  'constellation-lab',
+  'costellar',
+  'rulecanvas',
+  'super-harness',
+  'meridian-folio',
+] as const;
+
+const RAIL_SECTIONS = [
+  { id: 'hero', marker: '01' },
+  { id: 'about', marker: '02' },
+  { id: 'work', marker: '03' },
+  { id: 'principles', marker: '04' },
+  { id: 'notes', marker: '05' },
+  { id: 'footer', marker: '06' },
+] as const;
+
+function SectionMarker({ number }: { number: string }) {
+  return (
+    <div className="section-marker" aria-hidden="true">
+      {number}
+    </div>
   );
-  const h1Ref = useRef<HTMLHeadingElement | null>(null);
-  const p1Ref = useRef<HTMLParagraphElement | null>(null);
-  const p2Ref = useRef<HTMLParagraphElement | null>(null);
+}
+
+export default function HomePage() {
+  const { identity, hero, about, showcaseIntro, showcaseProjects, benefits } = PORTFOLIO_DATA;
 
   useEffect(() => {
-    if (isReducedMotion()) {
-      markOpeningSeen();
-      setOpeningActive(false);
-    }
-  }, []);
+    document.title = `${identity.fullName} — ${identity.roleHeadline}`;
+  }, [identity.fullName, identity.roleHeadline]);
 
-  const handleOpeningDone = useCallback(() => {
-    setOpeningActive(false);
-  }, []);
+  const workProjects = WORK_SLUGS.map((slug) =>
+    showcaseProjects.find((project) => project.slug === slug),
+  ).filter((project): project is NonNullable<typeof project> => Boolean(project));
 
   return (
-    <div className="home-root min-h-svh bg-[#000000] pt-[max(42vh,96px)] pb-128 text-[#F0EDE8]">
-      {openingActive && (
-        <HomeOpening
-          h1Ref={h1Ref}
-          p1Ref={p1Ref}
-          p2Ref={p2Ref}
-          onDone={handleOpeningDone}
-        />
-      )}
+    <>
+      <nav className="dot-rail" aria-label={identity.fullName}>
+        {RAIL_SECTIONS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className="dot-rail-link"
+            aria-label={item.marker}
+          />
+        ))}
+      </nav>
 
-      <main className="mx-auto w-[480px] max-w-[calc(100%-48px)] text-left">
-        <h1
-          ref={h1Ref}
-          className="m-0 font-normal italic text-[#F0EDE8]"
-          style={{
-            fontFamily: "'Instrument Serif', Georgia, serif",
-            fontSize: '24px',
-            lineHeight: '29px',
-            ...(openingActive ? { opacity: 0 } : {}),
-          }}
-        >
-          Om M Doddamani
-        </h1>
-        <p
-          ref={p1Ref}
-          className="mt-32 mb-0 font-normal text-[#F0EDE8]"
-          style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: '18px',
-            lineHeight: '29px',
-            ...(openingActive
-              ? { opacity: 0, transform: 'translateY(8px)' }
-              : {}),
-          }}
-        >
-          I like beginning with the friction people have learned to work around. Often, the useful question is what keeps producing it and what a better system could make possible. I care about the moment a rough idea becomes something people can try, question, and improve. That shift asks for technical choices and product choices to stay close to each other.
-        </p>
-        <p
-          ref={p2Ref}
-          className="mt-32 mb-0 font-normal text-[#F0EDE8]"
-          style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: '18px',
-            lineHeight: '29px',
-            ...(openingActive
-              ? { opacity: 0, transform: 'translateY(8px)' }
-              : {}),
-          }}
-        >
-          Making rarely follows a clean line, so I try to treat wrong turns as information. Experiments help me see where an assumption breaks and what deserves another pass. I learn by building, noticing what fails, and adjusting the shape of the solution. I want my work to show that judgment in the systems I make and the details I choose.
-        </p>
+      <main className="page-container">
+        {/* Section 0 (opening): placeholder */}
+
+        <section id="hero" className="section-block">
+          <SectionMarker number="01" />
+          <p className="label-caps">{identity.roleHeadline}</p>
+          <h1 className="hero-name">{identity.fullName}</h1>
+          <p className="body-copy">{hero.summary}</p>
+          <p className="label-caps" style={{ marginTop: '32px' }}>
+            {hero.scrollCue}
+          </p>
+        </section>
+
+        <section id="about" className="section-block">
+          <SectionMarker number="02" />
+          <p className="label-caps">{about.eyebrow}</p>
+          <h2 className="section-heading" style={{ marginTop: '12px' }}>
+            {about.title}
+          </h2>
+          <p className="body-copy">{about.deck}</p>
+
+          <div style={{ display: 'grid', gap: '32px', marginTop: '40px' }}>
+            {about.sections.map((section) => (
+              <div key={section.index}>
+                <h3 className="sub-heading">{section.heading}</h3>
+                {section.paragraphs.map((paragraph, idx) => (
+                  <p key={idx} className="body-copy">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="work" className="section-block">
+          <SectionMarker number="03" />
+          <h2 className="section-heading">{showcaseIntro.heading}</h2>
+          <p className="body-copy">{showcaseIntro.summary}</p>
+
+          <div className="work-grid">
+            {workProjects.map((project) => (
+              <Link
+                key={project.slug}
+                to={`/projects/${project.slug}`}
+                className="work-card"
+              >
+                <h3 className="sub-heading" style={{ marginBottom: 0 }}>
+                  {project.title}
+                </h3>
+                <p className="label-caps" style={{ margin: 0 }}>
+                  {project.subtitle}
+                </p>
+                <p className="body-copy" style={{ marginBottom: 0 }}>
+                  {project.previewSummary}
+                </p>
+                <ul className="stack-list">
+                  {project.stack.map((tech) => (
+                    <li key={tech} className="stack-pill">
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section id="principles" className="section-block">
+          <SectionMarker number="04" />
+          <h2 className="section-heading">{benefits.heading}</h2>
+          <p className="body-copy">{benefits.summary}</p>
+
+          <ol className="principles-list">
+            {benefits.items.map((item) => (
+              <li key={item.index} className="principle-item">
+                <span className="label-caps">{item.index}</span>
+                <strong className="sub-heading" style={{ marginBottom: 0 }}>
+                  {item.title}
+                </strong>
+                <p className="body-copy" style={{ marginBottom: 0 }}>
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="notes" className="section-block">
+          <SectionMarker number="05" />
+          <div className="notes-grid">
+            <img
+              src="/om-portrait.png"
+              alt="Portrait of Om M Doddamani"
+              className="portrait-img"
+            />
+            <div>
+              <p className="body-copy">{identity.education}</p>
+              <p className="body-copy">
+                A few papers are under review. One is accepted at Elsevier and not yet published.
+              </p>
+              <ul className="link-row">
+                <li>
+                  <a className="inline-link label-caps" href={`mailto:${identity.email}`}>
+                    {identity.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="inline-link label-caps"
+                    href={identity.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {identity.githubUrl}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    className="inline-link label-caps"
+                    href={identity.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {identity.linkedinUrl}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="footer" className="section-block">
+          <SectionMarker number="06" />
+          <h2 className="section-heading">{identity.fullName}</h2>
+          <p className="body-copy">{identity.footerBio}</p>
+          <ul className="link-row">
+            {identity.footerProfileLinks.map((link) => (
+              <li key={link.id}>
+                {link.isRoute ? (
+                  <Link className="inline-link label-caps" to={link.href}>
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    className="inline-link label-caps"
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                  >
+                    {link.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="label-caps" style={{ marginTop: '32px' }}>
+            {identity.copyrightLine}
+          </p>
+        </section>
       </main>
-
-      <MenuHomeAccent targetId="menu-pill" className="mt-32" />
-      <MenuPill id="menu-pill" withBackdrop className="mt-160" />
-    </div>
+    </>
   );
 }

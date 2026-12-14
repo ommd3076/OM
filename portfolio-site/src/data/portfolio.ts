@@ -412,20 +412,20 @@ export const TODO_FIELDS: TodoRegistry = {
 
 export const PORTFOLIO_DATA: PortfolioData = {
   identity: {
-    fullName: 'Om M. Doddamani',
-    wordmark: 'OM M. DODDAMANI',
+    fullName: 'Om M Doddamani',
+    wordmark: 'OM M DODDAMANI',
     handle: 'ommd3076',
     roleHeadline: 'AI Systems & Software Engineering',
-    education: 'Third-year CSE student at Vidyavardhaka College of Engineering (VVCE), Mysuru',
+    education: 'Third-year ISE student at Vidyavardhaka College of Engineering (VVCE), Mysuru',
     company: 'Founder at Cerenetics',
     email: 'ommd3076@gmail.com',
     githubUrl: 'https://github.com/ommd3076',
     linkedinUrl: 'https://www.linkedin.com/in/om-m-doddamani/',
     locationLabel: TODO_FIELDS.locationDisplay.value,
     tickerItems: [
-      'OM M. DODDAMANI · MYSURU',
+      'OM M DODDAMANI · MYSURU',
       'FOUNDER · CERENETICS',
-      'VVCE · CSE YEAR 03',
+      'VVCE · ISE YEAR 03',
       'HYBRID AI · OPTIMIZATION · FORMAL SYSTEMS',
       'INSTRUMENTS EXPAND CAPABILITY',
     ],
@@ -455,7 +455,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
       { id: 'p-cerenetics', label: 'Cerenetics', href: '/projects/cerenetics', isRoute: true },
     ],
     readmeTriggerLabel: 'Learn more',
-    readmeTitle: 'README · OM M. DODDAMANI',
+    readmeTitle: 'README · OM M DODDAMANI',
     readmeSections: [
       {
         index: '001',
@@ -477,7 +477,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
         index: '003',
         heading: 'Who is behind it',
         body: [
-          'I am Om M. Doddamani, a third-year Computer Science and Engineering student at Vidyavardhaka College of Engineering (VVCE) in Mysuru and Founder at Cerenetics.',
+          'I am Om M Doddamani, a third-year Information Science and Engineering student at Vidyavardhaka College of Engineering (VVCE) in Mysuru and Founder at Cerenetics.',
           'I work at the intersection of artificial intelligence, optimization, and practical software engineering—learning through direct cycles of building, testing assumptions, and shipping.',
         ],
       },
@@ -485,17 +485,17 @@ export const PORTFOLIO_DATA: PortfolioData = {
     footerResurfaceHeading: 'Good instruments outlast hype.',
     footerResurfaceCtaLabel: 'Explore projects',
     footerBio:
-      'Third-year CSE student at VVCE Mysuru and Founder at Cerenetics. Building verifiable AI systems, optimization tools, and deterministic software.',
+      'Third-year ISE student at VVCE Mysuru and Founder at Cerenetics. Building verifiable AI systems, optimization tools, and deterministic software.',
     toastTitle: 'Building something demanding? Write directly.',
     toastPlaceholder: 'your@email.com',
-    copyrightLine: '© 2026 Om M. Doddamani · Mysuru, India',
+    copyrightLine: '© 2026 Om M Doddamani · Mysuru, India',
   },
 
   hero: {
-    eyebrow: 'OM M. DODDAMANI · CERENETICS · VVCE',
+    eyebrow: 'OM M DODDAMANI · CERENETICS · VVCE',
     headlineLines: ['Instruments built', 'to solve harder problems.'],
     summary:
-      'Third-year CSE student at VVCE Mysuru and Founder at Cerenetics. I build verifiable simulations, formal pattern engines, deterministic rule tools, and local-first software—learning through honest cycles of building, testing, and shipping.',
+      'Third-year ISE student at VVCE Mysuru and Founder at Cerenetics. I build verifiable simulations, formal pattern engines, deterministic rule tools, and local-first software—learning through honest cycles of building, testing, and shipping.',
     primaryCta: { label: 'Explore systems', href: '#the-repo' },
     secondaryCta: { label: 'System index', href: '#instrument-index' },
     scrollCue: 'Scroll to dive in',
@@ -1333,8 +1333,8 @@ export async function handleSyncRequest(request: Request, env: Env, vaultId: str
       id: 'note-instruments',
       quote:
         '“Instruments expand capability. Like Newton’s fluxions or Leibniz’s notation, formalizing an ambiguous domain into an inspectable tool turns intractable guesswork into repeatable calculation.”',
-      author: 'OM M. DODDAMANI',
-      role: 'FOUNDER, CERENETICS · 3RD YEAR CSE, VVCE MYSURU',
+      author: 'OM M DODDAMANI',
+      role: 'FOUNDER, CERENETICS · 3RD YEAR ISE, VVCE MYSURU',
       monogram: 'OM',
       seed: 'note-instruments-philosophy',
     },
@@ -1375,7 +1375,7 @@ export async function handleSyncRequest(request: Request, env: Env, vaultId: str
         label: 'Research',
         eyebrow: 'ACTIVE TRACK · RESEARCH',
         metricDisplay: '03',
-        metricCaption: 'Year CSE · VVCE Mysuru',
+        metricCaption: 'Year ISE · VVCE Mysuru',
         rows: [
           { index: '01', label: 'Focus Areas', value: 'Hybrid AI, QML & optimization' },
           { index: '02', label: 'Offline AI', value: 'PRISM (Offline AI research)' },
@@ -1764,7 +1764,7 @@ export const DEFAULT_LABELS = {
       slug: 'cerenetics',
       entryNumber: '008',
       title: 'Cerenetics',
-      deck: 'Startup founded by Om M. Doddamani focused on intelligent, practical software solutions for real-world problems.',
+      deck: 'Startup founded by Om M Doddamani focused on intelligent, practical software solutions for real-world problems.',
       role: 'Founder',
       stack: ['TypeScript', 'Next.js', 'TanStack Start', 'Applied AI'],
       repoUrl: 'https://github.com/ommd3076/Cerenetics',
@@ -1796,13 +1796,13 @@ export const DEFAULT_LABELS = {
   ],
 
   about: {
-    eyebrow: 'PROFILE · OM M. DODDAMANI',
+    eyebrow: 'PROFILE · OM M DODDAMANI',
     title: 'Building verifiable instruments across AI and software systems.',
-    deck: 'Third-year Computer Science & Engineering student at Vidyavardhaka College of Engineering (VVCE), Mysuru, and Founder at Cerenetics.',
+    deck: 'Third-year Information Science & Engineering student at Vidyavardhaka College of Engineering (VVCE), Mysuru, and Founder at Cerenetics.',
     metadata: [
-      { key: 'NAME', value: 'Om M. Doddamani' },
+      { key: 'NAME', value: 'Om M Doddamani' },
       { key: 'LOCATION', value: TODO_FIELDS.locationDisplay.value },
-      { key: 'EDUCATION', value: '3rd Year CSE · VVCE, Mysuru' },
+      { key: 'EDUCATION', value: '3rd Year ISE · VVCE, Mysuru' },
       { key: 'ROLE', value: 'Founder · Cerenetics' },
       { key: 'FOCUS', value: 'Hybrid AI · Quantum ML · Optimization · Systems' },
       { key: 'EMAIL', value: 'ommd3076@gmail.com' },
@@ -1812,7 +1812,7 @@ export const DEFAULT_LABELS = {
         index: '001',
         heading: 'Education & Cerenetics',
         paragraphs: [
-          'I am a third-year Computer Science and Engineering student at Vidyavardhaka College of Engineering (VVCE) in Mysuru, and Founder at Cerenetics—a startup focused on intelligent, practical software solutions for real-world problems.',
+          'I am a third-year Information Science and Engineering student at Vidyavardhaka College of Engineering (VVCE) in Mysuru, and Founder at Cerenetics—a startup focused on intelligent, practical software solutions for real-world problems.',
           'My technical work sits where artificial intelligence, deep tech, optimization, and dependable software engineering meet: hybrid AI architectures, quantum machine learning, formal models, and local-first productivity tools.',
           'Across domains, I care about building systems quickly, orienting fast in unfamiliar problem spaces, and keeping architectural claims anchored to verifiable code.',
         ],

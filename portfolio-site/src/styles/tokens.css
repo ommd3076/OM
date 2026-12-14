@@ -1,447 +1,293 @@
-@import "tailwindcss";
-
-@font-face {
-  font-family: "GeistSans Fallback";
-  src: local("Arial");
-  ascent-override: 94.56%;
-  descent-override: 27.76%;
-  line-gap-override: 0%;
-  size-adjust: 106.28%;
-}
-
-@theme {
-  /* Typography */
-  --font-sans: "Geist Variable", "GeistSans Fallback", ui-sans-serif, system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
-  --font-display-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-
-  /* 1px Base Spacing Scale */
-  --spacing: 0.0625rem;
-
-  /* 8-Token Palette */
-  --color-black-deep: #000000;
-  --color-black: #232323;
-  --color-white: #ffffff;
-  --color-off-white: #f1eee7;
-  --color-dark-grey: #5b5a56;
-  --color-ghost-grey: #dedede;
-  --color-mid-grey: #cbcbcb;
-  --color-accent: #ff9100;
-
-  /* Radii */
-  --radius-2: 2px;
-  --radius-4: 4px;
-  --radius-8: 8px;
-  --radius-12: 12px;
-  --radius-16: 16px;
-  --radius-full: 9999px;
-
-  /* Fluid Scale Geometry */
-  --layout-min-w: 375;
-  --layout-max-w: 1600;
-  --fluid-min-w: var(--layout-min-w, 375);
-  --fluid-max-w: var(--layout-max-w, 1600);
-  --fluid-slope: calc((100vw - calc(var(--spacing) * var(--fluid-min-w))) / (var(--fluid-max-w) - var(--fluid-min-w)));
-
-  /* Fluid Type Scale */
-  --text-ui: calc(var(--spacing) * 12);
-  --text-ui--font-weight: 400;
-  --text-ui--line-height: 1.25;
-  --text-ui--letter-spacing: normal;
-
-  --text-ui-20: calc(var(--spacing) * 16);
-  --text-ui-20--font-weight: 400;
-  --text-ui-20--line-height: 1.25;
-  --text-ui-20--letter-spacing: normal;
-
-  --text-caption-10: clamp(12px, 12px + (14 - 12) * var(--fluid-slope), 14px);
-  --text-caption-10--font-weight: 400;
-  --text-caption-10--line-height: 1.25;
-  --text-caption-10--letter-spacing: normal;
-
-  --text-caption-20: clamp(14px, 14px + (16 - 14) * var(--fluid-slope), 16px);
-  --text-caption-20--font-weight: 400;
-  --text-caption-20--line-height: 1.25;
-  --text-caption-20--letter-spacing: normal;
-
-  --text-body-10: clamp(14px, 14px + (16 - 14) * var(--fluid-slope), 16px);
-  --text-body-10--font-weight: 400;
-  --text-body-10--line-height: 1.25;
-  --text-body-10--letter-spacing: normal;
-
-  --text-body-20: clamp(14px, 14px + (18 - 14) * var(--fluid-slope), 18px);
-  --text-body-20--font-weight: 400;
-  --text-body-20--line-height: 1.25;
-  --text-body-20--letter-spacing: normal;
-
-  --text-body-30: clamp(16px, 16px + (24 - 16) * var(--fluid-slope), 24px);
-  --text-body-30--font-weight: 400;
-  --text-body-30--line-height: 1.25;
-  --text-body-30--letter-spacing: normal;
-
-  --text-headline-10: clamp(32px, 32px + (48 - 32) * var(--fluid-slope), 48px);
-  --text-headline-10--font-weight: 400;
-  --text-headline-10--line-height: 1.1;
-  --text-headline-10--letter-spacing: normal;
-
-  --text-headline-20: clamp(40px, 40px + (80 - 40) * ((100vw - 1400px) / (1920 - 1400)), 80px);
-  --text-headline-20--font-weight: 400;
-  --text-headline-20--line-height: 1;
-  --text-headline-20--letter-spacing: normal;
-
-  --text-display-10: clamp(168px, 168px + (280 - 168) * var(--fluid-slope), 280px);
-  --text-display-10--font-weight: 500;
-  --text-display-10--line-height: 0.82;
-  --text-display-10--letter-spacing: -0.045em;
-
-  /* Motion Curves & Animations */
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-
-  --animate-fade-in: fadeIn 0.4s var(--ease-in-out) forwards;
-  --animate-cursor-blink: cursorBlink 0.9s steps(1, end) infinite;
-  --animate-status-ping: statusPing 1.8s var(--ease-out) infinite;
-  --animate-hero-scroll-cue: heroScrollCue 1.44s steps(8, end) infinite;
-  --animate-minimap-scan: minimapScan 5s ease-in-out infinite;
-  --animate-minimap-scan-counter: minimapScanCounter 5s ease-in-out infinite;
-
-  @keyframes fadeIn {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes cursorBlink {
-    0%,
-    49.9% {
-      opacity: 1;
-    }
-    50%,
-    100% {
-      opacity: 0;
-    }
-  }
-
-  @keyframes statusPing {
-    0% {
-      opacity: 0.5;
-      transform: scale(1);
-    }
-    75%,
-    100% {
-      opacity: 0;
-      transform: scale(2.6);
-    }
-  }
-
-  @keyframes heroScrollCue {
-    0% {
-      inset: var(--ring-from, 0px);
-      opacity: var(--ring-from-opacity, 0.9);
-    }
-    100% {
-      inset: var(--ring-to, 10px);
-      opacity: var(--ring-to-opacity, 0);
-    }
-  }
-
-  @keyframes minimapScan {
-    0%,
-    100% {
-      transform: translateY(0%);
-    }
-    50% {
-      transform: translateY(45%);
-    }
-  }
-
-  @keyframes minimapScanCounter {
-    0%,
-    100% {
-      opacity: 0.65;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-}
-
 :root {
-  /* Seam & Dive Scroll Rhythm */
-  --seam: 360px;
-  --dive-distance: 200svh;
-  --dive-hold: calc(var(--dive-distance) * 0.6);
-  --repo-distance: 60svh;
+  /* Palette */
+  --cream: #FEF1D0;
+  --ultramarine: #1C1C8C;
+  --cobalt: #2348D8;
+  --orange: #F5A623;
+  --ink: #0E0E2C;
 
-  /* Sugar-High Syntax Highlighting Tokens */
-  --sh-class: #61afef;
-  --sh-comment: #56b6c2;
-  --sh-entity: #e5c07b;
-  --sh-identifier: #abb2bf;
-  --sh-jsxliterals: #c678dd;
-  --sh-keyword: #e06c75;
-  --sh-number: #61afef;
-  --sh-property: #98c379;
-  --sh-sign: #e06c75;
-  --sh-string: #98c379;
+  /* Fonts */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-text: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-label: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max-width: 1240px;
+  --side-padding: 24px;
+  --section-padding-y: 96px;
+
+  /* Type Scale */
+  --hero-name-size: clamp(56px, 9vw, 152px);
+  --hero-name-line: 0.95;
+
+  --label-size: 11px;
+  --label-tracking: 0.12em;
+
+  --body-size: 18px;
+  --body-line: 28px;
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 768px) {
   :root {
-    --seam: 520px;
+    --side-padding: 48px;
+    --section-padding-y: 160px;
   }
 }
 
-@layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-family: var(--font-sans);
-    background-color: var(--color-off-white);
-    color: var(--color-black);
-    scroll-behavior: smooth;
-  }
-
-  @media (pointer: fine) {
-    html {
-      overscroll-behavior: none;
-    }
-  }
-
-  body {
-    font-family: var(--font-sans);
-    background-color: var(--color-off-white);
-    color: var(--color-black);
-    overflow-x: clip;
-    margin: 0;
-  }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background-color: #d4d4d4;
-    color: #0000a8;
-  }
-
-  [id] {
-    scroll-margin-top: calc(var(--spacing) * 96);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-/* Signature Motif 1: Checkerboard Bezel */
-.checkerboard-bezel {
-  background-color: var(--color-black-deep);
-  background-image: repeating-conic-gradient(
-    rgba(255, 255, 255, 0.22) 0% 25%,
-    transparent 0% 50%
-  );
-  background-size: 4px 4px;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
 }
 
-/* Signature Motif 2: Ticket Notches & Dashed Perforation */
-.ticket-notches {
-  --notch: 12px;
-  --notch-stops: transparent calc(var(--notch) - 0.5px), black var(--notch);
-  -webkit-mask-image:
-    radial-gradient(circle at var(--notch-a, 0 58%), var(--notch-stops)),
-    radial-gradient(circle at var(--notch-b, 100% 58%), var(--notch-stops));
-  mask-image:
-    radial-gradient(circle at var(--notch-a, 0 58%), var(--notch-stops)),
-    radial-gradient(circle at var(--notch-b, 100% 58%), var(--notch-stops));
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  overflow-x: clip;
 }
 
-@media (min-width: 64rem) {
-  .ticket-notches {
-    --notch: 14px;
-  }
+a {
+  color: inherit;
 }
 
-@media (min-width: 80rem) {
-  .ticket-notches {
-    --notch-a: 58.3333% 0;
-    --notch-b: 58.3333% 100%;
-  }
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--ultramarine);
+  outline-offset: 2px;
 }
 
-.ticket-perforation {
-  height: 1px;
+::selection {
+  background-color: var(--ultramarine);
+  color: var(--cream);
+}
+
+/* Shared layout primitives */
+.page-container {
   width: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 5px,
-    transparent 5px 10px
-  );
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--side-padding);
 }
 
-@media (min-width: 80rem) {
-  .ticket-perforation {
-    width: 1px;
-    height: auto;
-    align-self: stretch;
-    background: repeating-linear-gradient(
-      180deg,
-      currentColor 0 5px,
-      transparent 5px 10px
-    );
-  }
+.section-block {
+  padding-block: var(--section-padding-y);
+  border-bottom: 1px solid rgba(28, 28, 140, 0.14);
 }
 
-/* Signature Motif 3: Odometer Slot-Machine Glyph Hover & Split Connector */
-[data-odometer] {
+.section-block:last-of-type {
+  border-bottom: none;
+}
+
+.label-caps {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--ultramarine);
+}
+
+.section-marker {
   display: inline-flex;
-  align-items: baseline;
-  white-space: pre;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--ultramarine);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  color: var(--ultramarine);
+  margin-bottom: 24px;
 }
 
-[data-odometer-column] {
-  display: inline-flex;
+.hero-name {
+  font-family: var(--font-display);
+  font-size: var(--hero-name-size);
+  line-height: var(--hero-name-line);
+  font-weight: 400;
+  color: var(--ultramarine);
+  margin: 0 0 24px;
+  overflow-wrap: break-word;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.05;
+  font-weight: 400;
+  color: var(--ultramarine);
+  margin: 0 0 20px;
+}
+
+.sub-heading {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.15;
+  font-weight: 400;
+  color: var(--ultramarine);
+  margin: 0 0 12px;
+}
+
+.body-copy {
+  font-family: var(--font-text);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
+  color: var(--ink);
+  margin: 0 0 16px;
+  max-width: 68ch;
+}
+
+/* Fixed dot progress rail (lower left, static in N1) */
+.dot-rail {
+  position: fixed;
+  left: 16px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
   flex-direction: column;
-  height: 1em;
-  line-height: 1em;
-  overflow: hidden;
-  vertical-align: top;
+  gap: 10px;
+  padding: 8px 6px;
 }
 
-[data-odometer-glyph] {
+.dot-rail-link {
   display: block;
-  height: 1em;
-  line-height: 1em;
-  transform: translateY(calc(var(--odometer-progress, 0) * -5em));
-  transition-property: transform;
-  transition-duration: 520ms;
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  transition-delay: calc(var(--odometer-progress, 0) * var(--odometer-delay, 0ms));
-  will-change: transform;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--ultramarine);
+  opacity: 0.45;
+  text-decoration: none;
 }
 
-@media (hover: hover) {
-  :is(a, button, [data-odometer-trigger]):hover [data-odometer] {
-    --odometer-progress: 1;
+@media (max-width: 767px) {
+  .dot-rail {
+    left: 8px;
+    bottom: 16px;
+    gap: 8px;
+    padding: 4px;
   }
 }
 
-[data-connector] {
-  transition-property: background-color, color;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-in-out);
+/* Static grids & cards for N1 foundation */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 40px;
 }
 
-[data-connector-notch="top"] {
-  clip-path: path("M0 0H1C1 1.1046 1.8954 2 3 2C4.1046 2 5 1.1046 5 0H6V4H0Z");
+@media (min-width: 768px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-[data-connector-notch="bottom"] {
-  clip-path: path("M0 4H1C1 2.8954 1.8954 2 3 2C4.1046 2 5 2.8954 5 4H6V0H0Z");
+.work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(28, 28, 140, 0.22);
+  border-radius: 16px;
+  text-decoration: none;
+  background-color: rgba(254, 241, 208, 0.6);
 }
 
-/* Signature Motif 4: Seam Room, Dive Choreography & Tabular Numerals */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
 }
 
-.scrollbar-invisible {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.stack-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(28, 28, 140, 0.3);
+  color: var(--ultramarine);
 }
 
-.scrollbar-invisible::-webkit-scrollbar {
-  display: none;
+.principles-list {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0;
+  display: grid;
+  gap: 16px;
 }
 
-.seam-room::before,
-.seam-room::after {
-  content: "";
+.principle-item {
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid rgba(28, 28, 140, 0.2);
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 767px) {
+  .principle-item {
+    border-radius: 20px;
+  }
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .notes-grid {
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+  }
+}
+
+.portrait-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
   display: block;
-  height: calc(var(--seam) * 0.5);
-  pointer-events: none;
+  border-radius: 16px;
+  border: 1px solid rgba(28, 28, 140, 0.22);
 }
 
-@media (min-width: 64rem) {
-  @media (prefers-reduced-motion: no-preference) {
-    :where(html:not([data-motion="reduce"])) .dive-track:has(+ [data-dive-arrival]) {
-      height: calc(100svh + var(--dive-distance));
-      margin-bottom: calc(-100svh - var(--dive-hold));
-    }
-
-    :where(html:not([data-motion="reduce"])) .dive-track + [data-dive-arrival] {
-      scroll-margin-top: calc(-1 * var(--dive-hold));
-    }
-
-    :where(html:not([data-motion="reduce"])) .dive-track + [data-dive-arrival] > * {
-      position: sticky;
-      top: 0;
-    }
-
-    :where(html:not([data-motion="reduce"])) .dive-track + [data-dive-arrival]::after {
-      content: "";
-      height: calc(var(--dive-hold) + 140svh);
-      display: block;
-    }
-  }
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
 }
 
-/* Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  :root {
-    --dive-distance: auto;
-    --dive-hold: auto;
-    --repo-distance: auto;
-  }
-
-  [class*="animate-"] {
-    animation: none !important;
-  }
-
-  [data-odometer] {
-    --odometer-progress: 0;
-  }
-
-  [data-odometer-glyph] {
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-html[data-motion="reduce"] {
-  scroll-behavior: auto;
-  --dive-distance: auto;
-  --dive-hold: auto;
-  --repo-distance: auto;
-}
-
-html[data-motion="reduce"] [class*="animate-"] {
-  animation: none !important;
-}
-
-html[data-motion="reduce"] [data-odometer] {
-  --odometer-progress: 0;
-}
-
-html[data-motion="reduce"] [data-odometer-glyph] {
-  transition: none !important;
-  transform: none !important;
+.inline-link {
+  color: var(--ultramarine);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
 }

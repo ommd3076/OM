@@ -1,0 +1,97 @@
+# QUESTIONS
+
+Decisions taken while the owner was away (from 2026-12-09). Each one can be changed; tell the main session what to redo.
+
+## Decisions already taken
+
+1. **Work route is `/work`.** The projects page moves there unchanged.
+2. **Work keeps its pill header,** with its links updated to the new routes.
+3. **Facts come from you, your project data and your LinkedIn.** Unconfirmed items are omitted, not invented.
+4. **Local commits after each verified milestone** (your instruction, 00:41). No push, no deploy.
+5. **Top pill on `/work`:** "Work" was replaced by About and Notes; your name/logo goes Home.
+6. **`.gitignore` fix:** the rule `data` also hid `src/data/portfolio.ts`, so your site text had never been committed. Now `/data`. Your GitHub copy still lacks the file until you push.
+7. **Menu pixels:** a loose 1–2px thread through each word that weaves into a pulli kolam on hover (instead of Maria's scribbles).
+8. **Menu sound:** off by default; soft notes from raga Mohanam, one per entry.
+9. **Menu address:** `/menu`. `/work` has no Menu pill.
+10. **PRISM:** every "accepted for presentation" claim is removed, including inside `/work` data. Nothing new is claimed in its place.
+11. **Commits hold site code only.** CLAUDE.md, ASKS.md, QUESTIONS.md, docs/ and skills stay uncommitted.
+12. **About, research:** lists "Offline conversational AI, presented at ICIDTSM 2026 (IIT Madras)" and "Deep RL for game AI, presented at IEEE AIEI 2026" (from your LinkedIn), plus your Elsevier line. PRISM is not named there, because I don't know if it is that ICIDTSM paper. **Please check these two.**
+13. **Cerenetics:** shown as "Founder". Your LinkedIn also names a co-founder; the site doesn't mention them.
+14. **Elsewhere on the site, PRISM still appears by name** (on `/work` and in a seeded note), with no acceptance claim.
+15. **Portrait:** cropped to 4:5 to leave out the corner sparkle. The OneDrive original is unchanged.
+
+## 16. What About should look like (asked 2026-12-09 about 01:50)
+The owner wrote that Home and About are mixed up and that About "should have been something like this with picture and all". No picture was attached and the Figma file has no About frame. Default if no answer: rebuild About as one quiet 480px column like the Figma Home (same type, same Menu pill) with the portrait, no huge name, no ledger columns, no kolams. The current About stays in git at commit d509943.
+
+## 17. "Field notes & blog" cards on the Projects page
+The Notes module is removed, including the "Read all notes" link. The cards themselves are Projects page content, which the owner said not to change, so they stay unless he asks.
+
+## 18. Four-variation plan: decisions taken while away (2026-12-13)
+
+Each can be changed before the ticket named in `docs/ultra-plan/05_ANTIGRAVITY_BUILD_RUNBOOK.md`.
+
+- `main` Home becomes the new hero, marquee and portal; the Figma Home moves to `minimal-editorial`. The earlier Home stays in git at `6d2cc3b`. (T12)
+- `indian-modern` opens with "Namaste." and "I am Om. I build software you can check." (T17)
+- Four of Gemini's points were not applied: changing the portal glow colours and arc, changing the Figma Menu pill, removing the soft light inside the doorways, and making `hyper-saas` dark. Reasons in `docs/ultra-plan/BUILD_PROGRESS.md`.
+- New packages: `motion`, and Playwright for tests. (T01)
+
+To confirm before publishing:
+- The facts marked "Owner confirms: yes" in 04 section 2. Most important: Cerenetics team and scope, the Costellar minimization claim, RuleCanvas "by ENNORM", the arQ stack line, the ICIDTSM and IEEE AIEI lines, the paper status, and the "Beyond code" facts.
+- Project screenshots for the `main` marquee. Until they exist, drawings are shown.
+
+## 2026-12-13 build marathon (decided while the owner is away; easy to change)
+
+- **Hyper pill face colours.** 02 §3.7 copies the prototype pill face for hyper-saas with amber `#F6B62B` and blue `#1F45C8`. CLAUDE.md says pixel details are black and white; that rule is about the menu squares, and the portal pill faces are variation art. Decision: follow 02 §3.7. Change in `src/variations/portal/pills.tsx` (`PILL_HYPER`) if you want it greyscale.
+- **CRC initial value (R11).** Plan uses 0x0000 (XMODEM), giving 0x31C3 for `123456789`; 0xFFFF would give 0x29B1. Decision: 0x0000, matching the project's generated data. Owner item.
+- **Playwright browser.** Bundled chromium does not start on this machine; tests use the system Edge (`channel: 'msedge'`).
+
+## 2026-12-13: main Home becomes a replica of the AMOGHA landing page (owner away or mid-task: recommended answers taken)
+
+Owner said: copy the landing page of C:\ommd3076\Proejcts\AMOGHA exactly, white and blue, tell Neon, start. Rulings (easy to change):
+1. **Direction:** `/` in the main variation is the AMOGHA replica. The old "Smoked glass" Home line in CLAUDE.md no longer applies to `/`. `/work` stays untouched.
+2. **Counter intro:** kept (first visit per session, count 0 to 100), as in the source. Replaces the old pixel-name opening on main only.
+3. **Nav pill "Contact me":** label `Email`, href `mailto:` from portfolio.ts. No Contact page.
+4. **Nav "Projects":** `Work` (route `/work`). Menu button goes to the existing `/menu` page.
+5. **Hero line 1:** "Third-year CSE student at VVCE, Mysuru." (owner-confirmed). Line 2: existing Om string `I like beginning with the friction people have learned to work around.` Not used: "Founder at Cerenetics" (unconfirmed).
+6. **Hero cards and marquee captions:** the first five project names from content.ts PLATES. No screenshots exist; no placeholder text ships.
+7. **Dark "Where I am now" cards:** only slots with real data. Candidates: Studying (education), Research (owner-confirmed papers line), Based in (Mysuru, India). Titles are descriptive labels, no invented claims.
+8. **Sections with no real Om source** (story "How a project goes", about cards, featured project) are filled only from facts in portfolio.ts (Haiku survey in docs/briefs/T12b-content.md); otherwise omitted and listed here.
+9. **View switcher on the white page:** the existing four-view nav ("Views") sits in the footer row, small muted type. The 40vw glow portal and pill reel move to a later Menu overlay (Gemini checkpoint 2026-12-13); not part of T12b.
+10. **Fact risks not shown on Home:** venue claims (ICIDTSM, IEEE AIEI), "Active. Founded by Om" for Cerenetics.
+11. **Content fill (from docs/briefs/T12b-content.md), recommended answers taken 2026-12-13:** tools strip = TypeScript, React 19, Tailwind CSS v4, Three.js, Vite, Remotion 4.0, Next.js, Cloudflare KV. Dark cards = Studying (education line) / Right now (P 1907 RuleCanvas roadmap line) / Based in (Mysuru, India). Featured project = Constellation Lab (most real copy), shown with its plate art. Story = three Constellation Lab chapters from P 1495 to 1526. About cards = EDUCATION, Instruments Expand Capability, Early Lessons (EVA) & Community Systems. CTA line "Good instruments outlast hype." with button "Email". No papers sentence until you supply one.
+12. **"its ise" (owner, 2026-12-13):** read as "it's ISE", the course is Information Science and Engineering, not CSE. Applied everywhere as "Third-year ISE student at VVCE, Mysuru". CLAUDE.md fact line updated. If this was wrong, say so and I revert (single sweep, ticket T12b-7).
+13. **Variants:** five modes in the registry: main, indian-modern, minimal-editorial (Figma dark Home + minimal pixel-portrait About), hyper-saas, workbench (the current orange /work look). Selector at /views; header slot "Menu" becomes "Views"; /menu page stays reachable by URL.
+
+## 2026-12-13: indian-modern briefs T16 to T22 (recommended answers taken while writing the briefs)
+
+1. **Portrait crop values (BLOCKER for T21).** 03 section 4.5 says the sparkle crop uses "the same crop values as `components/about/AboutPortrait.tsx`". That file has no crop (plain `img`, 1304 x 1630). No crop is written anywhere in the repo. T21 is not sent until the owner or session gives x, y, width and height in source pixels.
+2. **Name without period on indian.** Applied "Om M Doddamani" (06 section 0) everywhere on indian, against 04 and 03, which still have "Om M. Doddamani". The h1 sentence "I am Om." is unchanged.
+3. **Course ISE on indian.** Applied the T13 section 5 rule (ISE, owner item 12). CLAUDE.md still lists "third-year CSE student" as owner-confirmed. The owner must settle this: the briefs follow item 12 until he says otherwise.
+4. **"Founder at Cerenetics".** 04 marks it owner-confirm yes (F3). Kept as 04 writes it. Owner to confirm before publication.
+5. **Plate text.** 02 section 4.5 puts text inside the plate (`.lp-copy`). R1 and 03 put the lead-in and h1 above the plate. Used R1: no `.lp-copy` on the plate.
+6. **Plate gradient.** Kept 02's sRGB hex stops. oklch equivalents are in T16 section 5.2 for reference. Switch to `in oklch` only if the T16 question 1 (grey band) fails.
+7. **Sarvam emblem system not in T16 to T22.** The guidelines (section 5B: Gateway, Under Load, In Context) are not in 02, 03 or the runbook tickets, so no brief places them. Owner to say whether they should enter at T22 or later.
+8. **Motion id and timing conflicts.** 03 section 4 wins over the Pinterest notes (scale 1.045, 820 ms, 640 ms) and over the runbook T22 wording: About portrait and Work names use IN-11 (900 ms aperture); 404 HairGate uses IN-04; Home drawings use IN-10.
+9. **Header "Views" link.** 03 section 4.0 links it to `#views` in the footer. 06 section 2 says the footer Views opens `/views`. T17 uses `#views`. Revisit with T12b-8.
+10. **Roadmap columns (T20).** The runbook and R10 use the item's column (from the data) as the left label. 03 section 4.6 says the page does not group by column. T20 follows the runbook.
+11. **Threshold top edge (T18).** The threshold section starts at the page top (`margin-top: -72px`) so the lead-in and plate tops match R1 measured from the top.
+12. **Not placed (unused keys).** Work hero items and Work files search and terminal (03 gives no place); About research intro, building, how I work, beyond, elsewhere (03 section 4.5 gives only deck, now, facts and research lines); Projects subtitles (03 section 4.3 gives title and read link only); Menu lead; 404 lines. The briefs list them so the session can place them later.
+13. **Home "Three projects, read first" heading** is shown (T18), though 03 names no visible heading for that row group.
+14. **Projects desktop drawing default (T19).** One sticky drawing; it shows Constellation Lab until a row is hovered or focused.
+15. **Route change (T22).** Only the entry half of IN-07 is built; the exit half needs a router change (T22 section 4.7).
+16. **Gate names.** Runbook T16 says "Gate G0", which section 2 does not define. T16 uses the full Gate G commands.
+17. **Start order.** The briefs assume T13 to T15 (minimal) are committed first, because T16 depends on T15 in the runbook. At 2026-12-13 they are not built.
+
+## 14. Venue claims in minimal-editorial copy (2026-12-13)
+
+minimal-editorial Work/About copy carries "presented at ICIDTSM 2026 (IIT Madras)" and "IEEE AIEI 2026", taken from the existing `src/pages/AboutPage.tsx`. main Home leaves venue claims out (no confirmed source). Owner: confirm or remove these venue lines. Default taken: keep, since they come from the owner's existing page.
+
+## 15. Portrait sparkle crop (2026-12-13)
+
+Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle in the file (the lower-right half has only skin-tone pixels around x 652-799, y 815-1002; the corner is dark clothing). Default taken: no crop, show the full image. Owner: if a sparkle should still be removed, name the file that has it.
+
+## 2026-12-14 decisions taken without asking (easy to change)
+- The owner's message mentioned the main/minimal/Indian variations, then said "it is too much clutter, clear out everything". Taken: one new site, no variations. Plan in docs/new-build/PLAN.md.
+- The new repo ommd3076/cerenetics-work-page was made PRIVATE (the owner can make it public on GitHub).
+- posts.design has no connector here; its two posts were studied in the browser instead.
+- Palette and section map follow the references (cream and ultramarine from sleep-well-creatives, capsules from the shader and carousel posts). See PLAN.md.

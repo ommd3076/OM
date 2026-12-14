@@ -1,0 +1,38 @@
+# ASKS
+
+Status key: open, in progress, done (with how checked), waiting on owner, parked.
+
+- **Home `/` exactly like the Figma**: done. Compared with the Figma prototype.
+- **"Home and About are the same, you mixed it up. About should have been something like this with picture and all"**: rebuilt as the Home layout with the picture; checked at 1536x690 and 390 wide. Waiting on owner to confirm.
+- **"Remove entire notes module for now"**: done. No references left; type-check and build passed.
+- **Menu**: done. Checked at 1536x864 and 390 wide.
+- **Projects `/work`**: done. Sections unchanged except the removed notes link.
+- **Opening animation**: done. First frame seen; the rest from Antigravity's checks.
+- **Quality**: open. Menu pixel bands cross the words at rest.
+- **Local commits after milestones; no push, no deploy**: standing rule, followed.
+- **Morning report** `docs/MORNING-REPORT.md`: done, late.
+- **"Fix the menu pixels so they don't cross the words; square pixels, visible, dynamic movement"**: in progress.
+- **Projects header: remove About, put only "Menu", keep the page-specific links**: in progress (queued after the menu pixels).
+- **About story: very ambitious, depth plus breadth (research, product, neuroscience and psychology as hobbies); interview him in deeper rounds first**: in progress (round 1 asked).
+- **Later: Opus audits all site text and only says what to change; Haiku makes the changes**: parked until he asks.
+- Update 2026-12-09: menu squares and the header Menu link (desktop and phone) are done, checked live and committed.
+- 2026-12-10: **"Better storytelling, grill me mode, get more from me, not just basic"** (About): in progress. First draft rejected; grill round sent, waiting on owner answers. No About code until the story text is approved.
+- 2026-12-10: **"Check for all inconsistencies, implement via AGY"**: open. Audit in docs/audit-text.md, brief in docs/briefs/09-consistency.md; not yet sent (AGY stuck on "Connecting to instance").
+- 2026-12-12: **Full-site four-variation plan (main, indian-maximalism, brutal-editorial, hyper-saas) in docs/ultra-plan/, 25,000+ lines, planning only, no site code**: in progress. Direction in docs/ultra-plan/_work/DIRECTION.md.
+- 2026-12-13: **Course correction: five compact plan files (3,000 to 4,500 lines), Indian draft replaced by `indian-modern` (Sarvam-style restraint), `minimal-editorial` from the owner's Figma replaces brutal, one Gemini planning review, old drafts removed**: in progress. Supersedes the 2026-12-12 line above.
+- 2026-12-13: **Course correction, final state**: done. Five plan files and HANDOFF_READY.md in docs/ultra-plan/. Checked by script (citations, ticket order, files, placeholders) and by reading. Not rendered, nothing built, nothing committed. Old drafts are in the Recycle Bin.
+- 2026-12-13: **Autonomous build marathon (/goal): T01 to T35 via Antigravity, Haiku for checks, Pinterest pass, Gemini consults**: in progress. T01 packages installed (typecheck and build exit 0). AGY instance `om-solar-crater` connected under `/u/0/`.
+- 2026-12-13: **Research sources: Pinterest plus https://collectui.com/ and any other good UI sites, not limited to Pinterest**: open. Applies to the taste-research pass; notes go to `docs/ultra-plan/PINTEREST_TASTE_NOTES.md`.
+- 2026-12-13: **Main landing page must be an exact replica of the AMOGHA landing page (white and blue, same structure), not the dark Home. Tell Gemini (Neon) and start**: in progress. Supersedes the dark `main` Home direction for `/` in the main variation. Content stays Om's facts; look, structure, motion are measured from `C:\ommd3076\Proejcts\AMOGHA`. Earlier T09 to T12 Home parts (dark) are replaced; engine, switcher and routes stay.
+- 2026-12-13 (later): owner feedback on replica Home: (a) no footer visible, (b) build the other variations too and finish the implementation, (c) remove the period after "M" in the name everywhere ("Om M Doddamani") and "its ise" (unclear, probably size or use; logged in QUESTIONS), (d) add the variations selector on this page, modelled on refs/Screen Recording 2026-12-13 005744.mp4 (vertical reel of capsule tiles with four corner labels), (e) main /work and /about should look like this white page; the current orange /work page and the current About become separate variants; total four variants plus main. Status: in progress, plan in docs/ultra-plan/06_REPLICA_AND_VARIANTS_PLAN.md.
+- 2026-12-13 (briefs): **Write AGY build briefs T16 to T22 for indian-modern (LightPlate gate, shell, Home, Projects and detail, Work and Roadmap, About/Menu/404, motion)**: done (briefs only), in docs/briefs/T16.md to T22.md. Checked by reading against 02, 03, 04, 05, 06, the guidelines and the real stub files. Not sent to AGY, nothing built. Waiting on the owner: T21 portrait crop values (blocker), and the decisions in QUESTIONS.md "2026-12-13: indian-modern briefs".
+
+- **Workbench mode (fifth variation, "the current orange work page is a separate variant"; owner words 2026-12-13):** briefs written: docs/briefs/TW1.md (shell, tokens, all routes) and TW2.md (tests, budgets, stand-in colour corrections). Status: waiting for T12b-8 to be built first. Open: name/ISE provisional; CSE still in CLAUDE.md; workbench budget not set (recommend 95 KB); orange tile colours to confirm.
+
+## 2026-12-14 (owner)
+- Roll back to the version before any changes: DONE (reset to 6d2cc3b; old state kept in tag backup-before-rollback-2026-12-13).
+- Push the rolled-back Cerenetics work page to a separate GitHub repo: DONE (private repo ommd3076/cerenetics-work-page, snapshot, checked for secrets).
+- Clear the clutter, keep a few assets: IN PROGRESS (old docs and AGY leftovers moved to archive/2026-12-13; site code cleared in ticket N1).
+- Study the links in refs/links.txt frame by frame: DONE (docs/new-build/REFERENCE-STUDY.md).
+- Build the new portfolio with AGY in the browser, Haiku agents only (max 2, prefer 1): IN PROGRESS (docs/new-build/PLAN.md, tickets N1 to N7).
+- Workbench variation: do not touch (it lives in the backup tag).

@@ -1,118 +1,23 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import { Layout } from './components/layout/Layout';
-import { PORTFOLIO_DATA } from './data/portfolio';
-import { AboutPage } from './pages/AboutPage';
-import { HomePage } from './pages/HomePage';
-import { MenuPage } from './pages/MenuPage';
-import { WorkPage } from './pages/WorkPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { ProjectsPage } from './pages/ProjectsPage';
-import { RoadmapPage } from './pages/RoadmapPage';
-
-function RouteTitleSync() {
-  const { pathname } = useLocation();
-  const { fullName, roleHeadline } = PORTFOLIO_DATA.identity;
-
-  useEffect(() => {
-    if (pathname === '/') {
-      document.title = `${fullName} — ${roleHeadline}`;
-      return;
-    }
-
-    if (pathname === '/menu') {
-      document.title = `Menu — ${fullName}`;
-      return;
-    }
-
-    if (pathname === '/work') {
-      document.title = `Work — ${fullName}`;
-      return;
-    }
-
-    if (pathname === '/projects') {
-      document.title = `Projects — ${fullName}`;
-      return;
-    }
-
-    if (pathname.startsWith('/projects/')) {
-      const slug = pathname.slice('/projects/'.length);
-      const study = PORTFOLIO_DATA.caseStudies.find((c) => c.slug === slug);
-      document.title = study
-        ? `${study.title} — ${fullName}`
-        : `404 — ${fullName}`;
-      return;
-    }
-
-    if (pathname === '/about') {
-      document.title = `About — ${fullName}`;
-      return;
-    }
-
-    if (pathname === '/roadmap') {
-      document.title = `Roadmap — ${fullName}`;
-      return;
-    }
-
-    document.title = `404 — ${fullName}`;
-  }, [pathname, fullName, roleHeadline]);
-
-  return null;
-}
+import { Route, Routes } from 'react-router-dom';
+import { startLenis, stopLenis } from './lib/lenis';
+import HomePage from './pages/HomePage';
+import NotFound from './pages/NotFound';
+import ProjectDetail from './pages/ProjectDetail';
 
 export default function App() {
-  return (
-    <>
-      <RouteTitleSync />
-      <Routes>
-        {/* New standalone Home and Menu */}
-        <Route path="/" element={<HomePage />} />
-        <Route path="/menu" element={<MenuPage />} />
+  useEffect(() => {
+    const lenis = startLenis();
+    return () => {
+      stopLenis(lenis);
+    };
+  }, []);
 
-        {/* Portfolio routes inside the main checkerboard / telemetry shell */}
-        <Route
-          path="/work"
-          element={
-            <Layout>
-              <WorkPage />
-            </Layout>
-          }
-        />
-        <Route
-          path="/projects"
-          element={
-            <Layout>
-              <ProjectsPage />
-            </Layout>
-          }
-        />
-        <Route
-          path="/projects/:slug"
-          element={
-            <Layout>
-              <ProjectDetailPage />
-            </Layout>
-          }
-        />
-        <Route path="/about" element={<AboutPage />} />
-        <Route
-          path="/roadmap"
-          element={
-            <Layout>
-              <RoadmapPage />
-            </Layout>
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <Layout>
-              <NotFoundPage />
-            </Layout>
-          }
-        />
-      </Routes>
-    </>
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/projects/:slug" element={<ProjectDetail />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
