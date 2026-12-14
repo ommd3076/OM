@@ -394,19 +394,72 @@
 }
 
 .amogha .hero-scene.is-pinned {
-  height: calc((100svh - 52px) + 220svh);
+  height: 420vh;
 }
 
 .amogha .hero-scene.is-pinned .hero-stage {
   position: sticky;
   top: 52px;
-  height: calc(100svh - 52px);
+  height: calc(100vh - 52px);
   overflow: hidden;
 }
 
 .amogha .hero-scene.is-pinned .hero-canvas {
   position: absolute;
   inset: 0;
+}
+
+.amogha .hero-fan-row {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 418px;
+  pointer-events: none;
+}
+
+.amogha .hero-scene.is-static .hero-canvas {
+  min-height: 0;
+  padding-bottom: 24px;
+  overflow: visible;
+}
+
+.amogha .hero-scene.is-static .hero-fan-row {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: 14vw;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.amogha .hero-scene.is-static .hero-card-track {
+  position: static;
+  flex: 0 0 72vw;
+  width: 72vw;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: center;
+}
+
+@media (min-width: 900px) {
+  .amogha .hero-scene.is-static .hero-fan-row {
+    justify-content: center;
+    overflow-x: visible;
+    padding-inline: 0;
+    gap: 14px;
+  }
+
+  .amogha .hero-scene.is-static .hero-card-track {
+    flex: 0 0 auto;
+    width: min(248px, (100vw - 120px) / 5);
+    height: 420px;
+    aspect-ratio: auto;
+  }
 }
 
 .amogha .hero-text {
@@ -573,10 +626,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(1100px, calc(100vw - 40px));
+  width: 100%;
   aspect-ratio: 16 / 10;
   padding: 24px;
-  border-radius: 12px;
+  border-radius: 18px;
   background-color: #efefef;
   border: 1px solid #d6d6d6;
   box-shadow: none;
@@ -585,9 +638,11 @@
   box-sizing: border-box;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 900px) {
   .amogha .featured-window {
-    width: min(1100px, calc(100vw - 64px), calc((100svh - 52px - 48px) * 1.6));
+    width: min(1131px, 92vw);
+    height: min(620px, calc(100vh - 52px - 80px));
+    aspect-ratio: auto;
   }
 }
 
@@ -659,6 +714,11 @@
   }
 }
 
+.amogha .amogha-tools-section {
+  padding-top: 160px;
+  padding-bottom: 160px;
+}
+
 .amogha .strip-wrap {
   padding-inline: 12px;
 }
@@ -683,6 +743,25 @@
   font-size: 16px;
   line-height: 24px;
   color: var(--amogha-ink);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 500ms var(--amogha-ease),
+    transform 500ms var(--amogha-ease);
+  transition-delay: calc(var(--cell-i, 0) * 70ms);
+}
+
+.amogha .strip-grid.is-revealed .strip-cell {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amogha .strip-cell {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 699px) {

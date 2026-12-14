@@ -1,3 +1,5 @@
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
+
 const TOOLS = [
   'TypeScript',
   'React',
@@ -8,16 +10,49 @@ const TOOLS = [
 ] as const;
 
 export default function ToolsStrip() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [revealed, setRevealed] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (revealed) return;
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setRevealed(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [revealed]);
+
   return (
-    <section aria-label="Languages and tools" className="amogha-section">
+    <section
+      ref={sectionRef}
+      aria-label="Languages and tools"
+      className="amogha-section amogha-tools-section"
+    >
       <div className="amogha-frame-light">
         <span className="frame-marker frame-marker-left" aria-hidden="true" />
         <span className="frame-marker frame-marker-right" aria-hidden="true" />
 
         <div className="strip-wrap">
-          <div className="strip-grid">
-            {TOOLS.map((tool) => (
-              <div key={tool} className="strip-cell">
+          <div className={`strip-grid ${revealed ? 'is-revealed' : ''}`.trim()}>
+            {TOOLS.map((tool, idx) => (
+              <div
+                key={tool}
+                className="strip-cell"
+                style={{ '--cell-i': idx } as CSSProperties}
+              >
                 {tool}
               </div>
             ))}

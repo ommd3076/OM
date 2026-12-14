@@ -55,3 +55,4 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - The "instruments over hype" sphere is glitchy and not good; the footer (helix) is not good.
 - Too cluttered, AI slop. Plan properly, then build.
 - 2026-12-14 Plan 3 done (Q1–Q3): glow buttons gone; AMOGHA sequence hero > big window > tools strip; project reel to the recording's timing; story with AMOGHA panels; AMOGHA footer; sphere, capsules, helix off Home. Checked live: 60 fps, 1536x864, 1536x690, 390 no overflow. Not checked: reduced motion, keyboard. Open: story's paper/code panels are AMOGHA's abstract ruled lines and grey bars (owner to judge); screenshots still awaited.
+- 2026-12-14 owner: hero cards never seen in full; want full fan, then separate and move out, then big window rises slowly, then tools strip with more spacing (audienceful pacing). Status: done (R1), checked live at 1536x864 in 200px steps and at 390.

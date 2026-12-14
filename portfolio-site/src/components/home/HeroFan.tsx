@@ -3,26 +3,18 @@ import { PORTFOLIO_DATA } from '../../data/portfolio';
 
 const EXTENSIONS = ['.png', '.jpg', '.webp'] as const;
 
-function in2(x: number): number {
-  return x * x;
-}
-
-function out2(x: number): number {
-  return 1 - (1 - x) * (1 - x);
-}
-
-function inOut2(x: number): number {
-  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-}
-
 function clamp01(x: number): number {
   return x < 0 ? 0 : x > 1 ? 1 : x;
+}
+
+function smoothstep(x: number): number {
+  const c = clamp01(x);
+  return c * c * (3 - 2 * c);
 }
 
 function isScrollDriverActive(): boolean {
   if (typeof window === 'undefined') return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  if (!window.matchMedia('(hover: hover)').matches) return false;
   return window.innerWidth >= 900 && window.innerHeight >= 600;
 }
 
@@ -45,10 +37,10 @@ export default function HeroFan() {
 
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const heroTextRef = useRef<HTMLDivElement | null>(null);
+  const fanRowRef = useRef<HTMLDivElement | null>(null);
   const trackRefs = useRef<Array<HTMLDivElement | null>>([]);
   const windowRef = useRef<HTMLDivElement | null>(null);
 
-  // Probe /projects/featured.png and /projects/hero-{i}.png, .jpg, .webp in order at mount
   useEffect(() => {
     let cancelled = false;
     const loaders: HTMLImageElement[] = [];
@@ -96,16 +88,13 @@ export default function HeroFan() {
 
   useEffect(() => {
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mqHover = window.matchMedia('(hover: hover)');
     const updatePinned = () => setPinned(isScrollDriverActive());
 
     mqReduced.addEventListener('change', updatePinned);
-    mqHover.addEventListener('change', updatePinned);
     window.addEventListener('resize', updatePinned, { passive: true });
 
     return () => {
       mqReduced.removeEventListener('change', updatePinned);
-      mqHover.removeEventListener('change', updatePinned);
       window.removeEventListener('resize', updatePinned);
     };
   }, []);
@@ -113,23 +102,25 @@ export default function HeroFan() {
   useEffect(() => {
     const sceneEl = sceneRef.current;
     const textEl = heroTextRef.current;
-    if (!sceneEl || !textEl) return;
+    const fanRowEl = fanRowRef.current;
+    const winEl = windowRef.current;
+    if (!sceneEl || !textEl || !fanRowEl || !winEl) return;
 
     const resetStyles = () => {
       textEl.style.opacity = '';
       textEl.style.transform = '';
       textEl.style.willChange = 'auto';
+      fanRowEl.style.transform = '';
+      fanRowEl.style.willChange = 'auto';
+      winEl.style.transform = '';
+      winEl.style.willChange = 'auto';
       for (let i = 0; i < 5; i++) {
         const tr = trackRefs.current[i];
         if (tr) {
           tr.style.transform = '';
+          tr.style.opacity = '';
           tr.style.willChange = 'auto';
         }
-      }
-      const winEl = windowRef.current;
-      if (winEl) {
-        winEl.style.transform = '';
-        winEl.style.willChange = 'auto';
       }
     };
 
@@ -139,89 +130,91 @@ export default function HeroFan() {
     }
 
     let sceneTop = sceneEl.getBoundingClientRect().top + window.scrollY;
-    let vw = window.innerWidth;
     let vh = window.innerHeight;
+    let stageH = Math.max(1, vh - 52);
+    let sceneHeight = sceneEl.offsetHeight;
+    let scrollable = Math.max(1, sceneHeight - stageH);
     let rafId: number | null = null;
-    let lastTs: number | null = null;
-    let t = clamp01((window.scrollY - (sceneTop - 52)) / (2.2 * vh));
     let destroyed = false;
 
     const setWillChange = (active: boolean) => {
       const val = active ? 'transform, opacity' : 'auto';
       textEl.style.willChange = val;
+      fanRowEl.style.willChange = active ? 'transform' : 'auto';
+      winEl.style.willChange = active ? 'transform' : 'auto';
       for (let i = 0; i < 5; i++) {
         const tr = trackRefs.current[i];
-        if (tr) tr.style.willChange = active ? 'transform' : 'auto';
+        if (tr) tr.style.willChange = val;
       }
-      const winEl = windowRef.current;
-      if (winEl) winEl.style.willChange = active ? 'transform' : 'auto';
     };
 
-    const applyTransforms = (val: number) => {
-      const textT = clamp01(val / 0.35);
-      textEl.style.opacity = String(1 - textT);
-      textEl.style.transform = `translate3d(0, ${(-24 * textT).toFixed(2)}px, 0)`;
+    const applyProgress = () => {
+      rafId = null;
+      if (destroyed) return;
 
-      const fanT = inOut2(clamp01(val / 0.6));
+      const p = clamp01((window.scrollY - (sceneTop - 52)) / scrollable);
+
+      // Phase A: lift (0 -> 0.18)
+      const liftT = smoothstep(p / 0.18);
+      const textFade = smoothstep((p - 0.08) / 0.1);
+      textEl.style.transform = `translate3d(0, ${(-0.42 * vh * liftT).toFixed(2)}px, 0)`;
+      textEl.style.opacity = (1 - textFade).toFixed(3);
+
+      // Scale whole fan row if 570px cards don't fit in 80% of stageH; bring centre top to 15vh of stage
+      const cardScale = Math.min(1, (stageH * 0.8) / 570);
+      const targetCentreTop = Math.min(0.15 * stageH, stageH - 690 * cardScale);
+      const liftDist = Math.max(0, 418 - targetCentreTop);
+      const currentScale = 1 - (1 - cardScale) * liftT;
+      fanRowEl.style.transform = `translate3d(0, ${(-liftDist * liftT).toFixed(2)}px, 0) scale(${currentScale.toFixed(4)})`;
+
+      // Phase C: separate (0.30 -> 0.55)
+      const sepT = smoothstep((p - 0.3) / 0.25);
+      const sepFade = smoothstep((p - 0.42) / 0.13);
+      const centreFade = smoothstep((p - 0.6) / 0.12);
+
       for (let idx = 0; idx < 5; idx++) {
         const tr = trackRefs.current[idx];
         if (!tr) continue;
         const k = idx - 2;
-        const dist = Math.abs(k);
-        const sk = dist === 0 ? 0.45 : dist === 1 ? 0.3 : 0.15;
-        const sink = 640 * in2(clamp01((val - sk) / 0.45));
-        const tx = k * 0.12 * vw * fanT;
-        const rot = k * 4 * fanT;
-        tr.style.transform = `translate3d(${tx.toFixed(2)}px, ${sink.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
+        if (k === 0) {
+          tr.style.transform = 'translate3d(0, 0, 0)';
+          tr.style.opacity = (1 - centreFade).toFixed(3);
+        } else {
+          const rank = Math.abs(k);
+          const dir = k < 0 ? -1 : 1;
+          const tx = dir * (220 + 140 * rank) * sepT;
+          const rot = dir * (rank === 2 ? 6 : 3) * sepT;
+          const ty = -40 * sepT;
+          tr.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(3)}deg)`;
+          tr.style.opacity = (1 - sepFade).toFixed(3);
+        }
       }
 
-      const winEl = windowRef.current;
-      if (winEl) {
-        const winT = out2(clamp01((val - 0.4) / 0.6));
-        const winY = vh * (1 - winT);
-        winEl.style.transform = `translate3d(0, ${winY.toFixed(2)}px, 0)`;
-      }
-    };
+      // Phase D: window rises (0.50 -> 0.82), Phase E: hold (0.82 -> 1.0)
+      const winT = smoothstep((p - 0.5) / 0.32);
+      const winY = vh * (1 - winT);
+      const winScale = 0.92 + 0.08 * winT;
+      winEl.style.transform = `translate3d(0, ${winY.toFixed(2)}px, 0) scale(${winScale.toFixed(4)})`;
 
-    const tick = (now: number) => {
-      if (destroyed) return;
-      if (lastTs === null) lastTs = now;
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
-      lastTs = now;
-
-      const p = clamp01((window.scrollY - (sceneTop - 52)) / (2.2 * vh));
-      t += (p - t) * (1 - Math.exp(-dt / 1.2));
-
-      applyTransforms(t);
-
-      if (Math.abs(p - t) > 0.0004) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        t = p;
-        applyTransforms(t);
-        rafId = null;
-        lastTs = null;
-        setWillChange(false);
-      }
+      const inMotion = p > 0.001 && p < 0.999;
+      setWillChange(inMotion);
     };
 
     const onScroll = () => {
-      if (destroyed) return;
-      if (rafId === null) {
-        lastTs = null;
-        setWillChange(true);
-        rafId = window.requestAnimationFrame(tick);
-      }
+      if (destroyed || rafId !== null) return;
+      rafId = window.requestAnimationFrame(applyProgress);
     };
 
     const onResize = () => {
       sceneTop = sceneEl.getBoundingClientRect().top + window.scrollY;
-      vw = window.innerWidth;
       vh = window.innerHeight;
+      stageH = Math.max(1, vh - 52);
+      sceneHeight = sceneEl.offsetHeight;
+      scrollable = Math.max(1, sceneHeight - stageH);
       onScroll();
     };
 
-    applyTransforms(t);
+    applyProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
 
@@ -239,7 +232,7 @@ export default function HeroFan() {
       <div className="amogha-frame-light frame-hero">
         <div
           ref={sceneRef}
-          className={`hero-scene ${pinned ? 'is-pinned' : ''}`.trim()}
+          className={`hero-scene ${pinned ? 'is-pinned' : 'is-static'}`.trim()}
         >
           <div className="hero-stage">
             <div className="hero-canvas">
@@ -267,51 +260,50 @@ export default function HeroFan() {
                 </a>
               </div>
 
-              {cards.map((project, idx) => {
-                const k = idx - 2;
-                const dist = Math.abs(k);
-                const topDesktop =
-                  dist === 0 ? '418px' : dist === 1 ? '478px' : '538px';
-                const topMobile =
-                  dist === 0 ? '388px' : dist === 1 ? '448px' : '508px';
-                const delay =
-                  dist === 0 ? '300ms' : dist === 1 ? '390ms' : '480ms';
-                const zIndex = dist === 0 ? 3 : dist === 1 ? 2 : 1;
-                const imgSrc = cardImages[idx];
+              <div ref={fanRowRef} className="hero-fan-row">
+                {cards.map((project, idx) => {
+                  const k = idx - 2;
+                  const dist = Math.abs(k);
+                  const topDesktop =
+                    dist === 0 ? '418px' : dist === 1 ? '478px' : '538px';
+                  const delay =
+                    dist === 0 ? '300ms' : dist === 1 ? '390ms' : '480ms';
+                  const zIndex = dist === 0 ? 3 : dist === 1 ? 2 : 1;
+                  const imgSrc = cardImages[idx];
 
-                return (
-                  <div
-                    key={project.slug}
-                    ref={(el) => {
-                      trackRefs.current[idx] = el;
-                    }}
-                    className="hero-card-track"
-                    style={
-                      {
-                        '--k': k,
-                        '--card-top-desktop': topDesktop,
-                        '--card-top-mobile': topMobile,
-                        '--card-z': zIndex,
-                      } as CSSProperties
-                    }
-                  >
+                  return (
                     <div
-                      className="amogha-card"
-                      style={{ '--card-delay': delay } as CSSProperties}
+                      key={project.slug}
+                      ref={(el) => {
+                        trackRefs.current[idx] = el;
+                      }}
+                      className="hero-card-track"
+                      style={
+                        {
+                          '--k': k,
+                          '--card-top-desktop': topDesktop,
+                          '--card-z': zIndex,
+                        } as CSSProperties
+                      }
                     >
-                      {imgSrc ? (
-                        <img
-                          src={imgSrc}
-                          alt={project.title}
-                          className="amogha-card-img"
-                        />
-                      ) : (
-                        <p className="amogha-card-fallback">{project.title}</p>
-                      )}
+                      <div
+                        className="amogha-card"
+                        style={{ '--card-delay': delay } as CSSProperties}
+                      >
+                        {imgSrc ? (
+                          <img
+                            src={imgSrc}
+                            alt={project.title}
+                            className="amogha-card-img"
+                          />
+                        ) : (
+                          <p className="amogha-card-fallback">{project.title}</p>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
             <div className="hero-window-layer">
