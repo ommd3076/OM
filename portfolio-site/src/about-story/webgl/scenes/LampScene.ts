@@ -134,14 +134,18 @@ export class LampScene {
       }
       if (child.name === 'Base') baseNode = child;
       if (child.name === 'Lampshade') shadeNode = child;
-      if (child.name === 'Wall') {
-        wallNode = child;
-        if (child instanceof THREE.Mesh) {
+      if (child.name === 'Wall') wallNode = child;
+      if (child instanceof THREE.Mesh) {
+        const isWall =
+          child.name.toLowerCase().includes('wall') ||
+          Boolean(child.parent?.name.toLowerCase().includes('wall'));
+        const isFloor = child.name.toLowerCase().includes('floor');
+        if (isWall || isFloor) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((mat) => {
             const std = mat as THREE.MeshStandardMaterial;
             if (std?.map) {
-              std.map = createSceneSquarePixelTexture('#010d6e', '#0042af', 81, std.map.flipY);
+              std.map = createSceneSquarePixelTexture('#010d6e', '#1a5cff', 81, std.map.flipY, 2, 4);
               std.needsUpdate = true;
             }
           });

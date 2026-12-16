@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
 import { Particles } from '../Particles';
-import { replaceWomanWithMan } from '../objects/Man';
+import { deformWomanToMan } from '../objects/DeformMan';
 import { shouldAutostartFromSearch } from '../../utils/sleepExperienceLogic';
 import type { Experience } from '../Experience';
 
@@ -117,8 +117,13 @@ export class HeroIntroScene {
 
     this.particles = new Particles(this.group, { particleCount: 6000 });
     const introModel = this.app.resources.items.IntroScene.scene;
-    replaceWomanWithMan(introModel);
+    deformWomanToMan(introModel);
     this.group.add(introModel);
+
+    const rimLight = new THREE.DirectionalLight('#cfe0ff', 0.55);
+    rimLight.name = 'HeroRimLight';
+    rimLight.position.set(-2, 3, -3);
+    this.group.add(rimLight);
 
     // Dark blue silhouette clone revealed slightly ahead of the textured model
     const cloned = introModel.clone();

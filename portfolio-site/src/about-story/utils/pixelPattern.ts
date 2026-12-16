@@ -56,6 +56,8 @@ export function createSceneSquarePixelTexture(
   pixelColor: string,
   seed: number,
   flipY = true,
+  minPx = 3,
+  maxPx = 6,
 ): THREE.CanvasTexture {
   const size = 1024;
   const canvas = document.createElement('canvas');
@@ -69,10 +71,11 @@ export function createSceneSquarePixelTexture(
     const rand = mulberry32(seed);
     ctx.fillStyle = pixelColor;
     const step = 28;
+    const range = Math.max(1, maxPx - minPx + 1);
     for (let y = 4; y < size; y += step) {
       for (let x = 4; x < size; x += step) {
         if (rand() < 0.34) {
-          const s = 3 + Math.floor(rand() * 4); // 3 to 6 px square
+          const s = minPx + Math.floor(rand() * range);
           const ox = Math.floor(rand() * 14);
           const oy = Math.floor(rand() * 14);
           ctx.fillRect(x + ox, y + oy, s, s);
