@@ -5,7 +5,7 @@ import type { PageKey } from './variations/types';
 
 const ROUTES: readonly (readonly [string, PageKey])[] = [
   ['/', 'home'], ['/menu', 'menu'], ['/work', 'work'], ['/projects', 'projects'],
-  ['/projects/:slug', 'project'], ['/about', 'about'], ['/roadmap', 'roadmap'], ['*', 'notFound'],
+  ['/projects/:slug', 'project'], ['/about', 'about'], ['*', 'notFound'],
 ];
 
 /** One page of the site, with its title and description. */

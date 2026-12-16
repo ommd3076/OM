@@ -72,7 +72,7 @@ export function BrandWordmark({
         letterSpacing="-1.4"
         fontFamily="var(--font-sans)"
       >
-        OM M. DODDAMANI
+        OM M DODDAMANI
       </text>
     </svg>
   );

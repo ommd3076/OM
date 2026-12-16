@@ -42,7 +42,7 @@ interface RippleWave {
   strength: number;
 }
 
-const DEFAULT_PHRASE = 'OM M. DODDAMANI · AI SYSTEMS · CERENETICS · ';
+const DEFAULT_PHRASE = 'OM M DODDAMANI · AI SYSTEMS · CERENETICS · ';
 const HOLD_PROMPTS = {
   idle: 'Click & hold',
   holding: 'Keep holding',

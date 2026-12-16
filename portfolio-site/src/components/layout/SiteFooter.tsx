@@ -121,6 +121,11 @@ export function SiteFooter({ isReducedMotion }: SiteFooterProps) {
     return () => window.removeEventListener('scroll', checkScroll);
   }, []);
 
+  // No server: the note opens in the visitor's own mail app, addressed to Om.
+  const openMail = (text: string) => {
+    window.location.href = `mailto:${identity.email}?body=${encodeURIComponent(text.trim())}`;
+  };
+
   const handleFooterSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (footerHoneypot.trim() !== '') {
@@ -128,6 +133,7 @@ export function SiteFooter({ isReducedMotion }: SiteFooterProps) {
       return;
     }
     if (!footerEmail.trim()) return;
+    openMail(footerEmail);
     setFooterSubmitted(true);
     setFooterEmail('');
   };
@@ -139,6 +145,7 @@ export function SiteFooter({ isReducedMotion }: SiteFooterProps) {
       return;
     }
     if (!toastEmail.trim()) return;
+    openMail(toastEmail);
     setToastSubmitted(true);
     setToastEmail('');
   };
@@ -269,7 +276,7 @@ export function SiteFooter({ isReducedMotion }: SiteFooterProps) {
 
               {footerSubmitted && (
                 <p role="status" className="font-mono text-caption-10 text-black">
-                  Note received — you can also write directly to {identity.email}.
+                  Your mail app should open with the note. If it did not, write to {identity.email}.
                 </p>
               )}
 
@@ -419,7 +426,7 @@ export function SiteFooter({ isReducedMotion }: SiteFooterProps) {
             </div>
             {toastSubmitted && (
               <p className="font-mono text-ui text-ghost-grey">
-                Note received — {identity.email}
+                Your mail app should open. Or write to {identity.email}.
               </p>
             )}
           </form>

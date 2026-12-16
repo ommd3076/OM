@@ -289,3 +289,20 @@
     fill: #f0ede8;
   }
 }
+
+@layer components {
+  .home-landing .nf-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .home-landing .nf-link:not(:first-child) {
+    background: transparent;
+    color: var(--ink-primary);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+  .home-landing .nf-link:not(:first-child):hover {
+    background: var(--bg-plate);
+  }
+}

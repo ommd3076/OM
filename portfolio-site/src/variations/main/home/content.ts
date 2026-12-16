@@ -28,8 +28,8 @@ export const PLATES: readonly { slug: string; title: string; line: string; href:
   { slug: 'arq', title: 'arQ', line: 'Local-first fleet dispatch and solver evidence prototype.', href: '/projects/arq' },
   { slug: 'learning-crc-visually', title: 'Learning CRC Visually', line: '3m 58s Remotion and KaTeX mathematical video explainer.', href: '/projects/learning-crc-visually' },
   { slug: 'cerenetics', title: 'Cerenetics', line: 'Active. Founded by Om; public code on GitHub.', href: '/projects/cerenetics' },
-  { slug: 'research-1', title: 'Research track 1', line: 'Offline conversational AI, presented at ICIDTSM 2026 (IIT Madras).', href: '/about' },
-  { slug: 'research-2', title: 'Research track 2', line: 'Deep reinforcement learning for game AI, presented at IEEE AIEI 2026.', href: '/about' },
+  { slug: 'research-1', title: 'Research track 1', line: 'Offline conversational AI.', href: '/about' },
+  { slug: 'research-2', title: 'Research track 2', line: 'Deep reinforcement learning for game AI.', href: '/about' },
 ];
 
 // Sticky stack (08 MN-03). Facts: content.ts line plus the keyFact of portfolio.ts, split at its separator.
