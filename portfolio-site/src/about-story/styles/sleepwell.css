@@ -6432,3 +6432,9 @@ p.parag,
 /* === Accessibility Focus Ring & Reduced Motion Safety === */
 
 button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 2px solid var(--soft, #fff0d0); outline-offset: 3px; }
+
+.note__video__wrap .bunny-player__playpause,
+.note__video__wrap .bunny-player__interface,
+.note__video__wrap .bunny-player__placeholder {
+	display: none;
+}
