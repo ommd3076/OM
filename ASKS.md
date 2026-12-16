@@ -83,3 +83,6 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - "Instrument" wording removed from Home, the capsules and the page description.
 - Checked live: 1536x864 (all of Home, Projects, a project page, About, Contact, 404), 1536x690 (Home hero, menu), 390 (no sideways scroll on Home, About, Projects). Typecheck and build pass. No console errors.
 - Not checked: side-by-side screenshots against AMOGHA running (the code is AMOGHA's own, so layout matches by construction); keyboard walk-through; reduced-motion emulation; AMOGHA's intro counter curtain was not ported.
+
+## 2026-12-16 (owner, repeated): hero order: see all five cards fully, then they spread and leave, then the big window rises and expands, then the next section
+- Status: done on desktop. Scroll is longer (hero 420svh): cards rise until all five are fully visible, hold, spread apart, drop out (outer first), the window rises at 55% size and expands to full, holds, then the tools strip. The window is a plain terminal listing only real data (name, education, project names). Checked live at 1536x864 at 22%, 47%, 66% and 98% of the hero. On phones AMOGHA's scene does not run (cards, then the terminal, stacked); 390 has no sideways scroll.

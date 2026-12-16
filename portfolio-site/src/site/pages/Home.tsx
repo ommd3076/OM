@@ -14,7 +14,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { heroCards, profile } from "../data/portfolio";
+import { heroCards, profile, projects } from "../data/portfolio";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -233,11 +233,22 @@ export default function HomePage() {
               },
             });
 
+            // Owner's order (2026-12-16): all five cards rise fully into view, hold,
+            // spread apart and leave, then the window rises small and expands, hold.
+            const canvas = root.querySelector<HTMLElement>(".hero-canvas");
+            const lift = () => {
+              if (!canvas) return 0;
+              const lowest = Math.max(
+                ...tracks.map((t) => t.offsetTop + t.offsetHeight)
+              );
+              return Math.max(0, lowest - (canvas.clientHeight - 32));
+            };
+
             if (heroText) {
               heroTl.fromTo(
                 heroText,
                 { opacity: 1, y: 0 },
-                { opacity: 0, y: -24, duration: 0.35, ease: "none" },
+                { opacity: 0, y: -40, duration: 0.4, ease: "none" },
                 0
               );
             }
@@ -245,43 +256,55 @@ export default function HomePage() {
             tracks.forEach((track) => {
               const k = Number(track.dataset.heroCardTrack || "0");
               const dist = Math.abs(k);
-              const sinkDelay = dist === 2 ? 0.15 : dist === 1 ? 0.3 : 0.45;
 
+              // 1. rise until every card is fully visible
+              heroTl.fromTo(
+                track,
+                { y: 0 },
+                { y: () => -lift(), duration: 0.55, ease: "power1.inOut" },
+                0
+              );
+
+              // 2. hold (0.55 to 0.8), 3. spread apart
               heroTl.fromTo(
                 track,
                 { x: 0, rotation: 0 },
                 {
-                  x: () => k * 0.12 * window.innerWidth,
-                  rotation: k * 4,
-                  duration: 0.6,
+                  x: () => k * 0.16 * window.innerWidth,
+                  rotation: k * 5,
+                  duration: 0.55,
                   ease: "power2.inOut",
                 },
-                0
+                0.8
               );
 
-              heroTl.fromTo(
+              // 4. drop out, outer cards first
+              heroTl.to(
                 track,
-                { y: 0 },
                 {
-                  y: 640,
-                  duration: 0.45,
+                  y: () => window.innerHeight + 80,
+                  duration: 0.5,
                   ease: "power2.in",
                 },
-                sinkDelay
+                1.05 + (2 - dist) * 0.08
               );
             });
 
             if (featuredWindow) {
+              // 5. window rises small, then expands to full size
               heroTl.fromTo(
                 featuredWindow,
-                { y: () => window.innerHeight },
-                {
-                  y: 0,
-                  duration: 0.6,
-                  ease: "power2.out",
-                },
-                0.4
+                { y: () => window.innerHeight * 0.9, scale: 0.55, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+                1.45
               );
+              heroTl.to(
+                featuredWindow,
+                { scale: 1, duration: 0.5, ease: "power2.inOut" },
+                1.8
+              );
+              // 6. hold the open window before the next section
+              heroTl.to({}, { duration: 0.35 }, 2.3);
             }
           }
 
@@ -885,10 +908,23 @@ export default function HomePage() {
               </div>
 
               <div className="hero-window-layer">
-                <div data-featured-window className="featured-window">
-                  <span className="ph text-[14px]">
-                    featured project screenshot
-                  </span>
+                <div data-featured-window className="featured-window hero-terminal">
+                  <div className="hero-terminal-bar" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="hero-terminal-body">
+                    <p><span className="hero-terminal-prompt">$</span> whoami</p>
+                    <p>{profile.name}, {profile.studying}</p>
+                    <p><span className="hero-terminal-prompt">$</span> ls projects</p>
+                    {projects.map((p) => (
+                      <p key={p.slug}>
+                        {p.title}  <span className="hero-terminal-dim">{p.category}</span>
+                      </p>
+                    ))}
+                    <p><span className="hero-terminal-prompt">$</span> <span className="hero-terminal-caret" /></p>
+                  </div>
                 </div>
               </div>
             </div>

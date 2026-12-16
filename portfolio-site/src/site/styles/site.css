@@ -140,3 +140,74 @@
   top: 52px;
   height: calc(100vh - 52px);
 }
+
+/* Hero: longer scroll for rise, hold, spread, window rise and expand (owner, 2026-12-16). */
+.hero-scene.hero-scene-active {
+  height: calc(100svh - var(--nav-height) + 420svh);
+}
+
+/* The window that rises after the cards: a plain terminal with real data only. */
+.featured-window.hero-terminal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  overflow: hidden;
+  background-color: #131313;
+  border-color: #131313;
+  transform-origin: 50% 60%;
+}
+.hero-terminal-bar {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hero-terminal-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.hero-terminal-body {
+  padding: 28px 32px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: left;
+}
+.hero-terminal-body p {
+  white-space: pre-wrap;
+}
+.hero-terminal-prompt {
+  color: var(--blue);
+}
+.hero-terminal-dim {
+  color: rgba(255, 255, 255, 0.4);
+}
+.hero-terminal-caret {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  vertical-align: -2px;
+  background-color: rgba(255, 255, 255, 0.8);
+  animation: heroCaret 1.1s steps(1) infinite;
+}
+@keyframes heroCaret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-terminal-caret {
+    animation: none;
+  }
+}
+@media (max-width: 699px) {
+  .hero-terminal-body {
+    padding: 20px;
+    font-size: 12px;
+  }
+}
