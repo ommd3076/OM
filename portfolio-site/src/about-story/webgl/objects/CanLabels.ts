@@ -61,29 +61,25 @@ export function createCanLabelTextures(aspectRatio = 1): THREE.CanvasTexture[] {
       ctx.fillRect(0, 0, width, height);
 
       ctx.fillStyle = '#fef1d0';
-      const pad = Math.round(width * 0.06);
 
-      // Index 001..008 top-left
-      const indexSize = Math.max(16, Math.round(height * 0.06));
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.font = `500 ${indexSize}px "Geist Mono", ui-monospace, monospace`;
-      ctx.fillText(String(idx + 1).padStart(3, '0'), pad, pad);
-
-      // Project name centred in serif, shrunk until it fits width
-      let titleSize = Math.max(24, Math.round(height * 0.12));
-      const maxTextW = width - pad * 2;
+      // Keep index + name inside the middle 40% of label width so it faces the camera cleanly
+      const maxTextW = width * 0.38;
+      const indexSize = Math.max(14, Math.round(height * 0.055));
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      while (titleSize > 16) {
+      ctx.font = `500 ${indexSize}px "Geist Mono", ui-monospace, monospace`;
+      ctx.fillText(String(idx + 1).padStart(3, '0'), width / 2, height * 0.36);
+
+      let titleSize = Math.max(20, Math.round(height * 0.11));
+      while (titleSize > 14) {
         ctx.font = `400 ${titleSize}px "Instrument Serif", Editorial, Georgia, serif`;
         if (ctx.measureText(name).width <= maxTextW) break;
         titleSize -= 2;
       }
-      ctx.fillText(name, width / 2, height * 0.5);
+      ctx.fillText(name, width / 2, height * 0.52);
 
       // Bottom small square pixel mark (4px squares, cream)
-      const markY = height - pad - 4;
+      const markY = height * 0.68;
       for (let i = 0; i < 5; i++) {
         ctx.fillRect(width / 2 - 20 + i * 9, markY, 4, 4);
       }

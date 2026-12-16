@@ -27,7 +27,7 @@ export class BookScene {
     this.app.scene.add(this.groupWrap);
 
     this.particles = new Particles(this.group, {
-      particleCount: 15,
+      particleCount: 6,
       areaX: 0.3,
       areaZ: 3,
       uSize: 15,
@@ -35,7 +35,17 @@ export class BookScene {
     this.particles.particles.position.set(0, 0.1, 0);
     this.particles.particles.rotation.set(0, 0, Math.PI);
     this.particles.particles.scale.setScalar(0.1);
-    void this.particles.useTextures(['/textures/z.png']);
+
+    const pixelCanvas = document.createElement('canvas');
+    pixelCanvas.width = 32;
+    pixelCanvas.height = 32;
+    const pCtx = pixelCanvas.getContext('2d');
+    if (pCtx) {
+      pCtx.clearRect(0, 0, 32, 32);
+      pCtx.fillStyle = '#fef1d0';
+      pCtx.fillRect(14, 14, 4, 4);
+    }
+    this.particles.useCanvasAtlas(pixelCanvas, 1, 1);
 
     const bookGltf = this.app.resources.items.Book;
     this.book = bookGltf.scene;
@@ -142,7 +152,14 @@ export class BookScene {
         const lowerMesh = (child.name || '').toLowerCase();
         const lowerMat = (mat.name || '').toLowerCase();
         const isCover = lowerMesh.includes('cover') || lowerMat.includes('cover');
-        if (isCover || !std.map) return mat;
+        const isPageNamed =
+          lowerMesh.includes('page') ||
+          lowerMat.includes('page') ||
+          lowerMesh.includes('paper') ||
+          lowerMat.includes('paper') ||
+          lowerMesh.includes('sheet') ||
+          lowerMat.includes('sheet');
+        if (isCover || (!std.map && !isPageNamed)) return mat;
 
         const isLeft =
           lowerMesh.includes('left') ||
@@ -151,9 +168,13 @@ export class BookScene {
         const side: 'left' | 'right' = isLeft ? 'left' : 'right';
         pageAssigned += 1;
 
-        const paperColor = samplePaperColor(std.map);
+        const paperColor = std.map ? samplePaperColor(std.map) : '#f4efe4';
+        const flipY = std.map ? std.map.flipY : true;
         const cloned = std.clone();
-        cloned.map = buildPageTexture(side, paperColor, std.map.flipY, side === 'right');
+        if (cloned.color) {
+          cloned.color.set('#ffffff');
+        }
+        cloned.map = buildPageTexture(side, paperColor, flipY, side === 'right');
         cloned.needsUpdate = true;
         return cloned;
       });

@@ -117,7 +117,7 @@ export class HeroIntroScene {
 
     this.particles = new Particles(this.group, { particleCount: 6000 });
     const introModel = this.app.resources.items.IntroScene.scene;
-    replaceWomanWithMan(introModel, true);
+    replaceWomanWithMan(introModel);
     this.group.add(introModel);
 
     // Dark blue silhouette clone revealed slightly ahead of the textured model
@@ -264,6 +264,9 @@ export class HeroIntroScene {
         toggleClass: 'is-hero',
         end: 'bottom 0%',
         onEnterBack: () => {
+          this.group.visible = true;
+        },
+        onLeaveBack: () => {
           this.group.visible = true;
         },
         onLeave: () => {

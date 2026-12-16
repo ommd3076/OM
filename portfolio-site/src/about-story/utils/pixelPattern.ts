@@ -1,3 +1,5 @@
+import * as THREE from 'three';
+
 const cache = new Map<number, string>();
 
 function mulberry32(seed: number): () => number {
@@ -47,4 +49,42 @@ export function getSquarePixelPatternUrl(seed = 1): string {
   const url = canvas.toDataURL('image/png');
   cache.set(seed, url);
   return url;
+}
+
+export function createSceneSquarePixelTexture(
+  baseColor: string,
+  pixelColor: string,
+  seed: number,
+  flipY = true,
+): THREE.CanvasTexture {
+  const size = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = baseColor;
+    ctx.fillRect(0, 0, size, size);
+
+    const rand = mulberry32(seed);
+    ctx.fillStyle = pixelColor;
+    const step = 28;
+    for (let y = 4; y < size; y += step) {
+      for (let x = 4; x < size; x += step) {
+        if (rand() < 0.34) {
+          const s = 3 + Math.floor(rand() * 4); // 3 to 6 px square
+          const ox = Math.floor(rand() * 14);
+          const oy = Math.floor(rand() * 14);
+          ctx.fillRect(x + ox, y + oy, s, s);
+        }
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.flipY = flipY;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.needsUpdate = true;
+  return tex;
 }

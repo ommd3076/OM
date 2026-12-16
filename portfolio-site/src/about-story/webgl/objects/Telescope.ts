@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-export function buildTelescope(lampHeight: number): THREE.Group {
-  const LH = lampHeight > 0.05 ? lampHeight : 0.5;
+export function buildTelescope(fullLampHeight: number): THREE.Group {
+  const H = fullLampHeight > 0.1 ? fullLampHeight : 1.0;
   const group = new THREE.Group();
   group.name = 'Telescope';
 
@@ -32,11 +32,11 @@ export function buildTelescope(lampHeight: number): THREE.Group {
     roughness: 0.35,
   });
 
-  // Tripod: three tapered legs splayed 22 deg from vertical, 120 deg apart on r=0.12
-  const legLen = LH * 1.1;
+  // Tripod sized to ~65% of full lamp height
+  const legLen = H * 0.68;
   const splay = THREE.MathUtils.degToRad(22);
   const topY = legLen * Math.cos(splay);
-  const legGeo = new THREE.CylinderGeometry(0.012, 0.018, legLen, 8);
+  const legGeo = new THREE.CylinderGeometry(H * 0.018, H * 0.024, legLen, 12);
 
   for (let i = 0; i < 3; i++) {
     const theta = (i * Math.PI * 2) / 3;
@@ -48,33 +48,35 @@ export function buildTelescope(lampHeight: number): THREE.Group {
 
     const leg = new THREE.Mesh(legGeo, woodMat);
     leg.name = `TelescopeLeg${i + 1}`;
-    leg.position.set(0, -legLen / 2, 0.12 * 0.25);
+    leg.position.set(0, -legLen / 2, H * 0.02);
     pivot.add(leg);
     group.add(pivot);
   }
 
   // Mount box at top of tripod
-  const mount = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.08), mountMat);
+  const mountSize = H * 0.09;
+  const mount = new THREE.Mesh(new THREE.BoxGeometry(mountSize, mountSize * 0.75, mountSize), mountMat);
   mount.name = 'TelescopeMount';
-  mount.position.set(0, topY + 0.03, 0);
+  mount.position.set(0, topY + mountSize * 0.35, 0);
   group.add(mount);
 
-  // Optical tube assembly aimed up ~35 deg
+  // Optical tube: diameter ~12% of length (radius = 6% of tubeLen)
   const opticalGroup = new THREE.Group();
   opticalGroup.name = 'TelescopeOptics';
-  opticalGroup.position.set(0, topY + 0.08, 0);
+  opticalGroup.position.set(0, topY + mountSize * 0.9, 0);
   opticalGroup.rotation.x = THREE.MathUtils.degToRad(-35);
 
-  const tubeLen = LH * 1.6;
-  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, tubeLen, 24), tubeMat);
+  const tubeLen = H * 0.95;
+  const tubeRadius = tubeLen * 0.06;
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(tubeRadius, tubeRadius, tubeLen, 24), tubeMat);
   tube.name = 'TelescopeTube';
   tube.rotation.x = Math.PI / 2;
   opticalGroup.add(tube);
 
   // Dew cap in front of objective end (+z)
-  const dewLen = LH * 0.18;
+  const dewLen = tubeLen * 0.14;
   const dewCap = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.042, 0.042, dewLen, 24, 1, true),
+    new THREE.CylinderGeometry(tubeRadius * 1.18, tubeRadius * 1.18, dewLen, 24, 1, true),
     accentMat,
   );
   dewCap.name = 'TelescopeDewCap';
@@ -82,36 +84,37 @@ export function buildTelescope(lampHeight: number): THREE.Group {
   dewCap.position.set(0, 0, tubeLen / 2 + dewLen / 2 - 0.01);
   opticalGroup.add(dewCap);
 
-  // Focuser on tube side
-  const focuser = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.05, 16), brassMat);
+  // Brass focuser on tube side
+  const focuser = new THREE.Mesh(
+    new THREE.CylinderGeometry(tubeRadius * 0.35, tubeRadius * 0.35, tubeRadius * 1.4, 16),
+    brassMat,
+  );
   focuser.name = 'TelescopeFocuser';
   focuser.rotation.z = Math.PI / 2;
-  focuser.position.set(0.045, 0, -tubeLen / 2 + 0.05);
+  focuser.position.set(tubeRadius * 1.2, 0, -tubeLen / 2 + tubeLen * 0.12);
   opticalGroup.add(focuser);
 
-  // Finder scope offset 0.05 to side
-  const finderLen = LH * 0.5;
-  const finder = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, finderLen, 12), tubeMat);
+  // Finder scope
+  const finderLen = tubeLen * 0.35;
+  const finder = new THREE.Mesh(
+    new THREE.CylinderGeometry(tubeRadius * 0.28, tubeRadius * 0.28, finderLen, 12),
+    tubeMat,
+  );
   finder.name = 'TelescopeFinder';
   finder.rotation.x = Math.PI / 2;
-  finder.position.set(0.05, 0.045, -tubeLen * 0.1);
+  finder.position.set(tubeRadius * 1.2, tubeRadius * 1.2, -tubeLen * 0.08);
   opticalGroup.add(finder);
 
   // Eyepiece at rear end (-z)
-  const eyepiece = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 12), accentMat);
+  const eyepiece = new THREE.Mesh(
+    new THREE.CylinderGeometry(tubeRadius * 0.4, tubeRadius * 0.4, tubeLen * 0.09, 12),
+    accentMat,
+  );
   eyepiece.name = 'TelescopeEyepiece';
   eyepiece.rotation.x = Math.PI / 2;
-  eyepiece.position.set(0, 0, -tubeLen / 2 - 0.03);
+  eyepiece.position.set(0, 0, -tubeLen / 2 - tubeLen * 0.04);
   opticalGroup.add(eyepiece);
 
   group.add(opticalGroup);
-
-  // Ensure tripod feet sit at local y = 0
-  group.updateWorldMatrix(true, true);
-  const box = new THREE.Box3().setFromObject(group);
-  if (Math.abs(box.min.y) > 0.0001) {
-    group.position.y -= box.min.y;
-  }
-
   return group;
 }

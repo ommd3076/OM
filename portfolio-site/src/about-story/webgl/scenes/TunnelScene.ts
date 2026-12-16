@@ -82,18 +82,18 @@ export class TunnelScene {
     box.getSize(size);
     this.loopDistance = Math.max(0.0001, Math.abs(size.z));
 
-    const sampleSize = new THREE.Vector3();
-    new THREE.Box3().setFromObject(pillModels[0]).getSize(sampleSize);
-    const pillMaxDim = Math.max(0.05, sampleSize.x, sampleSize.y, sampleSize.z);
-    const sampleKeycap = buildKeycap(0, 0);
-    const keycapSize = new THREE.Vector3();
-    new THREE.Box3().setFromObject(sampleKeycap).getSize(keycapSize);
-    const keycapMaxDim = Math.max(0.05, keycapSize.x, keycapSize.y, keycapSize.z);
-    const keycapScale = 2 * (pillMaxDim / keycapMaxDim);
-
     for (let i = 0; i < qty; i++) {
+      const pillModel = pillModels[i % pillModels.length];
+      const pillSize = new THREE.Vector3();
+      new THREE.Box3().setFromObject(pillModel).getSize(pillSize);
+      const pillMaxDim = Math.max(0.05, pillSize.x, pillSize.y, pillSize.z);
+
       const keycap = buildKeycap(i % pillModels.length, i);
-      keycap.scale.setScalar(keycapScale);
+      const keycapSize = new THREE.Vector3();
+      new THREE.Box3().setFromObject(keycap).getSize(keycapSize);
+      const keycapMaxDim = Math.max(0.05, keycapSize.x, keycapSize.y, keycapSize.z);
+
+      keycap.scale.setScalar(pillMaxDim / keycapMaxDim);
       this.pills.push(keycap);
       this.group.add(keycap);
     }

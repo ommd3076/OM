@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
 import { replaceWomanWithMan } from '../objects/Man';
+import { createSceneSquarePixelTexture } from '../../utils/pixelPattern';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -27,7 +28,24 @@ export class WomanScene {
     this.app.scene.add(this.groupWrap);
 
     const womanModel = this.app.resources.items.womanScene.scene;
-    replaceWomanWithMan(womanModel, false);
+    replaceWomanWithMan(womanModel);
+
+    // Replace dotted sky/dune textures with cream square pixels on blue (preserve smooth dark patches)
+    womanModel.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return;
+      if (child.name.startsWith('Man') || child.name === 'Dress' || child.name === 'Hair' || child.name === 'Legs') {
+        return;
+      }
+      const mats = Array.isArray(child.material) ? child.material : [child.material];
+      mats.forEach((mat) => {
+        const std = mat as THREE.MeshStandardMaterial;
+        if (std?.map) {
+          std.map = createSceneSquarePixelTexture('#0042af', '#fef1d0', 71, std.map.flipY);
+          std.needsUpdate = true;
+        }
+      });
+    });
+
     const cloned = womanModel.clone();
     cloned.traverse((child) => {
       if (child instanceof THREE.Mesh) {

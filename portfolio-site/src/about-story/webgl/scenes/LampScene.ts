@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
 import { buildTelescope } from '../objects/Telescope';
+import { createSceneSquarePixelTexture } from '../../utils/pixelPattern';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -99,6 +100,7 @@ export class LampScene {
   group: THREE.Group;
   groupWrap: THREE.Group;
   private vaporTrail: LampVaporTrail;
+  private moonlightShaft: THREE.Mesh;
   private revealer: RevealModelWrapper;
   private revealerClone: RevealModelWrapper;
   private material: RevealShaderManager;
@@ -120,7 +122,9 @@ export class LampScene {
     let shadeNode: THREE.Object3D | null = null;
     let wallNode: THREE.Object3D | null = null;
     const tableBox = new THREE.Box3();
+    const fullLampBox = new THREE.Box3();
     let hasTable = false;
+    let hasFullLamp = false;
     let hasExistingLight = false;
     const hideTargets: THREE.Object3D[] = [];
 
@@ -130,7 +134,19 @@ export class LampScene {
       }
       if (child.name === 'Base') baseNode = child;
       if (child.name === 'Lampshade') shadeNode = child;
-      if (child.name === 'Wall') wallNode = child;
+      if (child.name === 'Wall') {
+        wallNode = child;
+        if (child instanceof THREE.Mesh) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((mat) => {
+            const std = mat as THREE.MeshStandardMaterial;
+            if (std?.map) {
+              std.map = createSceneSquarePixelTexture('#010d6e', '#0042af', 81, std.map.flipY);
+              std.needsUpdate = true;
+            }
+          });
+        }
+      }
       if (child.name.startsWith('TableBase')) {
         tableBox.expandByObject(child);
         hasTable = true;
@@ -140,19 +156,23 @@ export class LampScene {
         child.name === 'Lampshade' ||
         child.name === 'TopDecor' ||
         child.name === 'LAMP axes' ||
-        child.name.startsWith('BallDecor')
+        child.name.startsWith('BallDecor') ||
+        child.name.toLowerCase().includes('glow')
       ) {
         hideTargets.push(child);
       }
     });
 
     lampModel.updateWorldMatrix(true, true);
-    let lampHeight = 0.5;
-    if (shadeNode) {
-      const shadeBox = new THREE.Box3().setFromObject(shadeNode);
-      const h = shadeBox.max.y - shadeBox.min.y;
-      if (h > 0.05) lampHeight = h;
+    if (baseNode) {
+      fullLampBox.expandByObject(baseNode);
+      hasFullLamp = true;
     }
+    if (shadeNode) {
+      fullLampBox.expandByObject(shadeNode);
+      hasFullLamp = true;
+    }
+    const fullLampHeight = hasFullLamp ? Math.max(0.4, fullLampBox.max.y - fullLampBox.min.y) : 1.0;
 
     const baseWorldPos = new THREE.Vector3();
     if (baseNode) {
@@ -164,6 +184,9 @@ export class LampScene {
         (tableBox.min.z + tableBox.max.z) / 2,
       );
     }
+    if (hasTable) {
+      baseWorldPos.y = tableBox.max.y;
+    }
 
     hideTargets.forEach((node) => {
       node.visible = false;
@@ -172,9 +195,11 @@ export class LampScene {
       });
     });
 
-    const telescope = buildTelescope(lampHeight);
+    const telescope = buildTelescope(fullLampHeight);
     const localBase = lampModel.worldToLocal(baseWorldPos.clone());
-    telescope.position.set(localBase.x, localBase.y, localBase.z);
+    telescope.updateMatrixWorld(true);
+    const teleBox = new THREE.Box3().setFromObject(telescope);
+    telescope.position.set(localBase.x, localBase.y - teleBox.min.y, localBase.z);
     if (wallNode) {
       const wallWorld = new THREE.Vector3();
       (wallNode as THREE.Object3D).getWorldPosition(wallWorld);
@@ -217,7 +242,24 @@ export class LampScene {
     this.revealer.group.renderOrder = 2;
 
     this.vaporTrail = new LampVaporTrail();
+    this.vaporTrail.group.visible = false;
     this.group.add(this.vaporTrail.group);
+
+    this.moonlightShaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.15, 0.9, 3.2, 32, 1, true),
+      new THREE.MeshBasicMaterial({
+        color: '#fef1d0',
+        transparent: true,
+        opacity: 0.08,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    );
+    this.moonlightShaft.name = 'MoonlightShaft';
+    this.moonlightShaft.position.set(-0.7, 1.1, -0.2);
+    this.moonlightShaft.rotation.z = -0.35;
+    this.group.add(this.moonlightShaft);
 
     this.createAnimations();
     this.scrollGroup();
@@ -255,7 +297,7 @@ export class LampScene {
       .from(this.revealer.model.rotation, { y: -Math.PI * 0.5, duration: 3, ease: 'power4.out' }, 0.25)
       .to(this.group.scale, { x: 1.2, y: 1.2, z: 1.2, duration: 6, ease: 'power4.out' }, '<15%')
       .to(this.group.rotation, { x: -Math.PI * 0.02, duration: 6, ease: 'power4.out' }, '<')
-      .from(this.vaporTrail.group.scale, { x: 0, duration: 3, ease: 'power4.out' }, '<10%');
+      .from(this.moonlightShaft.scale, { x: 0, duration: 3, ease: 'power4.out' }, '<10%');
   }
 
   private revealOnProgress(wrapper: RevealModelWrapper, manager: RevealShaderManager): void {

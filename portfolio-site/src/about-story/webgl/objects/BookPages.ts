@@ -75,15 +75,7 @@ export function buildPageTexture(
       ctx.font = '400 110px "Instrument Serif", Editorial, Georgia, serif';
       ctx.fillText('Field notes', marginX, 160);
 
-      // Thin rule below title
-      ctx.strokeStyle = '#fef1d0';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(marginX, 300);
-      ctx.lineTo(w - marginX, 300);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(1, 13, 110, 0.25)';
+      ctx.strokeStyle = 'rgba(1, 13, 110, 0.35)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(marginX, 304);

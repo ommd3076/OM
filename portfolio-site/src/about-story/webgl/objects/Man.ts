@@ -15,7 +15,7 @@ function getJacketWeaveTexture(): THREE.CanvasTexture {
     ctx.fillRect(0, 0, 64, 64);
 
     ctx.fillStyle = '#fef1d0';
-    ctx.globalAlpha = 0.12;
+    ctx.globalAlpha = 0.08;
     for (let y = 0; y < 64; y += 8) {
       for (let x = 0; x < 64; x += 8) {
         ctx.fillRect(x, y, 4, 4);
@@ -65,77 +65,84 @@ export function buildMan(): THREE.Group {
     metalness: 0,
   });
 
-  // Torso and long jacket (LatheGeometry, 24 segments)
+  // Coat spans from 48% of total height (0.48) to collar (0.90)
+  const coatBottom = 0.48;
+  const coatTop = 0.9;
+  const coatH = coatTop - coatBottom;
   const profile: THREE.Vector2[] = [
-    new THREE.Vector2(0.0, 0.44),
-    new THREE.Vector2(0.22, 0.44),
-    new THREE.Vector2(0.19, 0.66),
-    new THREE.Vector2(0.21, 0.78),
-    new THREE.Vector2(0.24, 0.86),
-    new THREE.Vector2(0.12, 0.9),
-    new THREE.Vector2(0.0, 0.9),
+    new THREE.Vector2(0.0, coatBottom),
+    new THREE.Vector2(0.115, coatBottom + 0.0 * coatH),
+    new THREE.Vector2(0.108, coatBottom + 0.15 * coatH),
+    new THREE.Vector2(0.098, coatBottom + 0.45 * coatH),
+    new THREE.Vector2(0.118, coatBottom + 0.75 * coatH),
+    new THREE.Vector2(0.125, coatBottom + 0.92 * coatH),
+    new THREE.Vector2(0.09, coatBottom + 0.97 * coatH),
+    new THREE.Vector2(0.045, coatTop),
+    new THREE.Vector2(0.0, coatTop),
   ];
-  const torsoGeo = new THREE.LatheGeometry(profile, 24);
+  const torsoGeo = new THREE.LatheGeometry(profile, 32);
   torsoGeo.computeVertexNormals();
   const torso = new THREE.Mesh(torsoGeo, jacketMat);
   torso.name = 'ManTorso';
-  torso.scale.set(1.0, 1.0, 0.62);
+  torso.scale.set(1.0, 1.0, 0.7);
   group.add(torso);
 
-  // Neck
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 16), skinMat);
+  // Short neck
+  const neckGeo = new THREE.CylinderGeometry(0.036, 0.042, 0.045, 20);
+  neckGeo.computeVertexNormals();
+  const neck = new THREE.Mesh(neckGeo, skinMat);
   neck.name = 'ManNeck';
   neck.position.set(0, 0.915, 0);
   group.add(neck);
 
   // Head
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.065, 48, 32), skinMat);
+  const headGeo = new THREE.SphereGeometry(0.062, 48, 32);
+  const head = new THREE.Mesh(headGeo, skinMat);
   head.name = 'ManHead';
-  head.position.set(0, 0.93, 0);
+  head.position.set(0, 0.955, 0);
   group.add(head);
 
-  // Hair cap
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.07, 32, 24), hairMat);
+  // Short hair cap covering top and back without enlarging head
+  const hairGeo = new THREE.SphereGeometry(0.063, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.56);
+  const hair = new THREE.Mesh(hairGeo, hairMat);
   hair.name = 'ManHair';
-  hair.scale.set(1, 0.75, 1);
-  hair.position.set(0, 0.95, -0.015);
+  hair.position.set(0, 0.956, -0.005);
+  hair.rotation.x = -0.22;
   group.add(hair);
 
-  // Arms + Hands
-  const armGeo = new THREE.CapsuleGeometry(0.035, 0.36, 8, 16);
-  const handGeo = new THREE.SphereGeometry(0.035, 16, 12);
-  const armAngle = THREE.MathUtils.degToRad(6);
+  // Arms hanging close (2.5 deg out, 4 deg forward), hands inside slightly wider sleeve ends
+  const sleeveGeo = new THREE.CylinderGeometry(0.031, 0.038, 0.36, 20);
+  sleeveGeo.computeVertexNormals();
+  const armSplay = THREE.MathUtils.degToRad(2.5);
+  const armForward = THREE.MathUtils.degToRad(4);
 
   [-1, 1].forEach((side) => {
     const armPivot = new THREE.Group();
-    armPivot.position.set(side * 0.25, 0.84, 0);
-    armPivot.rotation.z = side * armAngle;
+    armPivot.position.set(side * 0.135, 0.87, 0);
+    armPivot.rotation.z = side * armSplay;
+    armPivot.rotation.x = -armForward;
 
-    const armMesh = new THREE.Mesh(armGeo, jacketMat);
+    const armMesh = new THREE.Mesh(sleeveGeo, jacketMat);
     armMesh.name = side < 0 ? 'ManArmL' : 'ManArmR';
-    armMesh.position.set(0, -0.215, 0);
+    armMesh.position.set(0, -0.18, 0);
     armPivot.add(armMesh);
-
-    const handMesh = new THREE.Mesh(handGeo, skinMat);
-    handMesh.name = side < 0 ? 'ManHandL' : 'ManHandR';
-    handMesh.position.set(0, -0.43, 0);
-    armPivot.add(handMesh);
-
     group.add(armPivot);
   });
 
-  // Legs (y 0..0.45)
-  const legGeo = new THREE.CapsuleGeometry(0.045, 0.36, 8, 16);
-  const shoeGeo = new THREE.BoxGeometry(0.1, 0.05, 0.16);
+  // Tapered legs (0.05 -> 0.035) below coat hem with a 0.03 gap between them
+  const legGeo = new THREE.CylinderGeometry(0.05, 0.035, 0.48, 20);
+  legGeo.computeVertexNormals();
+  const shoeGeo = new THREE.BoxGeometry(0.075, 0.04, 0.13);
+
   [-1, 1].forEach((side) => {
     const legMesh = new THREE.Mesh(legGeo, legMat);
     legMesh.name = side < 0 ? 'ManLegL' : 'ManLegR';
-    legMesh.position.set(side * 0.09, 0.225, 0);
+    legMesh.position.set(side * 0.065, 0.24, 0);
     group.add(legMesh);
 
     const shoeMesh = new THREE.Mesh(shoeGeo, legMat);
     shoeMesh.name = side < 0 ? 'ManShoeL' : 'ManShoeR';
-    shoeMesh.position.set(side * 0.09, 0.025, 0.02);
+    shoeMesh.position.set(side * 0.065, 0.02, 0.02);
     group.add(shoeMesh);
   });
 
@@ -143,21 +150,14 @@ export function buildMan(): THREE.Group {
   return group.clone();
 }
 
-export function replaceWomanWithMan(
-  model: THREE.Object3D,
-  useAxisWoman: boolean,
-): { womanHeight: number } {
+export function replaceWomanWithMan(model: THREE.Object3D): { womanHeight: number } {
   const womanParts: THREE.Object3D[] = [];
-  let axisWoman: THREE.Object3D | null = null;
   let dressObj: THREE.Object3D | null = null;
 
   model.traverse((child) => {
     if (child.name === 'Dress' || child.name === 'Hair' || child.name === 'Legs') {
       womanParts.push(child);
       if (child.name === 'Dress') dressObj = child;
-    }
-    if (child.name === 'AxisWoman') {
-      axisWoman = child;
     }
   });
 
@@ -170,7 +170,6 @@ export function replaceWomanWithMan(
   const wCz = (wBox.min.z + wBox.max.z) / 2;
   const wMinY = wBox.min.y;
 
-  // Hide woman parts without deleting them
   womanParts.forEach((part) => {
     part.visible = false;
     part.traverse((desc) => {
@@ -191,23 +190,12 @@ export function replaceWomanWithMan(
   const parent: THREE.Object3D = (dressObj as THREE.Object3D | null)?.parent ?? model;
   parent.updateWorldMatrix(true, false);
 
-  if (useAxisWoman && axisWoman) {
-    const worldPos = new THREE.Vector3();
-    (axisWoman as THREE.Object3D).getWorldPosition(worldPos);
-    const localPos = parent.worldToLocal(worldPos);
-    man.position.set(
-      localPos.x - manCx * scale,
-      localPos.y - manMinY * scale,
-      localPos.z - manCz * scale,
-    );
-  } else {
-    const localBase = parent.worldToLocal(new THREE.Vector3(wCx, wMinY, wCz));
-    man.position.set(
-      localBase.x - manCx * scale,
-      localBase.y - manMinY * scale,
-      localBase.z - manCz * scale,
-    );
-  }
+  const localBase = parent.worldToLocal(new THREE.Vector3(wCx, wMinY, wCz));
+  man.position.set(
+    localBase.x - manCx * scale,
+    localBase.y - manMinY * scale,
+    localBase.z - manCz * scale,
+  );
 
   parent.add(man);
   return { womanHeight };

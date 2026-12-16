@@ -9,8 +9,20 @@ const SIZE_SPECS = [
   new RoundedBoxGeometry(0.36, 0.07, 0.18, 3, 0.02),
 ];
 
-const creamSideMat = new THREE.MeshStandardMaterial({ color: '#fef1d0', roughness: 0.6, metalness: 0 });
-const blueSideMat = new THREE.MeshStandardMaterial({ color: '#010d6e', roughness: 0.6, metalness: 0 });
+const creamSideMat = new THREE.MeshStandardMaterial({
+  color: '#fef1d0',
+  emissive: '#fef1d0',
+  emissiveIntensity: 0.22,
+  roughness: 0.5,
+  metalness: 0,
+});
+const blueSideMat = new THREE.MeshStandardMaterial({
+  color: '#010d6e',
+  emissive: '#010d6e',
+  emissiveIntensity: 0.22,
+  roughness: 0.5,
+  metalness: 0,
+});
 
 const textureCache = new Map<string, THREE.CanvasTexture>();
 
@@ -37,7 +49,7 @@ function getLegendTexture(legend: string, isBlueTop: boolean): THREE.CanvasTextu
     ctx.fillStyle = fg;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const fontSize = legend.length > 1 ? 104 : 160;
+    const fontSize = legend.length > 1 ? 92 : 140; // ~55% of 256px face
     ctx.font = `400 ${fontSize}px "Instrument Serif", Editorial, Georgia, serif`;
     ctx.fillText(legend, 128, 132);
     tex.needsUpdate = true;
@@ -59,7 +71,9 @@ export function buildKeycap(sizeIndex: number, instanceIndex: number): THREE.Mes
 
   const topMat = new THREE.MeshStandardMaterial({
     map: getLegendTexture(legend, isBlueTop),
-    roughness: 0.6,
+    emissive: isBlueTop ? '#010d6e' : '#fef1d0',
+    emissiveIntensity: 0.18,
+    roughness: 0.5,
     metalness: 0,
   });
   const sideMat = isBlueTop ? blueSideMat : creamSideMat;
