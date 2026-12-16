@@ -125,3 +125,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - The man: low-poly figure built from three.js primitives unless AI Studio can load a man GLB; the figure slot in beat 6 uses om-portrait.png.
 - Particles keep their motion with a thin stroke sprite instead of dots; insight indicator dots kept as UI.
 - "A note from Om" letter modal kept on the About page (not a Notes page).
+
+## 2026-12-16 "ship one main" calls (easy to change)
+- Work, Projects and About use the white T12b-9 pages (owner, 2026-12-13: "main /work and /about should look like this white page"). The orange seven-section page is no longer routed. To bring it back at /work, change `work` in `portfolio-site/src/variations/main/pages.tsx`.
+- Header fourth link is "Menu" (/menu), as in AMOGHA, instead of "Views".
+- No project screenshots exist, so cards show the existing line drawings on dark plates (white-on-light made them invisible). Send screenshots to replace them.
+- The hero window shows an index of the five projects; the featured box shows the Constellation Lab plate (static, no fake scrolling screenshot).
