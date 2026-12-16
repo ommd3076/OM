@@ -35,3 +35,20 @@ Verified by reading and updating the following code paths for `prefers-reduced-m
   - **Remaining non-visible code identifiers / asset paths:** `data-audio="sleep_maint"`, `data-insi-indic="sleep_maint"`, `/audio/healing-sleep_loop-05.mp3`, `subtitle__text__victor` CSS class, `sleepExperienceLogic.ts`, and `TunnelScene.ts` / `Resources.ts` internal mesh/texture names (`tunnelPillar`, etc.).
 - **Typecheck:** `npm run typecheck` (`tsc --noEmit`) in `portfolio-site/` exited with code `0`.
 - **Build & live browser checks:** `npm run build` was skipped per instructions (dev server running on port `4341`); live viewport checks (`390x844`, `800x600`, `1536x864`, `elementFromPoint`) are ready for user verification at `http://localhost:4341/about/`.
+
+## R4b — Portrait Camera Framing & Mobile Preloader
+
+1. **Portrait Aspect Camera (`src/about-story/webgl/Camera.ts`)**
+   - Added `applyProjection()` called in both `Camera` constructor and `resize()`.
+   - Preserves desktop horizontal FOV (`TAN_HALF_HFOV_DESKTOP = tan(35 deg / 2) * (16 / 9)`):
+     - When `aspect >= 1` (e.g. `1536x864`): `fov` stays `35` deg and `camera.position.z` stays `6` (desktop unchanged).
+     - When `aspect < 1` (e.g. `390x844`, `aspect = 0.462`): computes `vfov = 2 * atan(tan(hfovDesktop / 2) / aspect)`, clamps `fov` to `75` deg, and pulls `camera.position.z` back proportionally (`6 * (TAN_HALF_HFOV_DESKTOP / (tan(fov / 2) * aspect))`, ~`9.49` at `390x844`) so the horizontal framing at `z = 0` matches desktop across all WebGL scenes (`HeroIntroScene`, `TunnelScene`, `CansScene`, `PhoneScene`, `WomanScene`, `BookScene`, `FollowPathScene`).
+
+2. **Mobile Preloader Wordmark & Enter Button (`HudAndPreloader.tsx`, `styles/sleepwell.css`)**
+   - Removed the fixed `width: 6rem` / `7rem` constraint on `.preloader__svg` that pushed `"OM M DODDAMANI"` off-centre to the right; replaced with `width: auto; max-width: 86vw; display: flex; justify-content: center; text-align: center;`.
+   - Moved `letter-spacing: 0.15em` to `.preloader__wordmark` in CSS and added a `@media screen and (max-width: 568px)` rule with `letter-spacing: 0.06em`, `font-size: clamp(1.3rem, 5.2vw, 2.2rem) !important`, and `max-width: 86vw !important` so the wordmark is centred and fits within `86vw` at `390x844`.
+   - Confirmed `.preloader__enter` remains centered (`left: 50%; transform: translate(-50%);`, `font-size: 3.4rem` on `<= 479px`) and is revealed (`autoAlpha: 1`) by `HeroIntroScene.ts` once the preloader counter completes.
+
+3. **Verification**
+   - `npm run typecheck` (`tsc --noEmit`) in `portfolio-site` -> exited with code `0`.
+   - `npm run build` and live browser checks skipped per instructions (dev server running on port `4341`); ready for user live check at `390x844` and `1536x864`.

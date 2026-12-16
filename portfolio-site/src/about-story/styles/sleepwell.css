@@ -3956,7 +3956,15 @@ body {
 }
 
 .preloader__svg {
-  width: 6rem;
+  width: auto;
+  max-width: 86vw;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.preloader__wordmark {
+  letter-spacing: 0.15em;
 }
 
 .preloader__loading {
@@ -5445,7 +5453,8 @@ body {
   }
 
   .preloader__svg {
-    width: 7rem;
+    width: auto;
+    max-width: 86vw;
   }
 
   .preloader__span {
@@ -6444,4 +6453,12 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 
 html, body {
 	overflow-x: clip;
+}
+
+@media screen and (max-width: 568px) {
+	.preloader__wordmark {
+		letter-spacing: 0.06em;
+		font-size: clamp(1.3rem, 5.2vw, 2.2rem) !important;
+		max-width: 86vw !important;
+	}
 }
