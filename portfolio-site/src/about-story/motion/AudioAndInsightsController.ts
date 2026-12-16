@@ -143,7 +143,7 @@ export class AudioAndInsightsController {
     });
 
     const originalTitle = document.title;
-    const awayTitle = 'Did you fall asleep?';
+    const awayTitle = 'Still calibrating…';
     const onFocus = () => {
       document.title = originalTitle;
       if (this.wave.isAnimating) {
@@ -195,11 +195,12 @@ export class AudioAndInsightsController {
   }
 
   private playInsightAudio(audioEl: HTMLAudioElement | null): void {
-    if (!audioEl || !this.wave.isAnimating) return;
+    if (!this.wave.isAnimating) return;
     if (this.musicBg) {
       this.musicBg.volume = 0.3;
       this.musicBg.playbackRate = 0.5;
     }
+    if (!audioEl) return;
     audioEl.currentTime = 0;
     void audioEl.play().catch(() => {});
   }

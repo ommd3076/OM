@@ -105,9 +105,6 @@ export class SectionAnimations {
     const tlsSplits: gsap.core.Timeline[] = [];
     const rowStride = 110;
     spans.forEach((el, i) => {
-      if (i === spans.length - 1) {
-        el.textContent = '08h00';
-      }
       gsap.set(el, { yPercent: rowStride * i });
       const split = SplitText.create(el, { type: 'chars, words', wordsClass: 'js-words' });
       const tl = gsap.timeline({ paused: true }).to(split.chars, {

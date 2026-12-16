@@ -33,14 +33,9 @@ export class Particles {
       c.height = 92;
       const ctx = c.getContext('2d');
       if (ctx) {
-        const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        grad.addColorStop(0, 'rgba(252, 219, 0, 1)');
-        grad.addColorStop(0.65, 'rgba(252, 219, 0, 1)');
-        grad.addColorStop(0.68, 'rgba(0, 0, 0, 1)');
-        grad.addColorStop(0.8, 'rgba(0, 0, 0, 1)');
-        grad.addColorStop(1, 'rgba(252, 219, 0, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 64, 64);
+        ctx.clearRect(0, 0, 92, 92);
+        ctx.fillStyle = '#fef1d0';
+        ctx.fillRect(27, 27, 38, 38);
       }
       return c;
     };

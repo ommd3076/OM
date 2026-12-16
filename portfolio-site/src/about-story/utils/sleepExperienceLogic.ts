@@ -14,12 +14,12 @@ export function formatClockHour(hourIndex: number): string {
 
 export function getTunnelHeadlineForProgress(progress: number): string {
   if (progress < 0.3) {
-    return "Don't Pill Up";
+    return 'Skip the hype';
   }
   if (progress < 0.4) {
-    return 'Respect your Body';
+    return 'Check the work';
   }
-  return 'Sleep Well';
+  return 'Ship it';
 }
 
 export interface InsightTrackerState {

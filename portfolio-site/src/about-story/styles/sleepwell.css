@@ -3987,6 +3987,13 @@ body {
   margin-bottom: 1.1rem;
 }
 
+.preloader__count {
+  letter-spacing: -.1rem;
+  font-family: Editorial, Georgia, sans-serif;
+  font-size: 25px;
+  line-height: 130%;
+}
+
 .preloader-master {
   display: block;
 }

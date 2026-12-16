@@ -283,6 +283,8 @@ export class HeroIntroScene {
       '.hero__scroll, .trg-sound, .insigh-pannel, .main-logo, .trg-note',
     );
     const preloader = document.querySelector<HTMLElement>('.preloader');
+    const wordmark = document.querySelector<HTMLElement>('.preloader__wordmark');
+    const counterEl = document.querySelector<HTMLElement>('.preloader__count');
 
     const maskState = { mask_transparent: 100, mask_black: 150 };
 
@@ -296,6 +298,38 @@ export class HeroIntroScene {
       )
       .to(lineLogo, { duration: 1.5, drawSVG: '0% 0%', ease: 'power2.out', stagger: 0.15 });
 
+    if (wordmark) {
+      gsap.fromTo(
+        wordmark,
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0% 0 0)', duration: 2.2, ease: 'power2.out' },
+      );
+    }
+
+    let counterRaf = 0;
+    const cancelCounter = () => {
+      if (counterRaf) {
+        window.cancelAnimationFrame(counterRaf);
+        counterRaf = 0;
+      }
+    };
+    if (counterEl) {
+      const startTime = performance.now();
+      const countDuration = 1800;
+      const tickCounter = (now: number) => {
+        const progress = Math.min(1, (now - startTime) / countDuration);
+        const val = Math.round(progress * 100);
+        counterEl.textContent = String(val).padStart(3, '0');
+        if (progress < 1) {
+          counterRaf = window.requestAnimationFrame(tickCounter);
+        } else {
+          counterRaf = 0;
+        }
+      };
+      counterRaf = window.requestAnimationFrame(tickCounter);
+    }
+    this.cleanupFns.push(cancelCounter);
+
     const masterIntro = gsap
       .timeline({ paused: true, defaults: { duration: 1.2, ease: 'expo.out' } })
       .timeScale(0.75)
@@ -305,6 +339,7 @@ export class HeroIntroScene {
         ease: 'power2.inOut',
         duration: 0.6,
         onComplete: () => {
+          cancelCounter();
           if (preloader) preloader.style.display = 'none';
           animalines.pause();
           document.body.classList.remove('is-loading');
