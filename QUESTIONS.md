@@ -131,3 +131,7 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Header fourth link is "Menu" (/menu), as in AMOGHA, instead of "Views".
 - No project screenshots exist, so cards show the existing line drawings on dark plates (white-on-light made them invisible). Send screenshots to replace them.
 - The hero window shows an index of the five projects; the featured box shows the Constellation Lab plate (static, no fake scrolling screenshot).
+- /roadmap is no longer routed (it showed PRISM and IEEE AIEI items, and CLAUDE.md's menu is Home, Work, About). It now shows the white 404. The old page is in git (portfolio-site/src/pages/RoadmapPage.tsx).
+- Footer note forms (only on pages using SiteFooter) now open the visitor's mail app addressed to Om, instead of saying "Note received" while sending nothing.
+- Open for the owner: the white About/Work pages hide any paragraph that mentions Founder or Cerenetics (filter in pagesContent.ts:24). Say if "Founder at Cerenetics" should show there.
+- Open for the owner: portfolio.ts has self-written quotes as showcaseNotes (lines about 1322-1340). Nothing renders them now; remove or confirm.
