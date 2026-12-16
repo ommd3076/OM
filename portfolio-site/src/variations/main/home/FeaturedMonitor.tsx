@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { LANDING } from './landingContent';
-import { ProjectPlate } from './ProjectPlate';
+import { MARQUEE_ART } from './plateArt';
 
 export function FeaturedMonitor({ ready: _ready }: { readonly ready: boolean }) {
   const monitorRef = useRef<HTMLDivElement>(null);
-  const plate = LANDING.plates.find((p) => p.slug === LANDING.featured.plate) ?? LANDING.plates[0];
+  const ArtConstellation = MARQUEE_ART[LANDING.featured.plate];
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -63,8 +63,10 @@ export function FeaturedMonitor({ ready: _ready }: { readonly ready: boolean }) 
             aria-label={LANDING.featured.label}
             className="featured-monitor"
           >
-            <div className="featured-sheet">
-              <ProjectPlate plate={plate} size="card" />
+            <div className="featured-scroll-canvas">
+              <div className="featured-plate">
+                <ArtConstellation />
+              </div>
             </div>
           </div>
         </div>

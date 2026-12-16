@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { LANDING } from './landingContent';
-import { ProjectPlate } from './ProjectPlate';
 
 const TRACKS = [
   { k: -2, plate: LANDING.plates[3] },
@@ -39,7 +38,9 @@ export function HeroCards() {
               className="hero-card"
               style={{ '--card-delay': delay } as CSSProperties}
             >
-              <ProjectPlate plate={plate} size="mini" />
+              <p className="hero-card-caption">
+                <span className="ph">{plate.title}</span>
+              </p>
             </div>
           </div>
         );

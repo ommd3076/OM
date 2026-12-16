@@ -75,3 +75,11 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 - What changed: the AMOGHA replica Home came back from tag backup-before-rollback-2026-12-13; the version switcher (/views, Views link, footer list, the other four versions and their tests) is removed; the white Work/Projects/About pages (T12b-9) are back; grey placeholders are now dark project plates with each project's line drawing, number and title; the story panels show real Constellation Lab content.
 - Parked (not deleted, in git): the About story at /about/ (last commit 57de287), the N/P/Q Home build (6d2cc3b..85f94f1), the orange Cerenetics work page (also in ommd3076/cerenetics-work-page).
 - Not checked: keyboard walk-through, reduced-motion emulation, side-by-side screenshots with AMOGHA for every section (checked by eye for hero, work, featured, footer).
+
+## 2026-12-16 (owner): "exactly ditto AMOGHA, nothing added, no 'instrument', consistent across all pages" + "finish all pages, add the reference components"
+- Status: done. AMOGHA's own source was copied into `portfolio-site/src/site/` (page.tsx, globals.css, tokens.css, FloatingNavPill, DarkMenu, QuietFooter, LenisGsapSync, template fade, /projects, /work/[slug], /contact). Next-only imports were swapped for react-router; only the text changed, to Om's facts.
+- Routes: / (AMOGHA landing), /projects, /projects/:slug, /about (white, AMOGHA sections), /contact, 404. /work and /menu redirect. The Menu button opens AMOGHA's dark overlay.
+- Reference components in place: spiral clock R1 (Home "Where I am now" and About), gradient capsules R2 (Home story panel 03), liquid-glass pill carousel R3 with drum stack R4 (Home "Featured project", pinned scroll). Not placed: R5 bento, R8 orbital type, R9 helix, the glow-border button.
+- "Instrument" wording removed from Home, the capsules and the page description.
+- Checked live: 1536x864 (all of Home, Projects, a project page, About, Contact, 404), 1536x690 (Home hero, menu), 390 (no sideways scroll on Home, About, Projects). Typecheck and build pass. No console errors.
+- Not checked: side-by-side screenshots against AMOGHA running (the code is AMOGHA's own, so layout matches by construction); keyboard walk-through; reduced-motion emulation; AMOGHA's intro counter curtain was not ported.

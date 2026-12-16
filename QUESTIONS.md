@@ -135,3 +135,13 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Footer note forms (only on pages using SiteFooter) now open the visitor's mail app addressed to Om, instead of saying "Note received" while sending nothing.
 - Open for the owner: the white About/Work pages hide any paragraph that mentions Founder or Cerenetics (filter in pagesContent.ts:24). Say if "Founder at Cerenetics" should show there.
 - Open for the owner: portfolio.ts has self-written quotes as showcaseNotes (lines about 1322-1340). Nothing renders them now; remove or confirm.
+
+## 2026-12-16: AMOGHA ditto, all pages
+- Home is AMOGHA's page.tsx itself (in `portfolio-site/src/site/pages/Home.tsx`). Grey placeholder boxes stay where AMOGHA has them, captioned with project names, because there are no project screenshots. Send screenshots to fill them.
+- Hero lines: "Third-year ISE student at VVCE, Mysuru." and "I like beginning with the friction people have learned to work around." (the second line is from the existing Home copy). Change in Home.tsx.
+- Story chapters use the Constellation Lab case study text word for word.
+- About cards on Home: Education, Papers ("A few papers are under review. One is accepted at Elsevier and not yet published."), Cerenetics ("Founder at Cerenetics.").
+- "Looking for" card removed (no fact for it); its place is "Based in Mysuru, India" with the spiral clock.
+- Pill carousel (R3/R4) replaces the grey "featured project" box and pins for 300vh while it steps through 7 projects. If it feels long, change `.featured-monitor-reel .work-stage-outer` height in `src/site/styles/site.css`.
+- AMOGHA's 0-to-100 intro counter was not ported (CLAUDE.md's opening is a different pixel intro). Say if you want AMOGHA's.
+- The old `src/variations/` and `src/components/` code is no longer used by the app but is not deleted (deleting waits for you).

@@ -2,12 +2,19 @@ import './ease';
 import gsap from 'gsap';
 import { type CSSProperties, Fragment, useEffect, useRef } from 'react';
 import { LANDING } from './landingContent';
-import { ProjectPlate } from './ProjectPlate';
+import { MARQUEE_ART } from './plateArt';
 
-// Words taken from the chapter texts in landingContent.ts (portfolio.ts lines 1498 and 1505).
-const FLOW = ['solver heuristics', 'proposed schedule', 'physical check', 'orbital and hardware constraints'] as const;
-const TAGS = ['VERIFIED_SOURCE', 'MODEL_ESTIMATE', 'SYNTHETIC_ASSUMPTION', 'MEASURED_EXPERIMENT', 'UNVERIFIED'] as const;
-const FEATURED = LANDING.plates.find((p) => p.slug === LANDING.featured.plate) ?? LANDING.plates[0];
+const CODE_BAR_WIDTHS = [
+  '52%',
+  '78%',
+  '44%',
+  '68%',
+  '34%',
+  '80%',
+  '58%',
+  '40%',
+  '64%',
+] as const;
 
 interface TextSegment {
   readonly text: string;
@@ -53,6 +60,7 @@ function splitChapterText(fullText: string, mark: string): TextSegment[] {
 export function StoryScroll({ ready }: { readonly ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
+  const ArtConstellation = MARQUEE_ART[LANDING.featured.plate];
 
   useEffect(() => {
     if (!ready) return;
@@ -290,27 +298,36 @@ export function StoryScroll({ ready }: { readonly ready: boolean }) {
                   <div data-story-panel={chIdx} className="story-panel-slot">
                     <div className="story-visual">
                       {chIdx === 0 ? (
-                        <div className="story-flow">
-                          {FLOW.map((step, i) => (
-                            <div key={step} className="story-flow-step" style={{ '--bar-i': i } as CSSProperties}>
-                              <span className="story-flow-k">{String(i + 1).padStart(2, '0')}</span>
-                              <span className="story-flow-v">{step}</span>
-                            </div>
-                          ))}
+                        <div className="story-paper">
+                          <div
+                            className="story-paper-lines"
+                            aria-hidden="true"
+                          >
+                            {Array.from({ length: 8 }, (_, lineIdx) => (
+                              <div key={lineIdx} className="story-paper-line" />
+                            ))}
+                          </div>
                         </div>
                       ) : chIdx === 1 ? (
-                        <div className="story-tags">
-                          <span className="story-tags-head">provenance</span>
-                          {TAGS.map((tag, i) => (
-                            <div key={tag} className="story-tag story-code-bar" style={{ '--bar-i': i } as CSSProperties}>
-                              <i aria-hidden="true" />
-                              {tag}
-                            </div>
+                        <div className="story-code" aria-hidden="true">
+                          {CODE_BAR_WIDTHS.map((width, barIdx) => (
+                            <div
+                              key={barIdx}
+                              className="story-code-bar"
+                              style={
+                                {
+                                  width,
+                                  '--bar-i': barIdx,
+                                } as CSSProperties
+                              }
+                            />
                           ))}
                         </div>
                       ) : (
                         <div className="story-done">
-                          <ProjectPlate plate={FEATURED} size="mini" />
+                          <div className="story-done-card">
+                            <ArtConstellation />
+                          </div>
                         </div>
                       )}
                     </div>

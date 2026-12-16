@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Exact helin.design / Sketches Editorial Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-plate: #f7f7f7;
+  --bg-plate-soft: #f5f5f5;
+
+  /* Ink Scale */
+  --ink-primary: #131313;
+  --ink-secondary: rgba(19, 19, 19, 0.56);
+  --ink-category: rgba(19, 19, 19, 0.56);
+  --ink-role: rgba(19, 19, 19, 0.32);
+  --ink-meta: rgba(19, 19, 19, 0.44);
+  --ink-footer: #a3a3a3;
+
+  /* Dark Process & Footer Surfaces */
+  --bg-dark: #131313;
+  --bg-dark-card: #1b1b1b;
+  --border-dark: #333333;
+  --connector-dark: #555555;
+  --ink-dark-primary: #ffffff;
+  --ink-dark-secondary: rgba(255, 255, 255, 0.56);
+  --ink-dark-body: rgba(255, 255, 255, 0.72);
+
+  /* Accents */
+  --accent-link: #2189ff;
+  --sketches-cue: #ca0808;
+  --blue: #0062ff;
+  --blue-hover: #0055dd;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(19, 19, 19, 0.08);
+  --border-strong: rgba(19, 19, 19, 0.16);
+  --rule-faint: #ececec;
+  --card-border: #e4e4e4;
+  --window-bg: #efefef;
+  --window-border: #d6d6d6;
+
+  /* Top Bar */
+  --nav-height: 52px;
+
+  /* Floating Nav Pill (exact helin.design measurements) */
+  --nav-bg: rgba(19, 19, 19, 0.9);
+  --nav-pill-active-bg: rgba(255, 255, 255, 0.33);
+  --nav-pill-hover-bg: rgba(255, 255, 255, 0.44);
+  --nav-text: #ffffff;
+  --nav-text-muted: rgba(255, 255, 255, 0.44);
+
+  /* Dark Full-Screen Menu & Focus */
+  --menu-bg: #131313;
+  --menu-ink: #ffffff;
+  --menu-ink-muted: rgba(255, 255, 255, 0.56);
+  --menu-note: rgba(255, 255, 255, 0.72);
+  --menu-control-bg: rgba(255, 255, 255, 0.14);
+  --menu-control-hover: rgba(255, 255, 255, 0.24);
+  --focus-ring: #131313;
+  --focus-ring-dark: #ffffff;
+
+  /* Typography */
+  --font-ui: var(--font-inter-loaded), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif-loaded), Georgia, serif;
+  --font-hand: var(--font-caveat-loaded), Georgia, serif;
+  --font-roboto: var(--font-roboto-loaded), "Roboto", sans-serif;
+  --font-instrument: var(--font-instrument-loaded), sans-serif;
+
+  /* Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-menu: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-beagle: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-hand-draw: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Layout Containers */
+  --container-desk: 1320px;
+  --container-home: 1000px;
+  --container-case: 720px;
+  --container-bio: 804px;
+
+  /* Editorial Type & Rule Scale */
+  --rule-ink: #131313;
+  --type-heading-size: 26px;
+  --type-heading-leading: 39px;
+  --type-heading-tracking: 0.52px;
+  --type-body-size: 16px;
+  --type-body-leading: 24px;
+  --type-body-tracking: 0.32px;
+  --type-caption-size: 14px;
+  --type-caption-leading: 1.4;
+  --type-caption-tracking: 0.28px;
+  --type-note-size: 28px;
+}

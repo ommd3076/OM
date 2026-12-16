@@ -266,43 +266,10 @@
 }
 
 @layer components {
-  /* Project plates on the white pages: dark screens, so the line drawings read (same as Home). */
-  .home-landing .pages-card-plate,
-  .home-landing .pages-plate {
-    background-color: #111111;
-    border-color: #1f1f1f;
-  }
-  .home-landing .pages-card-plate .art,
-  .home-landing .pages-plate .art {
-    stroke: #f0ede8;
-  }
-  .home-landing .pages-card-plate .art-dim,
-  .home-landing .pages-plate .art-dim {
-    stroke: rgb(240 237 232 / 0.46);
-  }
-  .home-landing .pages-card-plate .art-pass,
-  .home-landing .pages-plate .art-pass {
-    stroke: var(--blue);
-  }
-  .home-landing .pages-card-plate .art-fill,
-  .home-landing .pages-plate .art-fill {
-    fill: #f0ede8;
-  }
-}
-
-@layer components {
   .home-landing .nf-links {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 28px;
-  }
-  .home-landing .nf-link:not(:first-child) {
-    background: transparent;
-    color: var(--ink-primary);
-    box-shadow: inset 0 0 0 1px var(--border-strong);
-  }
-  .home-landing .nf-link:not(:first-child):hover {
-    background: var(--bg-plate);
   }
 }

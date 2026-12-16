@@ -1,0 +1,142 @@
+/* Fonts AMOGHA loads with next/font, here through fontsource (same files). */
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "lenis/dist/lenis.css";
+@import "./globals.css";
+
+:root {
+  --font-inter-loaded: "Inter Variable";
+  --font-serif-loaded: "Instrument Serif";
+  --font-caveat-loaded: "Instrument Serif";
+  --font-instrument-loaded: "Inter Variable";
+  --font-roboto-loaded: "Inter Variable";
+}
+
+/* ---- Om's additions, built only from AMOGHA's own values ---- */
+
+/* Spiral clock in the third "Where I am now" card. */
+.now-card-clock {
+  display: flex;
+  flex-direction: column;
+}
+.now-clock {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+/* Spiral clock (reference R1), the size it had in the earlier AMOGHA band. */
+.spiral-clock-panel {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 360 / 460;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #2348d8;
+}
+.spiral-clock-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* About page */
+.about-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding: 64px 20px 56px;
+}
+@media (min-width: 900px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: end;
+    padding: 96px 32px 72px;
+  }
+}
+.about-hero-name {
+  margin-top: 16px;
+  text-align: left;
+}
+.about-hero-desc {
+  margin-top: 20px;
+  text-align: left;
+  margin-inline: 0;
+}
+.about-portrait {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  justify-self: end;
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.about-card-static {
+  cursor: default;
+}
+.about-rows {
+  padding: 0 20px 48px;
+}
+@media (min-width: 700px) {
+  .about-rows {
+    padding: 0 32px 64px;
+  }
+}
+.about-rows {
+  border-top: 2px solid var(--rule-ink, var(--ink-primary));
+  margin-inline: 20px;
+  padding: 0;
+}
+@media (min-width: 700px) {
+  .about-rows {
+    margin-inline: 32px;
+    margin-bottom: 64px;
+  }
+}
+.about-row {
+  display: flex;
+  height: 120px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--rule-ink, var(--border-hairline));
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+.about-row:hover .type-caption {
+  text-decoration: underline;
+}
+
+/* Reference components keep their own CSS; these map its old tokens onto AMOGHA's. */
+.featured-monitor-reel,
+.story-done-card {
+  --ultramarine: var(--blue);
+  --cream: #ffffff;
+  --ink: var(--ink-primary);
+  --font-display: var(--font-serif);
+  --font-label: var(--font-ui);
+  --font-text: var(--font-ui);
+}
+.featured-monitor-reel {
+  display: block;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  width: min(1086px, 100%);
+  border: 0;
+  background: transparent;
+  overflow: clip;
+}
+.featured-monitor-reel .work-stage-outer {
+  height: 300vh;
+  margin-top: 0;
+}
+.featured-monitor-reel .work-stage-sticky {
+  top: 52px;
+  height: calc(100vh - 52px);
+}

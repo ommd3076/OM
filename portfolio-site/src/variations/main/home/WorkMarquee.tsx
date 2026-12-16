@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { LANDING } from './landingContent';
-import { ProjectPlate } from './ProjectPlate';
+import { MARQUEE_ART } from './plateArt';
 
 export function WorkMarquee({ ready }: { readonly ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -200,10 +200,11 @@ export function WorkMarquee({ ready }: { readonly ready: boolean }) {
             <div data-marquee-track className="marquee-track">
               <div className="marquee-set">
                 {LANDING.plates.map((plate) => {
+                  const Art = MARQUEE_ART[plate.slug];
                   return (
                     <div key={`set1-${plate.slug}`} className="marquee-item">
                       <div className="marquee-card marquee-card-has-img">
-                        <ProjectPlate plate={plate} size="bare" />
+                        <Art />
                       </div>
                       <p className="marquee-caption">
                         <span className="marquee-title">{plate.title}</span>
@@ -221,10 +222,11 @@ export function WorkMarquee({ ready }: { readonly ready: boolean }) {
                 className="marquee-set"
               >
                 {LANDING.plates.map((plate) => {
+                  const Art = MARQUEE_ART[plate.slug];
                   return (
                     <div key={`set2-${plate.slug}`} className="marquee-item">
                       <div className="marquee-card marquee-card-has-img">
-                        <ProjectPlate plate={plate} size="bare" />
+                        <Art />
                       </div>
                       <p className="marquee-caption">
                         <span className="marquee-title">{plate.title}</span>

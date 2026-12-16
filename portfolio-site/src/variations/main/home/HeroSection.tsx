@@ -4,10 +4,11 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { HeroCards } from './HeroCards';
 import { LANDING } from './landingContent';
-import { HeroIndex } from './HeroIndex';
+import { MARQUEE_ART } from './plateArt';
 
 export function HeroSection({ ready }: { readonly ready: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const FeaturedArt = MARQUEE_ART[LANDING.featured.plate];
 
   useEffect(() => {
     if (!ready) return;
@@ -156,7 +157,9 @@ export function HeroSection({ ready }: { readonly ready: boolean }) {
 
             <div className="hero-window-layer">
               <div data-featured-window className="featured-window">
-                <HeroIndex />
+                <div className="plate-slot">
+                  <FeaturedArt />
+                </div>
               </div>
             </div>
           </div>
