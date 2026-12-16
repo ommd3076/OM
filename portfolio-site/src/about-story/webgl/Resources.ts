@@ -25,9 +25,15 @@ export const WEBGL_SOURCES: ResourceSource[] = [
   { name: 'HandsPhone', type: 'gltfModel', path: '/models/HandsPhone.glb' },
   { name: 'AssetsPhoneScene', type: 'gltfModel', path: '/models/AssetsPhoneScene.glb' },
   { name: 'Book', type: 'gltfModel', path: '/models/BookRiggedwithTexture.glb' },
+  { name: 'Pill3', type: 'gltfModel', path: '/models/Pills3.glb' },
+  { name: 'Pill2', type: 'gltfModel', path: '/models/Pills2.glb' },
+  { name: 'Pill1', type: 'gltfModel', path: '/models/Pills.glb' },
   { name: 'Rope', type: 'gltfModel', path: '/models/Rope.glb' },
   { name: 'LampScene', type: 'gltfModel', path: '/models/SceneLamp.glb' },
   { name: 'IntroScene', type: 'gltfModel', path: '/models/IntroScene2.glb' },
+  { name: 'CanCoffee', type: 'gltfModel', path: '/models/CanCoffee2.glb' },
+  { name: 'Butterfly', type: 'gltfModel', path: '/models/Butterfly.glb' },
+  { name: 'womanScene', type: 'gltfModel', path: '/models/SceneWoman.glb' },
 ];
 
 export interface LoadedItems {
@@ -35,9 +41,15 @@ export interface LoadedItems {
   HandsPhone: GLTF;
   AssetsPhoneScene: GLTF;
   Book: GLTF;
+  Pill3: GLTF;
+  Pill2: GLTF;
+  Pill1: GLTF;
   Rope: GLTF;
   LampScene: GLTF;
   IntroScene: GLTF;
+  CanCoffee: GLTF;
+  Butterfly: GLTF;
+  womanScene: GLTF;
   [key: string]: unknown;
 }
 

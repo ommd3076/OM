@@ -50,24 +50,23 @@ class SoundWaveVisualizer {
 }
 
 export class AudioAndInsightsController {
+  private allAudios: NodeListOf<HTMLAudioElement>;
   private trgSound: HTMLElement | null;
+  private musicBg: HTMLAudioElement | null;
   private insightOverlay: HTMLElement | null;
   private trgInsights: NodeListOf<HTMLElement>;
   private insightTextEl: HTMLElement | null;
   private counterDynamicEl: HTMLElement | null;
   private indicators: NodeListOf<HTMLElement>;
   private wave = new SoundWaveVisualizer();
+  private firstClick = true;
   private tracker: InsightTrackerState;
   private cleanupFns: Array<() => void> = [];
-  private insightSplit: SplitText | null = null;
-
-  private audioCtx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-  private osc1: OscillatorNode | null = null;
-  private osc2: OscillatorNode | null = null;
 
   constructor() {
+    this.allAudios = document.querySelectorAll<HTMLAudioElement>('audio');
     this.trgSound = document.querySelector<HTMLElement>('.trg-sound');
+    this.musicBg = document.querySelector<HTMLAudioElement>('.audio-bg');
     this.insightOverlay = document.querySelector<HTMLElement>('.insights');
     this.trgInsights = document.querySelectorAll<HTMLElement>('[data-insight]');
     this.insightTextEl = document.querySelector<HTMLElement>('.insights__insight__text');
@@ -78,54 +77,34 @@ export class AudioAndInsightsController {
       totalInsights: Math.max(6, this.trgInsights.length),
     };
 
-    document.body.classList.add('is-muted');
     if (this.insightOverlay) {
       gsap.set(this.insightOverlay, { autoAlpha: 0 });
     }
     this.bindEvents();
   }
 
-  private ensureDrone(): void {
-    if (this.audioCtx) return;
-    const AudioContextCtor =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextCtor) return;
-
-    const ctx = new AudioContextCtor();
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0, ctx.currentTime);
-    gain.connect(ctx.destination);
-
-    const o1 = ctx.createOscillator();
-    o1.type = 'sine';
-    o1.frequency.setValueAtTime(110, ctx.currentTime);
-    o1.connect(gain);
-    o1.start();
-
-    const o2 = ctx.createOscillator();
-    o2.type = 'sine';
-    o2.frequency.setValueAtTime(165, ctx.currentTime);
-    o2.connect(gain);
-    o2.start();
-
-    this.audioCtx = ctx;
-    this.masterGain = gain;
-    this.osc1 = o1;
-    this.osc2 = o2;
-  }
-
-  private setDroneGain(target: number, fadeSeconds: number): void {
-    if (!this.audioCtx || !this.masterGain) return;
-    const now = this.audioCtx.currentTime;
-    this.masterGain.gain.cancelScheduledValues(now);
-    this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-    this.masterGain.gain.linearRampToValueAtTime(target, now + fadeSeconds);
-  }
-
   private bindEvents(): void {
+    const onFirstBodyClick = () => {
+      if (!this.firstClick) return;
+      this.firstClick = false;
+      if (this.musicBg) {
+        this.musicBg.currentTime = 0;
+        void this.musicBg.play().catch(() => {});
+      }
+      this.toggleSound();
+    };
+    document.body.addEventListener('click', onFirstBodyClick);
+    this.cleanupFns.push(() => document.body.removeEventListener('click', onFirstBodyClick));
+
     const onSoundClick = (e: Event) => {
       e.stopPropagation();
+      if (this.firstClick) {
+        this.firstClick = false;
+        if (this.musicBg) {
+          this.musicBg.currentTime = 0;
+          void this.musicBg.play().catch(() => {});
+        }
+      }
       this.toggleSound();
     };
     this.trgSound?.addEventListener('click', onSoundClick);
@@ -138,11 +117,17 @@ export class AudioAndInsightsController {
         }
         this.insightOverlay.classList.add('is-insight-active');
 
+        const audioKey = el.dataset.audio;
+        const audioEl = audioKey
+          ? document.querySelector<HTMLAudioElement>(`.audios audio[data-audio="${audioKey}"]`)
+          : null;
         const quote = el.dataset.insight || '';
+
         if (this.insightTextEl) {
           this.insightTextEl.textContent = quote;
         }
-        this.animateInsightReveal(quote);
+        this.playInsightAudio(audioEl);
+        this.animateInsightReveal(audioEl);
 
         this.indicators[idx]?.classList.add('is-active');
         this.tracker = recordDiscoveredInsight(this.tracker, idx);
@@ -158,20 +143,16 @@ export class AudioAndInsightsController {
     });
 
     const originalTitle = document.title;
-    const awayTitle = 'Still calibrating\u2026';
+    const awayTitle = 'Did you fall asleep?';
     const onFocus = () => {
       document.title = originalTitle;
-      if (this.wave.isAnimating && this.audioCtx) {
-        void this.audioCtx.resume().catch(() => {});
-        this.setDroneGain(0.04, 1.0);
+      if (this.wave.isAnimating) {
+        void this.musicBg?.play().catch(() => {});
       }
     };
     const onBlur = () => {
       document.title = awayTitle;
-      if (this.audioCtx && this.wave.isAnimating) {
-        this.setDroneGain(0, 0.5);
-        void this.audioCtx.suspend().catch(() => {});
-      }
+      this.musicBg?.pause();
     };
     window.addEventListener('focus', onFocus);
     window.addEventListener('blur', onBlur);
@@ -188,11 +169,9 @@ export class AudioAndInsightsController {
 
     if (this.wave.isAnimating) {
       document.body.classList.remove('is-muted');
-      this.ensureDrone();
-      if (this.audioCtx) {
-        void this.audioCtx.resume().catch(() => {});
-        this.setDroneGain(0.04, 4);
-      }
+      this.allAudios.forEach((a) => {
+        a.volume = 1;
+      });
       gsap.to(this.wave.params, {
         amplitude: this.wave.params.targetAmplitude,
         frequency: this.wave.params.highFrequency,
@@ -202,7 +181,9 @@ export class AudioAndInsightsController {
       });
     } else {
       document.body.classList.add('is-muted');
-      this.setDroneGain(0, 1.4);
+      this.allAudios.forEach((a) => {
+        a.volume = 0;
+      });
       gsap.to(this.wave.params, {
         amplitude: 0,
         frequency: this.wave.params.lowFrequency,
@@ -213,26 +194,40 @@ export class AudioAndInsightsController {
     }
   }
 
-  private animateInsightReveal(quote: string): void {
-    if (!this.insightTextEl || !this.insightOverlay) return;
-    const words = quote.trim().split(/\s+/).filter(Boolean).length;
-    const duration = Math.max(3.5, words * 0.32);
+  private playInsightAudio(audioEl: HTMLAudioElement | null): void {
+    if (!audioEl || !this.wave.isAnimating) return;
+    if (this.musicBg) {
+      this.musicBg.volume = 0.3;
+      this.musicBg.playbackRate = 0.5;
+    }
+    audioEl.currentTime = 0;
+    void audioEl.play().catch(() => {});
+  }
 
-    this.insightSplit?.revert();
+  private animateInsightReveal(audioEl: HTMLAudioElement | null): void {
+    if (!this.insightTextEl || !this.insightOverlay) return;
+    const duration =
+      audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0 ? audioEl.duration : 4.2;
+
     const split = SplitText.create(this.insightTextEl, {
       type: 'chars, words',
       wordsClass: 'js-words',
     });
-    this.insightSplit = split;
 
     const tl = gsap
       .timeline({ paused: true })
-      .from(split.chars, { opacity: 0, duration: 1, ease: 'power1.out', stagger: 0.05 })
+      .from(split.chars, { opacity: 0, duration: 1, ease: 'power1.out', stagger: 0.1 })
       .to(this.insightOverlay, { autoAlpha: 1, duration: 0.5 }, 0);
 
     tl.tweenTo(tl.totalDuration(), {
-      duration: Math.min(duration * 0.6, 2.2),
+      duration: duration * 1.2,
       ease: 'power1.inOut',
+      onComplete: () => {
+        if (this.wave.isAnimating && this.musicBg) {
+          this.musicBg.volume = 1;
+          this.musicBg.playbackRate = 1;
+        }
+      },
     });
 
     gsap.delayedCall(duration, () => {
@@ -248,16 +243,7 @@ export class AudioAndInsightsController {
   }
 
   destroy(): void {
-    this.insightSplit?.revert();
-    this.insightSplit = null;
     this.wave.stop();
-    try {
-      this.osc1?.stop();
-      this.osc2?.stop();
-      void this.audioCtx?.close();
-    } catch {
-      // Ignore WebAudio teardown errors
-    }
     this.cleanupFns.forEach((fn) => fn());
     this.cleanupFns = [];
   }

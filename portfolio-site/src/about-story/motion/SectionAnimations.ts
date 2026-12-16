@@ -2,15 +2,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { formatClockHour } from '../utils/sleepExperienceLogic';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
 export class SectionAnimations {
   private cleanupFns: Array<() => void> = [];
-  private splits: SplitText[] = [];
-  private readonly reducedMotion =
-    typeof window !== 'undefined' &&
-    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 
   constructor() {
     this.initTypographyAndIndices();
@@ -35,18 +32,14 @@ export class SectionAnimations {
       const targets = sec.querySelectorAll('.title_serif, .title_sans, .description');
       if (!targets.length) return;
       const split = SplitText.create(targets, { type: 'chars, words', wordsClass: 'js-words' });
-      this.splits.push(split);
-      const tl = gsap
+      gsap
         .timeline({
-          scrollTrigger: this.reducedMotion
-            ? undefined
-            : {
-                trigger: sec,
-                start: 'top 80%',
-              },
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 80%',
+          },
         })
         .from(split.chars, { opacity: 0, duration: 2, ease: 'power1.out', stagger: 0.02 });
-      if (this.reducedMotion) tl.progress(1);
     });
 
     const parags = document.querySelectorAll('.parag');
@@ -70,13 +63,9 @@ export class SectionAnimations {
       const txt = sub.querySelector('.subtitle__text');
       if (!txt) return;
       const split = SplitText.create(txt, { type: 'chars, words', wordsClass: 'js-words' });
-      this.splits.push(split);
       const tl = gsap
         .timeline({ paused: true })
         .from(split.chars, { opacity: 0, duration: 2, ease: 'power1.out', stagger: 0.02 });
-      if (this.reducedMotion) {
-        tl.progress(1);
-      }
       ScrollTrigger.create({
         trigger: sub,
         start: 'top 100%',
@@ -116,9 +105,11 @@ export class SectionAnimations {
     const tlsSplits: gsap.core.Timeline[] = [];
     const rowStride = 110;
     spans.forEach((el, i) => {
+      if (i === spans.length - 1) {
+        el.textContent = '08h00';
+      }
       gsap.set(el, { yPercent: rowStride * i });
       const split = SplitText.create(el, { type: 'chars, words', wordsClass: 'js-words' });
-      this.splits.push(split);
       const tl = gsap.timeline({ paused: true }).to(split.chars, {
         delay: i * 0.1,
         duration: 2,
@@ -126,7 +117,6 @@ export class SectionAnimations {
         ease: 'power3.out',
         stagger: 0.075,
       });
-      if (this.reducedMotion) tl.progress(1);
       tlsSplits.push(tl);
     });
 
@@ -263,19 +253,12 @@ export class SectionAnimations {
     const lineSvg = document.querySelectorAll('.onclock__spiral__original .onclock__lines__solid path');
     const eachText = document.querySelectorAll<HTMLElement>('.onclock__word');
 
-    const istFormatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    });
-
-    eachText.forEach((wordEl) => {
+    eachText.forEach((wordEl, idx) => {
       const textNode = wordEl.querySelector<HTMLElement>('.onclock__word__text');
       if (!textNode) return;
       const originalLabel = textNode.textContent || '';
       const onEnter = () => {
-        textNode.textContent = istFormatter.format(new Date());
+        textNode.textContent = formatClockHour(idx);
       };
       const onLeave = () => {
         textNode.textContent = originalLabel;
@@ -528,8 +511,6 @@ export class SectionAnimations {
   }
 
   destroy(): void {
-    this.splits.forEach((s) => s.revert());
-    this.splits = [];
     this.cleanupFns.forEach((fn) => fn());
     this.cleanupFns = [];
   }

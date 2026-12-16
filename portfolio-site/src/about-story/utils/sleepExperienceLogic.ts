@@ -1,5 +1,5 @@
 /**
- * Pure decoupled domain & math logic for the About story experience.
+ * Pure decoupled domain & math logic for Sleep Well Creatives.
  * Kept DOM-independent so it can be verified with fast node:test unit tests.
  */
 
@@ -14,12 +14,12 @@ export function formatClockHour(hourIndex: number): string {
 
 export function getTunnelHeadlineForProgress(progress: number): string {
   if (progress < 0.3) {
-    return 'Instruments Over Hype';
+    return "Don't Pill Up";
   }
   if (progress < 0.4) {
-    return 'Honest Provenance';
+    return 'Respect your Body';
   }
-  return 'Independent Verifiers';
+  return 'Sleep Well';
 }
 
 export interface InsightTrackerState {

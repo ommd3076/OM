@@ -34,30 +34,10 @@ export class BookScene {
     this.particles.particles.position.set(0, 0.1, 0);
     this.particles.particles.rotation.set(0, 0, Math.PI);
     this.particles.particles.scale.setScalar(0.1);
-    const atlas = document.createElement('canvas');
-    const tileSize = 64;
-    atlas.width = tileSize * 3;
-    atlas.height = tileSize;
-    const atlasCtx = atlas.getContext('2d');
-    if (atlasCtx) {
-      atlasCtx.clearRect(0, 0, atlas.width, atlas.height);
-      const specs: Array<{ size: number; color: string }> = [
-        { size: 14, color: '#fef1d0' },
-        { size: 22, color: '#0042af' },
-        { size: 32, color: '#fef1d0' },
-      ];
-      specs.forEach(({ size, color }, idx) => {
-        const cx = idx * tileSize + (tileSize - size) / 2;
-        const cy = (tileSize - size) / 2;
-        atlasCtx.fillStyle = color;
-        atlasCtx.fillRect(cx, cy, size, size);
-      });
-    }
-    this.particles.useCanvasAtlas(atlas, 3, 1);
+    void this.particles.useTextures(['/textures/z.png']);
 
     const bookGltf = this.app.resources.items.Book;
     this.book = bookGltf.scene;
-    this.replaceBookTextures(this.book);
     this.group.add(this.book);
 
     this.mixer = new THREE.AnimationMixer(this.book);
@@ -139,115 +119,6 @@ export class BookScene {
       });
     }
     this.group.visible = false;
-  }
-
-  private replaceBookTextures(book: THREE.Object3D): void {
-    const meshNames: string[] = [];
-    const materialNames: string[] = [];
-    const replacedMaterials = new Set<THREE.Material>();
-
-    book.traverse((child) => {
-      if (child instanceof THREE.Mesh) {
-        meshNames.push(child.name || '(unnamed mesh)');
-        const mats = Array.isArray(child.material) ? child.material : [child.material];
-        mats.forEach((mat) => {
-          if (!mat || replacedMaterials.has(mat)) return;
-          materialNames.push(mat.name || '(unnamed material)');
-          const stdMat = mat as THREE.MeshStandardMaterial;
-          if (!stdMat.map) return;
-
-          const oldMap = stdMat.map;
-          const img = oldMap.image as { width?: number; height?: number } | undefined;
-          const w = img?.width && img.width > 0 ? img.width : 1024;
-          const h = img?.height && img.height > 0 ? img.height : 1024;
-
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          const tex = new THREE.CanvasTexture(canvas);
-          tex.flipY = oldMap.flipY;
-          tex.colorSpace = THREE.SRGBColorSpace;
-
-          const draw = () => {
-            if (!ctx) return;
-            ctx.fillStyle = '#fef1d0';
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = 'rgba(0, 66, 175, 0.28)';
-            ctx.lineWidth = Math.max(1, w * 0.002);
-            ctx.beginPath();
-            ctx.moveTo(w * 0.5, h * 0.06);
-            ctx.lineTo(w * 0.5, h * 0.94);
-            ctx.stroke();
-
-            // Left page: "Research notes" + 6 ruled lines
-            const leftX = w * 0.07;
-            const leftW = w * 0.36;
-            ctx.fillStyle = '#0042af';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            ctx.font = `400 ${Math.round(w * 0.038)}px Editorial, Georgia, serif`;
-            ctx.fillText('Research notes', leftX, h * 0.14);
-
-            const lineStartY = h * 0.26;
-            const lineGap = h * 0.09;
-            for (let i = 0; i < 6; i++) {
-              const ly = lineStartY + i * lineGap;
-              ctx.beginPath();
-              ctx.moveTo(leftX, ly);
-              ctx.lineTo(leftX + leftW, ly);
-              ctx.stroke();
-            }
-
-            // Right page: papers note in Editorial font, wrapped (flipped 180deg for GLTF UV)
-            ctx.save();
-            ctx.translate(w * 0.75, h * 0.5);
-            ctx.rotate(Math.PI);
-            ctx.translate(-w * 0.75, -h * 0.5);
-
-            const rightX = w * 0.57;
-            const rightW = w * 0.36;
-            const fontSize = Math.round(w * 0.032);
-            ctx.font = `400 ${fontSize}px Editorial, Georgia, serif`;
-            const text =
-              'A few papers are under review. One is accepted at Elsevier and not yet published.';
-            const words = text.split(' ');
-            const lines: string[] = [];
-            let current = '';
-            for (const word of words) {
-              const candidate = current ? `${current} ${word}` : word;
-              if (ctx.measureText(candidate).width > rightW && current) {
-                lines.push(current);
-                current = word;
-              } else {
-                current = candidate;
-              }
-            }
-            if (current) lines.push(current);
-
-            const lineH = fontSize * 1.45;
-            lines.forEach((line, idx) => {
-              ctx.fillText(line, rightX, h * 0.22 + idx * lineH);
-            });
-            ctx.restore();
-
-            tex.needsUpdate = true;
-          };
-
-          draw();
-          if (typeof document !== 'undefined' && document.fonts?.ready) {
-            void document.fonts.ready.then(draw);
-          }
-
-          stdMat.map = tex;
-          stdMat.needsUpdate = true;
-          replacedMaterials.add(mat);
-        });
-      }
-    });
-
-    console.info('[BookScene] meshes:', meshNames, 'materials:', materialNames);
   }
 
   update(deltaMs: number): void {
