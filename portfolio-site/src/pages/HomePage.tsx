@@ -1,65 +1,88 @@
-import { useEffect } from 'react';
-import CollegeBento from '../components/home/CollegeBento';
-import HeroFan from '../components/home/HeroFan';
-import NowBand from '../components/home/NowBand';
-import ProjectReel from '../components/home/ProjectReel';
-import SayHello from '../components/home/SayHello';
-import StoryPinned from '../components/home/StoryPinned';
-import ToolsStrip from '../components/home/ToolsStrip';
-import { PORTFOLIO_DATA } from '../data/portfolio';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { MenuHomeAccent } from '../components/menu/MenuHomeAccent';
+import { MenuPill } from '../components/menu/MenuPill';
+import {
+  HomeOpening,
+  isReducedMotion,
+  markOpeningSeen,
+  shouldRunOpening,
+} from '../components/opening/HomeOpening';
 
-const WORK_SLUGS = [
-  'constellation-lab',
-  'costellar',
-  'rulecanvas',
-  'super-harness',
-  'meridian-folio',
-] as const;
-
-export default function HomePage() {
-  const { identity, showcaseIntro, showcaseProjects } = PORTFOLIO_DATA;
-
-  const workProjects = WORK_SLUGS.map((slug) =>
-    showcaseProjects.find((project) => project.slug === slug),
-  ).filter((project): project is NonNullable<typeof project> => Boolean(project));
+export function HomePage() {
+  const [openingActive, setOpeningActive] = useState<boolean>(() =>
+    shouldRunOpening(),
+  );
+  const h1Ref = useRef<HTMLHeadingElement | null>(null);
+  const p1Ref = useRef<HTMLParagraphElement | null>(null);
+  const p2Ref = useRef<HTMLParagraphElement | null>(null);
 
   useEffect(() => {
-    document.title = `${identity.fullName} — ${identity.roleHeadline}`;
-  }, [identity.fullName, identity.roleHeadline]);
+    if (isReducedMotion()) {
+      markOpeningSeen();
+      setOpeningActive(false);
+    }
+  }, []);
+
+  const handleOpeningDone = useCallback(() => {
+    setOpeningActive(false);
+  }, []);
 
   return (
-    <main className="amogha-home">
-      <HeroFan />
-      <ToolsStrip />
+    <div className="home-root min-h-svh bg-[#000000] pt-[max(42vh,96px)] pb-128 text-[#F0EDE8]">
+      {openingActive && (
+        <HomeOpening
+          h1Ref={h1Ref}
+          p1Ref={p1Ref}
+          p2Ref={p2Ref}
+          onDone={handleOpeningDone}
+        />
+      )}
 
-      <section
-        id="work"
-        aria-labelledby="heading-work"
-        className="amogha-section scroll-mt-52"
-      >
-        <div className="amogha-frame-light">
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [01]
-              </span>
-              <h2 id="heading-work" className="intro-heading">
-                Selected projects
-              </h2>
-              <p className="intro-caption">{showcaseIntro.summary}</p>
-            </div>
-          </div>
+      <main className="mx-auto w-[480px] max-w-[calc(100%-48px)] text-left">
+        <h1
+          ref={h1Ref}
+          className="m-0 font-normal italic text-[#F0EDE8]"
+          style={{
+            fontFamily: "'Instrument Serif', Georgia, serif",
+            fontSize: '24px',
+            lineHeight: '29px',
+            ...(openingActive ? { opacity: 0 } : {}),
+          }}
+        >
+          Om M Doddamani
+        </h1>
+        <p
+          ref={p1Ref}
+          className="mt-32 mb-0 font-normal text-[#F0EDE8]"
+          style={{
+            fontFamily: 'var(--font-serif)',
+            fontSize: '18px',
+            lineHeight: '29px',
+            ...(openingActive
+              ? { opacity: 0, transform: 'translateY(8px)' }
+              : {}),
+          }}
+        >
+          I like beginning with the friction people have learned to work around. Often, the useful question is what keeps producing it and what a better system could make possible. I care about the moment a rough idea becomes something people can try, question, and improve. That shift asks for technical choices and product choices to stay close to each other.
+        </p>
+        <p
+          ref={p2Ref}
+          className="mt-32 mb-0 font-normal text-[#F0EDE8]"
+          style={{
+            fontFamily: 'var(--font-serif)',
+            fontSize: '18px',
+            lineHeight: '29px',
+            ...(openingActive
+              ? { opacity: 0, transform: 'translateY(8px)' }
+              : {}),
+          }}
+        >
+          Making rarely follows a clean line, so I try to treat wrong turns as information. Experiments help me see where an assumption breaks and what deserves another pass. I learn by building, noticing what fails, and adjusting the shape of the solution. I want my work to show that judgment in the systems I make and the details I choose.
+        </p>
+      </main>
 
-          <div className="amogha-work-body">
-            <ProjectReel projects={workProjects} />
-          </div>
-        </div>
-      </section>
-
-      <NowBand />
-      <StoryPinned />
-      <CollegeBento />
-      <SayHello />
-    </main>
+      <MenuHomeAccent targetId="menu-pill" className="mt-32" />
+      <MenuPill id="menu-pill" withBackdrop className="mt-160" />
+    </div>
   );
 }

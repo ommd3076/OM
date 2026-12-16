@@ -1,0 +1,36 @@
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    overflow-x: clip;
+    background: var(--v-bg);
+    color: var(--v-ink);
+  }
+  body {
+    margin: 0;
+    font-family: var(--v-font-body);
+    font-size: var(--v-size-body);
+    line-height: var(--v-lh-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: var(--v-link-rule);
+    text-underline-offset: 4px;
+    transition: color var(--v-dur) var(--v-ease);
+  }
+  a:hover { color: var(--v-accent); }
+  a, button { min-height: 44px; }
+  :focus-visible {
+    outline: var(--v-focus-width) solid var(--v-focus);
+    outline-offset: var(--v-focus-offset);
+    transition: none;
+  }
+  img, svg { display: block; max-width: 100%; }
+  ::selection { background: var(--v-accent); color: var(--v-bg); }
+  @media print {
+    html[data-variation] { --v-bg: #ffffff; --v-ink: #000000; --v-ink-2: #3d3d3d; --v-rule: #000000; }
+  }
+}

@@ -1,494 +1,311 @@
-:root {
-  /* Palette */
-  --cream: #FEF1D0;
-  --ultramarine: #1C1C8C;
-  --cobalt: #2348D8;
-  --orange: #F5A623;
-  --ink: #0E0E2C;
-
-  /* Fonts */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-text: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-label: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
-
-  /* Layout & Spacing */
-  --container-max-width: 1240px;
-  --side-padding: 24px;
-  --section-padding-y: 96px;
-
-  /* Type Scale */
-  --hero-name-size: clamp(52px, 7.2vw, 124px);
-  --hero-name-line: 0.95;
-
-  --label-size: 11px;
-  --label-tracking: 0.12em;
-
-  --body-size: 18px;
-  --body-line: 28px;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --side-padding: 48px;
-    --section-padding-y: 160px;
+@layer base {
+  @font-face {
+    font-family: "GeistSans Fallback";
+    src: local("Arial");
+    ascent-override: 94.56%;
+    descent-override: 27.76%;
+    line-gap-override: 0%;
+    size-adjust: 106.28%;
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer tokens {
+  html[data-variation="main"] {
+    color-scheme: dark;
+    --v-bg: #000; --v-surface: #0a0a0c; --v-ink: #f0ede8; --v-ink-2: #a9a6a2;
+    --v-rule: rgb(240 237 232 / .13); --v-accent: #f0ede8; --v-on-accent: #000;
+    --v-input-border: #8c8a86; --v-focus: #f0ede8; --v-alert: #f0ede8;
+    --v-font-display: "Instrument Serif", Georgia, serif;
+    --v-font-body: "Newsreader", Georgia, serif;
+    --v-font-label: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --v-size-display: clamp(64px, 7.3vw, 112px); --v-lh-display: 1.05;
+    --v-size-body: clamp(17px, 16.49px + .131vw, 19px); --v-lh-body: 1.6;
+    --v-size-label: 13px; --v-lh-label: 1.3; --v-size-caption: 14px;
+    --v-size-sentence: 19px; --v-lh-sentence: 28px; --v-size-portal: 48px;
+    --v-track-display: -.01em; --v-measure: 60ch; --v-gutter: 24px;
+    --v-pad: clamp(20px, 2.5vw, 48px); --v-container: 1288px; --v-columns: 12;
+    --v-section: 128px; --v-radius: 16px; --v-pill: 999px;
+    --v-ease: cubic-bezier(.22, 1, .36, 1); --v-ease-out: cubic-bezier(.23, 1, .32, 1);
+    --v-ease-io: cubic-bezier(.77, 0, .175, 1); --v-dur: 600ms;
+    --v-focus-width: 2px; --v-focus-offset: 3px; --v-link-rule: 1px;
+    --pill-w: 190px; --pill-h: 254px; --pill-gap: 34px;
+    --mn-fill: rgb(187 194 204 / .055); --mn-glow-fill: #03000a;
+  }
 }
 
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: var(--font-text);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  overflow-x: clip;
+@layer tokens {
+  html[data-variation="main"] {
+    /* Seam & Dive Scroll Rhythm */
+    --seam: 360px;
+    --dive-distance: 200svh;
+    --dive-hold: calc(var(--dive-distance) * 0.6);
+    --repo-distance: 60svh;
+
+    /* Sugar-High Syntax Highlighting Tokens */
+    --sh-class: #61afef;
+    --sh-comment: #56b6c2;
+    --sh-entity: #e5c07b;
+    --sh-identifier: #abb2bf;
+    --sh-jsxliterals: #c678dd;
+    --sh-keyword: #e06c75;
+    --sh-number: #61afef;
+    --sh-property: #98c379;
+    --sh-sign: #e06c75;
+    --sh-string: #98c379;
+  }
+
+  @media (min-width: 64rem) {
+    html[data-variation="main"] {
+      --seam: 520px;
+    }
+  }
 }
 
-body {
-  margin: 0;
-  background-color: var(--cream);
-  color: var(--ink);
-  font-family: var(--font-text);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  overflow-x: clip;
-}
+@layer variation {
+  html[data-variation="main"] {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-family: var(--font-sans);
+      background-color: var(--color-off-white);
+      color: var(--color-black);
+      scroll-behavior: smooth;
+    }
 
-a {
-  color: inherit;
-}
+    @media (pointer: fine) {
+      html[data-variation="main"] {
+        overscroll-behavior: none;
+      }
+    }
 
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--ultramarine);
-  outline-offset: 3px;
-}
+    html[data-variation="main"] body {
+      font-family: var(--font-sans);
+      background-color: var(--color-off-white);
+      color: var(--color-black);
+      overflow-x: clip;
+      margin: 0;
+    }
 
-::selection {
-  background-color: var(--ultramarine);
-  color: var(--cream);
-}
+    html[data-variation="main"] h1,
+  html[data-variation="main"] h2,
+  html[data-variation="main"] h3 {
+      text-wrap: balance;
+    }
 
-/* Shared layout primitives */
-.page-container {
-  width: 100%;
-  max-width: var(--container-max-width);
-  margin-inline: auto;
-  padding-inline: var(--side-padding);
-}
+    html[data-variation="main"] p {
+      text-wrap: pretty;
+    }
 
-.section-block {
-  padding-block: var(--section-padding-y);
-  border-bottom: 1px solid rgba(28, 28, 140, 0.14);
-}
+    html[data-variation="main"] :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
 
-.section-block:last-of-type {
-  border-bottom: none;
-}
+    html[data-variation="main"] ::selection {
+      background-color: #d4d4d4;
+      color: #0000a8;
+    }
 
-.label-caps {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  color: var(--ultramarine);
-}
+    html[data-variation="main"] [id] {
+      scroll-margin-top: calc(var(--spacing) * 96);
+    }
 
-.section-marker {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9999px;
-  border: 1px solid var(--ultramarine);
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  color: var(--ultramarine);
-  margin-bottom: 24px;
-}
+  /* Signature Motif 1: Checkerboard Bezel */
+  html[data-variation="main"] .checkerboard-bezel {
+    background-color: var(--color-black-deep);
+    background-image: repeating-conic-gradient(
+      rgba(255, 255, 255, 0.22) 0% 25%,
+      transparent 0% 50%
+    );
+    background-size: 4px 4px;
+  }
 
-.hero-name {
-  font-family: var(--font-display);
-  font-size: var(--hero-name-size);
-  line-height: var(--hero-name-line);
-  font-weight: 400;
-  color: var(--ultramarine);
-  margin: 0 0 24px;
-  overflow-wrap: normal;
-  word-break: keep-all;
-  hyphens: none;
-}
+  /* Signature Motif 2: Ticket Notches & Dashed Perforation */
+  html[data-variation="main"] .ticket-notches {
+    --notch: 12px;
+    --notch-stops: transparent calc(var(--notch) - 0.5px), black var(--notch);
+    -webkit-mask-image:
+      radial-gradient(circle at var(--notch-a, 0 58%), var(--notch-stops)),
+      radial-gradient(circle at var(--notch-b, 100% 58%), var(--notch-stops));
+    mask-image:
+      radial-gradient(circle at var(--notch-a, 0 58%), var(--notch-stops)),
+      radial-gradient(circle at var(--notch-b, 100% 58%), var(--notch-stops));
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
 
-.hero-name-line {
-  display: block;
-  white-space: nowrap;
-}
+  @media (min-width: 64rem) {
+    html[data-variation="main"] .ticket-notches {
+      --notch: 14px;
+    }
+  }
 
-.section-heading {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 4.5vw, 64px);
-  line-height: 1.05;
-  font-weight: 400;
-  color: var(--ultramarine);
-  margin: 0 0 20px;
-}
+  @media (min-width: 80rem) {
+    html[data-variation="main"] .ticket-notches {
+      --notch-a: 58.3333% 0;
+      --notch-b: 58.3333% 100%;
+    }
+  }
 
-.sub-heading {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.15;
-  font-weight: 400;
-  color: var(--ultramarine);
-  margin: 0 0 12px;
-}
+  html[data-variation="main"] .ticket-perforation {
+    height: 1px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 5px,
+      transparent 5px 10px
+    );
+  }
 
-.body-copy {
-  font-family: var(--font-text);
-  font-size: var(--body-size);
-  line-height: var(--body-line);
-  color: var(--ink);
-  margin: 0 0 16px;
-  max-width: 68ch;
-}
+  @media (min-width: 80rem) {
+    html[data-variation="main"] .ticket-perforation {
+      width: 1px;
+      height: auto;
+      align-self: stretch;
+      background: repeating-linear-gradient(
+        180deg,
+        currentColor 0 5px,
+        transparent 5px 10px
+      );
+    }
+  }
 
-/* Fixed dot progress rail (lower left, 6px dot -> 6x18px pill when active) */
-.dot-rail {
-  position: fixed;
-  left: 14px;
-  bottom: 24px;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 8px 6px;
-}
+  /* Signature Motif 3: Odometer Slot-Machine Glyph Hover & Split Connector */
+  html[data-variation="main"] [data-odometer] {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: pre;
+  }
 
-.dot-rail-link {
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--ultramarine);
-  opacity: 0.4;
-  transform: scaleY(1);
-  transform-origin: center;
-  transition:
-    transform 240ms ease,
-    opacity 240ms ease;
-  text-decoration: none;
-}
+  html[data-variation="main"] [data-odometer-column] {
+    display: inline-flex;
+    flex-direction: column;
+    height: 1em;
+    line-height: 1em;
+    overflow: hidden;
+    vertical-align: top;
+  }
 
-.dot-rail-link[aria-current='true'] {
-  opacity: 1;
-  transform: scaleY(3);
-}
+  html[data-variation="main"] [data-odometer-glyph] {
+    display: block;
+    height: 1em;
+    line-height: 1em;
+    transform: translateY(calc(var(--odometer-progress, 0) * -5em));
+    transition-property: transform;
+    transition-duration: 520ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(var(--odometer-progress, 0) * var(--odometer-delay, 0ms));
+    will-change: transform;
+  }
 
-@media (max-width: 899px) {
-  .dot-rail {
+  @media (hover: hover) {
+    html[data-variation="main"] :is(a, button, [data-odometer-trigger]):hover [data-odometer] {
+      --odometer-progress: 1;
+    }
+  }
+
+  html[data-variation="main"] [data-connector] {
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-in-out);
+  }
+
+  html[data-variation="main"] [data-connector-notch="top"] {
+    clip-path: path("M0 0H1C1 1.1046 1.8954 2 3 2C4.1046 2 5 1.1046 5 0H6V4H0Z");
+  }
+
+  html[data-variation="main"] [data-connector-notch="bottom"] {
+    clip-path: path("M0 4H1C1 2.8954 1.8954 2 3 2C4.1046 2 5 2.8954 5 4H6V0H0Z");
+  }
+
+  /* Signature Motif 4: Seam Room, Dive Choreography & Tabular Numerals */
+  html[data-variation="main"] .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[data-variation="main"] .scrollbar-invisible {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html[data-variation="main"] .scrollbar-invisible::-webkit-scrollbar {
     display: none;
   }
-}
 
-.stack-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  padding: 0;
-  margin: 8px 0 0;
-}
-
-.stack-pill {
-  font-family: var(--font-label);
-  font-size: var(--label-size);
-  letter-spacing: var(--label-tracking);
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  border: 1px solid rgba(28, 28, 140, 0.3);
-  color: var(--ultramarine);
-}
-
-.principles-list {
-  list-style: none;
-  padding: 0;
-  margin: 40px 0 0;
-  display: grid;
-  gap: 16px;
-}
-
-.principle-item {
-  min-width: 0;
-  padding: 20px 24px;
-  border: 1px solid rgba(28, 28, 140, 0.2);
-  border-radius: 9999px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-@media (max-width: 767px) {
-  .principle-item {
-    border-radius: 20px;
-  }
-}
-
-/* Notes Bento Grid (R5) */
-.bento-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-@media (min-width: 768px) {
-  .bento-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-}
-
-.bento-card {
-  border-radius: 24px;
-  padding: 28px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  transition: border-color 200ms ease;
-}
-
-.bento-card--ultramarine {
-  background-color: var(--ultramarine);
-  color: var(--cream);
-  border: 1px solid transparent;
-}
-
-.bento-card--ultramarine:hover {
-  border-color: var(--orange);
-}
-
-.bento-card--ultramarine .body-copy,
-.bento-card--ultramarine .bento-heading {
-  color: var(--cream);
-}
-
-.bento-card--cream {
-  background-color: var(--cream);
-  color: var(--ink);
-  border: 1px solid rgba(28, 28, 140, 0.15);
-}
-
-.bento-card--cream:hover {
-  border-color: rgba(28, 28, 140, 0.45);
-}
-
-.bento-heading {
-  font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 1.1;
-  font-weight: 400;
-  color: var(--ultramarine);
-  margin: 0;
-}
-
-.bento-card--portrait {
-  height: 320px;
-}
-
-@media (min-width: 768px) {
-  .bento-card--portrait {
-    grid-column: span 4;
-    height: auto;
-    min-height: 320px;
+  html[data-variation="main"] .seam-room::before,
+  html[data-variation="main"] .seam-room::after {
+    content: "";
+    display: block;
+    height: calc(var(--seam) * 0.5);
+    pointer-events: none;
   }
 
-  .bento-card--education {
-    grid-column: span 4;
+  @media (min-width: 64rem) {
+    @media (prefers-reduced-motion: no-preference) {
+      html[data-variation="main"]:not([data-motion="reduce"]) .dive-track:has(+ [data-dive-arrival]) {
+        height: calc(100svh + var(--dive-distance));
+        margin-bottom: calc(-100svh - var(--dive-hold));
+      }
+
+      html[data-variation="main"]:not([data-motion="reduce"]) .dive-track + [data-dive-arrival] {
+        scroll-margin-top: calc(-1 * var(--dive-hold));
+      }
+
+      html[data-variation="main"]:not([data-motion="reduce"]) .dive-track + [data-dive-arrival] > * {
+        position: sticky;
+        top: 0;
+      }
+
+      html[data-variation="main"]:not([data-motion="reduce"]) .dive-track + [data-dive-arrival]::after {
+        content: "";
+        height: calc(var(--dive-hold) + 140svh);
+        display: block;
+      }
+    }
   }
 
-  .bento-card--papers {
-    grid-column: span 4;
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    html[data-variation="main"] {
+      scroll-behavior: auto;
+    }
+
+    html[data-variation="main"] {
+      --dive-distance: auto;
+      --dive-hold: auto;
+      --repo-distance: auto;
+    }
+
+    html[data-variation="main"] [class*="animate-"] {
+      animation: none !important;
+    }
+
+    html[data-variation="main"] [data-odometer] {
+      --odometer-progress: 0;
+    }
+
+    html[data-variation="main"] [data-odometer-glyph] {
+      transition: none !important;
+      transform: none !important;
+    }
   }
 
-  .bento-card--contact {
-    grid-column: span 12;
-  }
-}
-
-.portrait-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  border-radius: 18px;
-}
-
-/* Footer Helix layout (R9) */
-.footer-links-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  margin-top: 24px;
-}
-
-@media (min-width: 768px) {
-  .footer-links-row {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-  }
-}
-
-.footer-helix-wrap {
-  width: 220px;
-  height: 180px;
-  flex-shrink: 0;
-}
-
-.footer-helix-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dot-rail-link,
-  .bento-card {
-    transition: none;
-  }
-}
-
-.link-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  list-style: none;
-  padding: 0;
-  margin: 24px 0;
-}
-
-.inline-link {
-  color: var(--ultramarine);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  overflow-wrap: anywhere;
-}
-
-/* Hero layout with OrbitalType canvas */
-.hero-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.hero-copy {
-  min-width: 0;
-}
-
-.hero-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-}
-
-.hero-orbital-canvas {
-  display: block;
-  width: 340px;
-  height: 340px;
-  max-width: 100%;
-}
-
-@media (min-width: 900px) {
-  .hero-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 560px;
-    align-items: center;
-    gap: 32px;
+  html[data-variation="main"][data-motion="reduce"] {
+    scroll-behavior: auto;
+    --dive-distance: auto;
+    --dive-hold: auto;
+    --repo-distance: auto;
   }
 
-  .hero-orbital-canvas {
-    width: 560px;
-    height: 560px;
+  html[data-variation="main"][data-motion="reduce"] [class*="animate-"] {
+    animation: none !important;
   }
-}
 
-/* About section: arc horizon band + two-column grid with SpiralClock */
-.about-section {
-  padding-top: 0;
-}
-
-.about-arc-band {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  background-color: var(--ultramarine);
-  color: var(--cream);
-  padding-top: calc(9vh + 64px);
-  padding-bottom: 72px;
-  clip-path: ellipse(70% 100% at 50% 100%);
-}
-
-.about-arc-band .section-marker {
-  border-color: var(--cream);
-  color: var(--cream);
-}
-
-.about-arc-band .label-caps,
-.about-arc-band .section-heading,
-.about-arc-band .body-copy {
-  color: var(--cream);
-}
-
-.about-content-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  margin-top: 64px;
-  align-items: start;
-}
-
-@media (min-width: 768px) {
-  .about-content-grid {
-    grid-template-columns: minmax(0, 1fr) 440px;
-    gap: 48px;
+  html[data-variation="main"][data-motion="reduce"] [data-odometer] {
+    --odometer-progress: 0;
   }
-}
 
-.spiral-clock-panel {
-  width: 100%;
-  aspect-ratio: 440 / 560;
-  border-radius: 28px;
-  overflow: hidden;
-  background-color: var(--cobalt);
-}
-
-@media (min-width: 768px) {
-  .spiral-clock-panel {
-    width: 440px;
-    height: 560px;
-    aspect-ratio: auto;
-  }
-}
-
-.spiral-clock-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@media (min-width: 1200px) {
-  .hero-layout {
-    gap: 48px;
+  html[data-variation="main"][data-motion="reduce"] [data-odometer-glyph] {
+    transition: none !important;
+    transform: none !important;
   }
 }

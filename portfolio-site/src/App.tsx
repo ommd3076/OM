@@ -1,42 +1,44 @@
 import { useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import SiteFooter from './components/shell/SiteFooter';
-import SiteHeader from './components/shell/SiteHeader';
-import { startLenis, stopLenis } from './lib/lenis';
-import HomePage from './pages/HomePage';
-import NotFound from './pages/NotFound';
-import ProjectDetail from './pages/ProjectDetail';
-import './styles/amogha.css';
+import { Route, Routes, useParams } from 'react-router-dom';
+import site from './variations/main';
+import type { PageKey } from './variations/types';
 
-function AboutRedirect() {
+const ROUTES: readonly (readonly [string, PageKey])[] = [
+  ['/', 'home'], ['/menu', 'menu'], ['/work', 'work'], ['/projects', 'projects'],
+  ['/projects/:slug', 'project'], ['/about', 'about'], ['/roadmap', 'roadmap'], ['*', 'notFound'],
+];
+
+/** One page of the site, with its title and description. */
+function Page({ page }: { readonly page: PageKey }) {
+  const slug = useParams().slug ?? null;
+  const title = site.titleFor(page, page === 'project' ? slug : null);
+  const description = site.copy.routes[page].description;
   useEffect(() => {
-    window.location.replace('/about/');
-  }, []);
-  return null;
+    document.title = title;
+  }, [title]);
+  useEffect(() => {
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.name = 'description';
+      document.head.append(meta);
+    }
+    meta.content = description;
+  }, [description]);
+  const View = site.pages[page];
+  return (
+    <site.Shell>
+      <View />
+    </site.Shell>
+  );
 }
 
 export default function App() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    const lenis = startLenis();
-    return () => {
-      stopLenis(lenis);
-    };
-  }, []);
-
-  const showSiteFooter = pathname !== '/about';
-
   return (
-    <div className="amogha">
-      <SiteHeader />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutRedirect />} />
-        <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      {showSiteFooter ? <SiteFooter /> : null}
-    </div>
+    <Routes>
+      {ROUTES.map(([path, page]) => (
+        <Route key={path} path={path} element={<Page page={page} />} />
+      ))}
+    </Routes>
   );
 }

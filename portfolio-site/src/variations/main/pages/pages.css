@@ -1,0 +1,291 @@
+@layer components {
+  .home-landing .pages-head,
+  .home-landing .pages-about-hero,
+  .home-landing .pages-narrative,
+  .home-landing .pages-tools,
+  .home-landing .pages-detail-sec {
+    padding: 72px 20px;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-head,
+    .home-landing .pages-about-hero,
+    .home-landing .pages-narrative,
+    .home-landing .pages-tools,
+    .home-landing .pages-detail-sec {
+      padding: 120px 50px;
+    }
+  }
+
+  .home-landing .pages-eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    margin-bottom: 20px;
+  }
+
+  .home-landing .pages-h1 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--ink-primary);
+    overflow-wrap: break-word;
+    margin: 0;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-h1 {
+      font-size: clamp(72px, 12.2vw, 112px);
+      line-height: 1.05;
+    }
+  }
+
+  .home-landing .pages-lead {
+    margin-top: 24px;
+    max-width: 65ch;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 26px;
+    color: var(--ink-secondary);
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-lead {
+      font-size: 19px;
+      line-height: 27.55px;
+    }
+  }
+
+  .home-landing .pages-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .home-landing .pages-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    border: 0;
+    background: #F4F4F5;
+    color: #111113;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .home-landing .pages-pill[aria-pressed="true"],
+  .home-landing a.pages-pill {
+    background: #0066FF;
+    color: #FFFFFF;
+  }
+
+  .home-landing .pages-pill:focus-visible {
+    outline: 2px solid #0066FF;
+    outline-offset: 3px;
+  }
+
+  .home-landing .pages-featured {
+    margin: 0 20px 72px;
+    padding: 32px;
+    border-radius: 28px;
+    background: #F4F4F5;
+    display: grid;
+    gap: 24px;
+    align-items: center;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-featured {
+      margin: 0 50px 120px;
+      padding: 48px;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+    }
+  }
+
+  .home-landing .pages-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .home-landing .pages-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: 24px;
+    background: #F4F4F5;
+    color: var(--ink-primary);
+    text-decoration: none;
+    transition: transform 260ms var(--ease-expo);
+  }
+
+  .home-landing .pages-card:hover {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-landing .pages-card {
+      transition: none;
+    }
+
+    .home-landing .pages-card:hover {
+      transform: none;
+    }
+  }
+
+  .home-landing .pages-card-plate,
+  .home-landing .pages-plate {
+    width: 100%;
+    aspect-ratio: 300 / 360;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #FFFFFF;
+  }
+
+  .home-landing .pages-card-plate svg,
+  .home-landing .pages-plate svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .home-landing .pages-card-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.25;
+    color: var(--ink-primary);
+  }
+
+  .home-landing .pages-card-sub {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--ink-secondary);
+  }
+
+  .home-landing .pages-card-meta {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-secondary);
+  }
+
+  .home-landing .pages-dark {
+    border-radius: 28px;
+    background: #111113;
+    color: var(--ink-dark-primary);
+    padding: 72px 20px;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-dark {
+      padding: 120px 50px;
+    }
+  }
+
+  .home-landing .pages-dark-card {
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .home-landing .pages-about-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  @media (min-width: 700px) {
+    .home-landing .pages-about-card {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .home-landing .pages-narrative > div + div {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid #EAEAEA;
+  }
+
+  .home-landing .pages-narrative p,
+  .home-landing .pages-detail-sec p {
+    max-width: 65ch;
+    margin-top: 16px;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--ink-primary);
+  }
+
+  .home-landing .pages-detail-sec ul {
+    max-width: 65ch;
+    margin-top: 16px;
+    padding-left: 20px;
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-landing .pages-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 20px;
+    color: #0066FF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Project plates on the white pages: dark screens, so the line drawings read (same as Home). */
+  .home-landing .pages-card-plate,
+  .home-landing .pages-plate {
+    background-color: #111111;
+    border-color: #1f1f1f;
+  }
+  .home-landing .pages-card-plate .art,
+  .home-landing .pages-plate .art {
+    stroke: #f0ede8;
+  }
+  .home-landing .pages-card-plate .art-dim,
+  .home-landing .pages-plate .art-dim {
+    stroke: rgb(240 237 232 / 0.46);
+  }
+  .home-landing .pages-card-plate .art-pass,
+  .home-landing .pages-plate .art-pass {
+    stroke: var(--blue);
+  }
+  .home-landing .pages-card-plate .art-fill,
+  .home-landing .pages-plate .art-fill {
+    fill: #f0ede8;
+  }
+}
