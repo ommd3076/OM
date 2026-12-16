@@ -64,3 +64,8 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 ## 2026-12-15: About story via Google AI Studio
 - Owner: the AGY version removed animations, used placeholder cards, changed too little; wants no top symbol, no dots, a man instead of the girl, something else instead of the lamp; wants an exhaustive prompt to paste into an AI Studio Remix of animated-storytelling.
 - Status: done. Prompt at docs/new-build/AI-STUDIO-PROMPT.md (Haiku draft, main-session review: original cans kept with new labels, phone sleep props hidden, EVA removed, only GitHub/LinkedIn/email links). Not tested in AI Studio.
+
+## 2026-12-16: "make it better, take full control, finish the whole job"
+- Status: About story v2 built, rounds R0 to R4c (commits ef30270 to the R4c commit). Direction in docs/new-build/DIRECTION-V2.md, progress in docs/new-build/STORY-PROGRESS.md.
+- Checked live at 1536x864 (every section) and 1536x690 (hero). 390: no sideways scroll, preloader centred; the 3D scenes could not be verified because the in-app browser ran at 2 frames/s while the app window was off screen (owner on another desktop). The original copy had a portrait-camera fault; R4b/R4c changed the camera for portrait.
+- Not done yet: phone check with the window visible; Home polish pass ("whole portfolio"), waiting on budget and the phone check.
