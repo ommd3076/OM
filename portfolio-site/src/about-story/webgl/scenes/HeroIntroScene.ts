@@ -405,8 +405,18 @@ export class HeroIntroScene {
       )
       .from(itemsToAppear, { ease: 'sine.out', opacity: 0 }, '<30%');
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const onEnterClick = () => {
       if (masterIntro.progress() === 0 && !masterIntro.isActive()) {
+        if (prefersReducedMotion) {
+          masterIntro.progress(1);
+          this.revealOnProgress(this.revealer, this.material);
+          if (preloader) preloader.style.display = 'none';
+          animalines.pause();
+          document.body.classList.remove('is-loading');
+          document.body.dataset.experienceState = 'entered';
+          return;
+        }
         document.body.dataset.experienceState = 'entering';
         masterIntro.play();
       }

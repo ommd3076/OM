@@ -23,7 +23,8 @@ export class SmoothScrollController {
     }
     window.scrollTo(0, 0);
 
-    if (window.innerWidth > 1024) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.innerWidth > 1024 && !prefersReducedMotion) {
       this.lenis = new Lenis({});
       this.lenis.on('scroll', ScrollTrigger.update);
       this.tickerCb = (time: number) => {

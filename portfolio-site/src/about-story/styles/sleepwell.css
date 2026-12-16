@@ -4253,11 +4253,14 @@ body {
 .ender__content__subt {
   position: relative;
   top: -18.2rem;
+  z-index: 10;
 }
 
 .ender__content__descr, .ender__content__descr2 {
   text-align: center;
   width: 78rem;
+  position: relative;
+  z-index: 10;
 }
 
 .ender__media {
@@ -6437,4 +6440,8 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible { outline: 
 .note__video__wrap .bunny-player__interface,
 .note__video__wrap .bunny-player__placeholder {
 	display: none;
+}
+
+html, body {
+	overflow-x: clip;
 }

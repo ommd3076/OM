@@ -63,17 +63,21 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
     if (child.name === 'Hair') hairMeshes.push(...collectMeshes(child));
   });
 
-  model.updateWorldMatrix(true, true);
-  const wBox = new THREE.Box3();
-  [...dressMeshes, ...legMeshes, ...hairMeshes].forEach((m) => wBox.expandByObject(m));
-  const womanHeight = Math.max(0.1, wBox.max.y - wBox.min.y);
-  const worldFeetY = wBox.min.y;
-  const worldHemY = wBox.min.y + womanHeight * 0.45;
-  const worldCx = (wBox.min.x + wBox.max.x) / 2;
-  const worldCz = (wBox.min.z + wBox.max.z) / 2;
-
-  const worldYToLocal = (mesh: THREE.Mesh, wy: number): number =>
-    mesh.worldToLocal(new THREE.Vector3(worldCx, wy, worldCz)).y;
+  // Compute local height purely in geometry space (independent of camera/viewport/world matrix)
+  let totalMinY = Infinity;
+  let totalMaxY = -Infinity;
+  [...dressMeshes, ...legMeshes, ...hairMeshes].forEach((m) => {
+    m.geometry.computeBoundingBox();
+    const b = m.geometry.boundingBox;
+    if (b) {
+      if (b.min.y < totalMinY) totalMinY = b.min.y;
+      if (b.max.y > totalMaxY) totalMaxY = b.max.y;
+    }
+  });
+  const womanHeight =
+    Number.isFinite(totalMinY) && Number.isFinite(totalMaxY)
+      ? Math.max(0.1, totalMaxY - totalMinY)
+      : 1.8;
 
   // 1. Dress -> Coat
   dressMeshes.forEach((mesh) => {
@@ -85,8 +89,7 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
     const dH = Math.max(0.001, dMaxY - dMinY);
     const dCx = (b.min.x + b.max.x) / 2;
     const dCz = (b.min.z + b.max.z) / 2;
-    const localFeetY = worldYToLocal(mesh, worldFeetY);
-    const hemY = Math.max(worldYToLocal(mesh, worldHemY), dMinY + dH * 0.45);
+    const hemY = dMinY + dH * 0.45;
 
     const pos = geo.getAttribute('position');
 
@@ -114,8 +117,8 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
         y = hemY + (y - hemY) * 0.08;
       }
 
-      // +6% overall height keeping feet at worldFeetY
-      y = localFeetY + (y - localFeetY) * 1.06;
+      // +6% overall height anchored at local bottom
+      y = dMinY + (y - dMinY) * 1.06;
       pos.setXYZ(i, x, y, z);
     }
 
@@ -145,8 +148,7 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
     const lMaxY = b.max.y;
     const lH = Math.max(0.001, lMaxY - lMinY);
     const lCx = (b.min.x + b.max.x) / 2;
-    const localFeetY = worldYToLocal(mesh, worldFeetY);
-    const desiredTopY = worldYToLocal(mesh, worldHemY + womanHeight * 0.04);
+    const desiredTopY = lMinY + lH * 1.15;
 
     const pos = geo.getAttribute('position');
     for (let i = 0; i < pos.count; i++) {
@@ -161,7 +163,7 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
         y = y + (desiredTopY - lMaxY) * u;
       }
 
-      y = localFeetY + (y - localFeetY) * 1.06;
+      y = lMinY + (y - lMinY) * 1.06;
       pos.setXYZ(i, x, y, z);
     }
 
@@ -184,13 +186,13 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
     const geo = mesh.geometry.clone();
     geo.computeBoundingBox();
     const b = geo.boundingBox!;
+    const hMinY = b.min.y;
     const hCx = (b.min.x + b.max.x) / 2;
     const hCz = (b.min.z + b.max.z) / 2;
     const rHead = Math.max(0.02, (b.max.x - b.min.x) * 0.45);
     const headCenter = new THREE.Vector3(hCx, b.max.y - rHead * 0.95, hCz);
     const maxR = rHead * 1.08;
     const earY = b.max.y - rHead * 1.25;
-    const localFeetY = worldYToLocal(mesh, worldFeetY);
 
     const pos = geo.getAttribute('position');
     const v = new THREE.Vector3();
@@ -205,7 +207,7 @@ export function deformWomanToMan(model: THREE.Object3D): { womanHeight: number }
         delta.multiplyScalar(maxR / dist);
         v.copy(headCenter).add(delta);
       }
-      v.y = localFeetY + (v.y - localFeetY) * 1.06;
+      v.y = hMinY + (v.y - hMinY) * 1.06;
       pos.setXYZ(i, v.x, v.y, v.z);
     }
 
