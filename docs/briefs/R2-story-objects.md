@@ -250,3 +250,11 @@ Do not save screenshots. Do not commit. Do not edit files outside the scope in t
 ## Main-session correction (overrides anything above)
 - Book pages DO show the four layer titles, exactly: "01 Problem and constraints", "02 Formal model", "03 The instrument", "04 Verifier and security". Left page: "Field notes" as title, then those four lines. Right page: "A few papers are under review. One is accepted at Elsevier and not yet published."
 - Node names were read from the GLB files by the main session and are exact (AxisWoman exists in IntroScene2; Base, Lampshade, TopDecor, BallDecor.* exist in SceneLamp). Log any light nodes before changing the light.
+
+## R1 leftovers to fix in this round (measured live at 1536x864)
+1. Preloader: the 000-100 counter sits on top of the "Enter Site" button text (reads "Enter S100"). Put the counter on its own line 24px below the wordmark, and fade it out (opacity 0, 0.4s) before the Enter button fades in. Check the OM M DODDAMANI wordmark is actually visible in the preloader (it was not visible in the live capture).
+2. Insight indicators (bottom-left, six round dots after the "Insights" label): make each a 4x4px square, same colours and states.
+3. `.subtitle__dot` everywhere (the small round dot before labels): make it a 4x4px square (border-radius 0).
+4. Any other border-radius:50% decorative dot in sleepwell.css that is a dot (not a ring, button or circle frame): square it.
+5. Stats section circle (".stats" / "section-reboot", the ring around "74/74") is filled with a dotted pattern image (textures/pattern.webp or similar). Replace that texture with a CanvasTexture/CSS background of cream #fef1d0 square pixels (3-5px squares, random sizes, same density and same blue background), keep every animation (scale-in, pattern scale 2 to 1).
+6. Search for any other image or texture that is a dot pattern (pattern.webp, group31.avif, texture4.webp, floor textures) and list in the report which are dotted; replace the dotted ones the same way.

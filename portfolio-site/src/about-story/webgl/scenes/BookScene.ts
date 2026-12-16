@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Particles } from '../Particles';
+import { buildPageTexture, samplePaperColor } from '../objects/BookPages';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,6 +39,7 @@ export class BookScene {
 
     const bookGltf = this.app.resources.items.Book;
     this.book = bookGltf.scene;
+    this.applyBookPageTextures(this.book);
     this.group.add(this.book);
 
     this.mixer = new THREE.AnimationMixer(this.book);
@@ -119,6 +121,46 @@ export class BookScene {
       });
     }
     this.group.visible = false;
+  }
+
+  private applyBookPageTextures(book: THREE.Object3D): void {
+    const meshLog: Array<{ mesh: string; mat: string; map: string }> = [];
+    let pageAssigned = 0;
+
+    book.traverse((child) => {
+      if (!(child instanceof THREE.Mesh)) return;
+      const mats = Array.isArray(child.material) ? child.material : [child.material];
+      const nextMats = mats.map((mat) => {
+        if (!mat) return mat;
+        const std = mat as THREE.MeshStandardMaterial;
+        meshLog.push({
+          mesh: child.name || '(unnamed)',
+          mat: mat.name || '(unnamed)',
+          map: std.map?.name || '(none)',
+        });
+
+        const lowerMesh = (child.name || '').toLowerCase();
+        const lowerMat = (mat.name || '').toLowerCase();
+        const isCover = lowerMesh.includes('cover') || lowerMat.includes('cover');
+        if (isCover || !std.map) return mat;
+
+        const isLeft =
+          lowerMesh.includes('left') ||
+          lowerMat.includes('left') ||
+          (!lowerMesh.includes('right') && !lowerMat.includes('right') && pageAssigned === 0);
+        const side: 'left' | 'right' = isLeft ? 'left' : 'right';
+        pageAssigned += 1;
+
+        const paperColor = samplePaperColor(std.map);
+        const cloned = std.clone();
+        cloned.map = buildPageTexture(side, paperColor, std.map.flipY, side === 'right');
+        cloned.needsUpdate = true;
+        return cloned;
+      });
+      child.material = Array.isArray(child.material) ? nextMats : nextMats[0];
+    });
+
+    console.info('[BookScene] page/cover inventory:', meshLog);
   }
 
   update(deltaMs: number): void {

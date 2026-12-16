@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
+import { buildTelescope } from '../objects/Telescope';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -114,6 +115,83 @@ export class LampScene {
     this.app.scene.add(this.groupWrap);
 
     const lampModel = this.app.resources.items.LampScene.scene;
+
+    let baseNode: THREE.Object3D | null = null;
+    let shadeNode: THREE.Object3D | null = null;
+    let wallNode: THREE.Object3D | null = null;
+    const tableBox = new THREE.Box3();
+    let hasTable = false;
+    let hasExistingLight = false;
+    const hideTargets: THREE.Object3D[] = [];
+
+    lampModel.traverse((child) => {
+      if ((child as THREE.Light).isLight) {
+        hasExistingLight = true;
+      }
+      if (child.name === 'Base') baseNode = child;
+      if (child.name === 'Lampshade') shadeNode = child;
+      if (child.name === 'Wall') wallNode = child;
+      if (child.name.startsWith('TableBase')) {
+        tableBox.expandByObject(child);
+        hasTable = true;
+      }
+      if (
+        child.name === 'Base' ||
+        child.name === 'Lampshade' ||
+        child.name === 'TopDecor' ||
+        child.name === 'LAMP axes' ||
+        child.name.startsWith('BallDecor')
+      ) {
+        hideTargets.push(child);
+      }
+    });
+
+    lampModel.updateWorldMatrix(true, true);
+    let lampHeight = 0.5;
+    if (shadeNode) {
+      const shadeBox = new THREE.Box3().setFromObject(shadeNode);
+      const h = shadeBox.max.y - shadeBox.min.y;
+      if (h > 0.05) lampHeight = h;
+    }
+
+    const baseWorldPos = new THREE.Vector3();
+    if (baseNode) {
+      (baseNode as THREE.Object3D).getWorldPosition(baseWorldPos);
+    } else if (hasTable) {
+      baseWorldPos.set(
+        (tableBox.min.x + tableBox.max.x) / 2,
+        tableBox.max.y,
+        (tableBox.min.z + tableBox.max.z) / 2,
+      );
+    }
+
+    hideTargets.forEach((node) => {
+      node.visible = false;
+      node.traverse((desc) => {
+        desc.visible = false;
+      });
+    });
+
+    const telescope = buildTelescope(lampHeight);
+    const localBase = lampModel.worldToLocal(baseWorldPos.clone());
+    telescope.position.set(localBase.x, localBase.y, localBase.z);
+    if (wallNode) {
+      const wallWorld = new THREE.Vector3();
+      (wallNode as THREE.Object3D).getWorldPosition(wallWorld);
+      const wallLocal = lampModel.worldToLocal(wallWorld);
+      const dx = wallLocal.x - localBase.x;
+      const dz = wallLocal.z - localBase.z;
+      telescope.rotation.y = Math.atan2(dx, dz);
+    }
+    lampModel.add(telescope);
+
+    if (!hasExistingLight) {
+      const moonlight = new THREE.DirectionalLight('#cfe0ff', 0.8);
+      moonlight.name = 'Moonlight';
+      moonlight.position.set(-2, 4, 1);
+      this.group.add(moonlight);
+    }
+
     const cloned = lampModel.clone();
     cloned.traverse((child) => {
       if (child instanceof THREE.Mesh) {

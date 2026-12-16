@@ -1,4 +1,10 @@
 import React from 'react';
+import { getSquarePixelPatternUrl } from '../utils/pixelPattern';
+
+const CYCLE_TEX_1 = getSquarePixelPatternUrl(41);
+const CYCLE_TEX_2 = getSquarePixelPatternUrl(42);
+const CYCLE_TEX_3 = getSquarePixelPatternUrl(43);
+const CYCLE_TEX_4 = getSquarePixelPatternUrl(44);
 
 export const BalanceAndCycle: React.FC = () => {
   return (
@@ -35,7 +41,7 @@ export const BalanceAndCycle: React.FC = () => {
 <path d="M684.292 342.539L731.057 389.304L777.821 342.539" stroke="var(--color)" strokeWidth="0.826685"/>
 <path d="M422.36 674.521L389.292 731.795L446.567 764.862" stroke="var(--color)" strokeWidth="0.826685"/>
 <path d="M93.821 436.069L47.0566 389.305L0.292272 436.069" stroke="var(--color)" strokeWidth="0.826685"/>
-</svg></div><div className="cycle__cycle__title cycle__cycle__title__h1"><div className="title_serif title_serif__cycle">The Build<br/>Cycle</div></div><ul role="list" className="cycle__thumbs w-list-unstyled"><li className="cycle__thumbs__imgs"><img src="/textures/floor_texture.webp" loading="lazy" alt="" className="cycle__thumbs__img" referrerPolicy="no-referrer" /></li><li className="cycle__thumbs__imgs"><img src="/textures/tunnel_texture.webp" loading="lazy" alt="" className="cycle__thumbs__img" referrerPolicy="no-referrer" /></li><li className="cycle__thumbs__imgs"><img src="/textures/floor_lamp_texture.webp" loading="lazy" alt="" className="cycle__thumbs__img" referrerPolicy="no-referrer" /></li><li className="cycle__thumbs__imgs"><img src="/textures/texture4.webp" loading="lazy" alt="" className="cycle__thumbs__img" referrerPolicy="no-referrer" /></li></ul></div></div><div className="cycle__bottom"><div data-anima="parag" className="cycle__bottom__left"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">03 THE INSTRUMENT:</div></div><p className="parag">8,921 stars in Three.js, an SVG node workbench, KaTeX with local narration.</p></div><div data-anima="parag" className="cycle__bottom__right"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">04 VERIFIER AND SECURITY:</div></div><p className="parag">An independent verifier, 74 of 74 automata tests, client-side AES-256-GCM.</p></div></div></div></section>
+</svg></div><div className="cycle__cycle__title cycle__cycle__title__h1"><div className="title_serif title_serif__cycle">The Build<br/>Cycle</div></div><ul role="list" className="cycle__thumbs w-list-unstyled"><li className="cycle__thumbs__imgs"><img src={CYCLE_TEX_1} loading="lazy" alt="" className="cycle__thumbs__img" /></li><li className="cycle__thumbs__imgs"><img src={CYCLE_TEX_2} loading="lazy" alt="" className="cycle__thumbs__img" /></li><li className="cycle__thumbs__imgs"><img src={CYCLE_TEX_3} loading="lazy" alt="" className="cycle__thumbs__img" /></li><li className="cycle__thumbs__imgs"><img src={CYCLE_TEX_4} loading="lazy" alt="" className="cycle__thumbs__img" /></li></ul></div></div><div className="cycle__bottom"><div data-anima="parag" className="cycle__bottom__left"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">03 THE INSTRUMENT:</div></div><p className="parag">8,921 stars in Three.js, an SVG node workbench, KaTeX with local narration.</p></div><div data-anima="parag" className="cycle__bottom__right"><div className="subtitle"><div className="subtitle__dot"></div><div className="subtitle__text">04 VERIFIER AND SECURITY:</div></div><p className="parag">An independent verifier, 74 of 74 automata tests, client-side AES-256-GCM.</p></div></div></div></section>
     </>
   );
 };

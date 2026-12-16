@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
 import { Particles } from '../Particles';
+import { replaceWomanWithMan } from '../objects/Man';
 import { shouldAutostartFromSearch } from '../../utils/sleepExperienceLogic';
 import type { Experience } from '../Experience';
 
@@ -116,6 +117,7 @@ export class HeroIntroScene {
 
     this.particles = new Particles(this.group, { particleCount: 6000 });
     const introModel = this.app.resources.items.IntroScene.scene;
+    replaceWomanWithMan(introModel, true);
     this.group.add(introModel);
 
     // Dark blue silhouette clone revealed slightly ahead of the textured model
@@ -285,6 +287,8 @@ export class HeroIntroScene {
     const preloader = document.querySelector<HTMLElement>('.preloader');
     const wordmark = document.querySelector<HTMLElement>('.preloader__wordmark');
     const counterEl = document.querySelector<HTMLElement>('.preloader__count');
+    const loadingSpan = document.querySelector<HTMLElement>('.preloader__span');
+    const enterEl = document.querySelector<HTMLElement>('.preloader__enter');
 
     const maskState = { mask_transparent: 100, mask_black: 150 };
 
@@ -306,6 +310,10 @@ export class HeroIntroScene {
       );
     }
 
+    if (enterEl) {
+      gsap.set(enterEl, { autoAlpha: 0 });
+    }
+
     let counterRaf = 0;
     const cancelCounter = () => {
       if (counterRaf) {
@@ -324,6 +332,17 @@ export class HeroIntroScene {
           counterRaf = window.requestAnimationFrame(tickCounter);
         } else {
           counterRaf = 0;
+          const fadeTargets = [counterEl, loadingSpan].filter(Boolean);
+          gsap.to(fadeTargets, {
+            opacity: 0,
+            duration: 0.4,
+            ease: 'power2.out',
+            onComplete: () => {
+              if (enterEl) {
+                gsap.to(enterEl, { autoAlpha: 1, duration: 0.4, ease: 'power2.out' });
+              }
+            },
+          });
         }
       };
       counterRaf = window.requestAnimationFrame(tickCounter);

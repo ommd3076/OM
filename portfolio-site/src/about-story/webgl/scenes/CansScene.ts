@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { computeLabelAspect, createCanLabelTextures } from '../objects/CanLabels';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,9 +29,38 @@ export class CansScene {
     const spacing = canWidth * 1.1;
     const totalWidth = count * spacing;
 
+    let frontLabelMesh: THREE.Mesh | null = null;
+    canModel.traverse((child) => {
+      if (child instanceof THREE.Mesh && child.name === 'label_energy_front') {
+        frontLabelMesh = child;
+      }
+    });
+    const labelAspect = computeLabelAspect(frontLabelMesh);
+    const labelTextures = createCanLabelTextures(labelAspect);
+    const baseLabelMat = (frontLabelMesh as THREE.Mesh | null)?.material;
+    const labelMaterials = labelTextures.map((tex) => {
+      const clonedMat =
+        baseLabelMat && !Array.isArray(baseLabelMat)
+          ? (baseLabelMat.clone() as THREE.MeshStandardMaterial)
+          : new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.1 });
+      clonedMat.map = tex;
+      clonedMat.needsUpdate = true;
+      return clonedMat;
+    });
+
     this.carouselGroup = new THREE.Group();
     for (let i = 0; i < count; i++) {
       const can = i === 0 ? canModel : canModel.clone();
+      const k = i % 8;
+      const labelMat = labelMaterials[k];
+      can.traverse((child) => {
+        if (
+          child instanceof THREE.Mesh &&
+          (child.name === 'label_energy_front' || child.name === 'label_energy_back')
+        ) {
+          child.material = labelMat;
+        }
+      });
       can.position.x = i * spacing - totalWidth / 2 + spacing / 2;
       this.carouselGroup.add(can);
       this.cansArray.push(can);

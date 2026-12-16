@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { getTunnelHeadlineForProgress } from '../../utils/sleepExperienceLogic';
+import { buildKeycap } from '../objects/Keycap';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -81,11 +82,20 @@ export class TunnelScene {
     box.getSize(size);
     this.loopDistance = Math.max(0.0001, Math.abs(size.z));
 
+    const sampleSize = new THREE.Vector3();
+    new THREE.Box3().setFromObject(pillModels[0]).getSize(sampleSize);
+    const pillMaxDim = Math.max(0.05, sampleSize.x, sampleSize.y, sampleSize.z);
+    const sampleKeycap = buildKeycap(0, 0);
+    const keycapSize = new THREE.Vector3();
+    new THREE.Box3().setFromObject(sampleKeycap).getSize(keycapSize);
+    const keycapMaxDim = Math.max(0.05, keycapSize.x, keycapSize.y, keycapSize.z);
+    const keycapScale = 2 * (pillMaxDim / keycapMaxDim);
+
     for (let i = 0; i < qty; i++) {
-      const pill = pillModels[i % pillModels.length].clone();
-      pill.scale.setScalar(2);
-      this.pills.push(pill);
-      this.group.add(pill);
+      const keycap = buildKeycap(i % pillModels.length, i);
+      keycap.scale.setScalar(keycapScale);
+      this.pills.push(keycap);
+      this.group.add(keycap);
     }
 
     this.animateTunnel();

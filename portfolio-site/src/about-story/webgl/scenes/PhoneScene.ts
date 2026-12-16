@@ -136,25 +136,16 @@ export class PhoneScene {
 
     this.assetsGroup.traverse((child) => {
       if (child instanceof THREE.Group) {
-        if (child.name.includes('STOP_BLACK')) {
-          child.position.set(7.2, 0.1, -1.58);
-          child.rotation.set(0, 0, 0);
-          child.scale.setScalar(0.69);
-        }
-        if (child.name.includes('Z_BEGE')) {
-          child.position.set(2.1, 0.5, 5.8);
-          child.rotation.set(0, 0, 0);
-          child.scale.setScalar(0.69);
-        }
-        if (child.name.includes('Z_BLUE')) {
-          child.position.set(-5.84, 0.5, 5.8);
-          child.rotation.set(0, 0, 0);
-          child.scale.setScalar(0.69);
-        }
-        if (child.name === 'STOP') {
-          child.position.set(-3.97, -0.06, -4.9);
-          child.rotation.set(0, 0.49, 0);
-          child.scale.setScalar(0.64);
+        const isHiddenProp =
+          child.name === 'STOP_BLACK' ||
+          child.name === 'Z_BEGE' ||
+          child.name === 'Z_BLUE' ||
+          child.name === 'STOP';
+        if (isHiddenProp) {
+          child.visible = false;
+          child.traverse((desc) => {
+            desc.visible = false;
+          });
         }
         if (child.name === 'BEND_PLANES') {
           this.bendPlanes = child;
@@ -164,26 +155,28 @@ export class PhoneScene {
           child.name.includes('_') ||
           child.name.includes('BALLZ')
         ) {
-          this.tlRevealAssets
-            .fromTo(
-              child.position,
-              { x: 0, y: -5, z: 0 },
-              { x: child.position.x, y: child.position.y, z: child.position.z },
-              indexAsset * 0.12,
-            )
-            .fromTo(
-              child.scale,
-              { x: 0.001, y: 0.001, z: 0.001 },
-              { x: child.scale.x, y: child.scale.y, z: child.scale.z, duration: 1.5 },
-              '<',
-            );
-          if (child.name !== 'BEND_PLANES') {
-            this.tlRevealAssets.fromTo(
-              child.rotation,
-              { x: child.rotation.x, y: child.rotation.y - Math.PI, z: child.rotation.z },
-              { x: child.rotation.x, y: child.rotation.y, z: child.rotation.z },
-              '<',
-            );
+          if (!isHiddenProp) {
+            this.tlRevealAssets
+              .fromTo(
+                child.position,
+                { x: 0, y: -5, z: 0 },
+                { x: child.position.x, y: child.position.y, z: child.position.z },
+                indexAsset * 0.12,
+              )
+              .fromTo(
+                child.scale,
+                { x: 0.001, y: 0.001, z: 0.001 },
+                { x: child.scale.x, y: child.scale.y, z: child.scale.z, duration: 1.5 },
+                '<',
+              );
+            if (child.name !== 'BEND_PLANES') {
+              this.tlRevealAssets.fromTo(
+                child.rotation,
+                { x: child.rotation.x, y: child.rotation.y - Math.PI, z: child.rotation.z },
+                { x: child.rotation.x, y: child.rotation.y, z: child.rotation.z },
+                '<',
+              );
+            }
           }
           indexAsset += 1;
         }

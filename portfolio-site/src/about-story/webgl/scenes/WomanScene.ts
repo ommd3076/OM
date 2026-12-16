@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealModelWrapper, type RevealShaderManager } from '../RevealMaterial';
+import { replaceWomanWithMan } from '../objects/Man';
 import type { Experience } from '../Experience';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,6 +27,7 @@ export class WomanScene {
     this.app.scene.add(this.groupWrap);
 
     const womanModel = this.app.resources.items.womanScene.scene;
+    replaceWomanWithMan(womanModel, false);
     const cloned = womanModel.clone();
     cloned.traverse((child) => {
       if (child instanceof THREE.Mesh) {
