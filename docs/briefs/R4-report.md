@@ -52,3 +52,18 @@ Verified by reading and updating the following code paths for `prefers-reduced-m
 3. **Verification**
    - `npm run typecheck` (`tsc --noEmit`) in `portfolio-site` -> exited with code `0`.
    - `npm run build` and live browser checks skipped per instructions (dev server running on port `4341`); ready for user live check at `390x844` and `1536x864`.
+
+## R4c — Mobile Hero Investigation & Camera Z Cap
+
+1. **Code & CSS Audit**
+   - Searched `src/about-story/**/*.ts,*.tsx` for `touch|pointer|userAgent|Android|iPhone|mobile|isMobile|isTouch|ontouchstart|maxTouchPoints|prefers-reduced-motion`: no `isMobile`, `userAgent`, or touch branches exist that skip WebGL or the intro. The only `matchMedia` checks are `prefers-reduced-motion: reduce`.
+   - Checked `SmoothScroll.ts` (`window.innerWidth > 1024` only disables Lenis) and `Experience.ts` (`window.innerWidth > 1024` only skips desktop cursor update).
+   - Checked `sleepwell.css` at `max-width: 1024px / 991px / 767px / 479px`: `.hero`, `.hero__hold`, `.hero__content` have no cream background, `.note` is `display: none`, and `.pattern` is `display: none` at `<= 991px`.
+
+2. **Portrait Camera Z Cap (`src/about-story/webgl/Camera.ts`)**
+   - In R4b, clamping `fov` to `75` deg at `390x844` pulled `camera.position.z` back to `9.49`, which could place the camera outside the hero sky dome / scene bounds and leave the canvas transparent over `body` (`#fef1d0`).
+   - Capped portrait `camera.position.z` pull-back at `7.0` (`Math.min(7.0, ...)`), keeping `fov = 75` deg (`2.84x` wider framing than `ef30270` at `390x844`) while staying inside the hero scene. Desktop (`aspect >= 1`) remains unchanged at `fov = 35` deg, `z = 6`.
+
+3. **Verification**
+   - `npm run typecheck` (`tsc --noEmit`) in `portfolio-site` -> exited with code `0`.
+   - Live browser check (`browser` subagent at `390x844`) could not connect because Chrome remote debugging (`DevToolsActivePort`) is not enabled in this environment; `elementFromPoint` and live `390x844` WebGL output await live check at `http://localhost:4341/about/`.

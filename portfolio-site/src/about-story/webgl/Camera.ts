@@ -50,7 +50,10 @@ export class Camera {
       const actualHalfH =
         Math.tan(THREE.MathUtils.degToRad(clampedVfovDeg * 0.5)) * aspect;
       this.instance.fov = clampedVfovDeg;
-      this.instance.position.z = BASE_Z * (TAN_HALF_HFOV_DESKTOP / actualHalfH);
+      this.instance.position.z = Math.min(
+        7.0,
+        BASE_Z * (TAN_HALF_HFOV_DESKTOP / actualHalfH),
+      );
     } else {
       this.instance.fov = BASE_VFOV_DEG;
       this.instance.position.z = BASE_Z;
