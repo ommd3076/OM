@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { profile, projects } from "../data/portfolio";
+import { featured as projects, profile } from "../data/portfolio";
 import { fit, prefersReduced } from "./gl";
 import { makeShape, type Shape } from "./shapes";
 

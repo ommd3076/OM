@@ -120,11 +120,17 @@ export default function HomePage() {
             "[data-featured-window]"
           );
 
+          let stopWidth = () => {};
           const pinOffset = () =>
             parseFloat(getComputedStyle(heroScene!).getPropertyValue("--pin")) || 0;
 
           if (heroScene) {
             heroScene.classList.add("hero-scene-active");
+            // Full bleed without counting the scrollbar, which 100vw would.
+            const setWidth = () => heroScene.style.setProperty("--full", `${document.documentElement.clientWidth}px`);
+            setWidth();
+            ScrollTrigger.addEventListener("refreshInit", setWidth);
+            stopWidth = () => ScrollTrigger.removeEventListener("refreshInit", setWidth);
 
             const heroTl = gsap.timeline({
               scrollTrigger: {
@@ -169,18 +175,22 @@ export default function HomePage() {
             });
 
             if (featuredWindow) {
+              // It arrives small, then enlarges until it fills the window (owner, 2026-12-26).
+              // It is laid out at full size and scaled down first, so it ends pixel sharp.
               heroTl.fromTo(
                 featuredWindow,
-                { y: () => window.innerHeight, scale: 0.72 },
-                { y: 0, scale: 1, duration: 0.9, ease: "power2.out" },
+                { y: () => window.innerHeight, scale: 0.46, borderRadius: 30 },
+                { y: 0, duration: 0.7, ease: "power2.out" },
                 0.95
               );
+              heroTl.to(featuredWindow, { scale: 1, borderRadius: 0, duration: 1.2, ease: "power1.inOut" }, 1.6);
               // Hold the screen: this is where people play with it.
-              heroTl.to({}, { duration: 0.8 }, 1.85);
+              heroTl.to({}, { duration: 0.8 }, 2.8);
             }
           }
 
           return () => {
+            stopWidth();
             heroScene?.classList.remove("hero-scene-active");
             tracks.forEach((tr) => {
               tr.style.willChange = "auto";

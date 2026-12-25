@@ -150,10 +150,130 @@ export const projects: PortfolioProject[] = [
     ],
     stack: ["TypeScript", "Cloudflare Workers", "D1", "React", "Vite"],
   },
+  {
+    slug: "seasify",
+    title: "Seasify",
+    line: "Finds storm surges in tide data.",
+    category: "Pattern recognition",
+    href: `${GITHUB}/seasify`,
+    color: "#00d084",
+    ink: "#131313",
+    fact: { n: "24", t: "NOAA coastal stations, read live" },
+    overview: [
+      "Seasify reads live water levels from NOAA stations and turns them into a short string of symbols. Small state machines then look for storm surges, tide blowouts and harbour waves in that string.",
+      "A threshold alert only sees that the water is high. Seasify follows how it rose, held and fell.",
+    ],
+    architecture: [
+      "The engine builds an NFA from a pattern, converts it to a DFA and minimises it.",
+      "An Automata Lab shows each machine and lets you step through a sequence.",
+      "Past events are bundled, Hurricane Sandy among them, so it also works offline.",
+      "303 tests cover the science, the automata and the interface.",
+    ],
+    stack: ["TypeScript", "React", "Zustand", "Recharts", "Leaflet"],
+  },
+  {
+    slug: "learning-crc-visually",
+    title: "Learning CRC Visually",
+    line: "Error checking, explained in a film made with code.",
+    category: "Explainer film",
+    href: `${GITHUB}/learning-crc-visually`,
+    color: "#00b7ff",
+    ink: "#131313",
+    fact: { n: "3:58", t: "of narrated animation" },
+    overview: [
+      "A narrated film that explains the cyclic redundancy check, the maths that tells a computer its data arrived intact. The style follows 3Blue1Brown.",
+    ],
+    architecture: [
+      "Every frame is drawn by code with Remotion, and the equations are set in KaTeX.",
+      "It works through one full CRC-16 long division, then flips a single bit to show how the error is caught.",
+      "The narration uses the Kokoro-82M voice model.",
+    ],
+    stack: ["TypeScript", "Remotion", "KaTeX", "Kokoro-82M"],
+  },
+  {
+    slug: "meridian-folio",
+    title: "Meridian Folio",
+    line: "A data report you can explore, with a locked vault.",
+    category: "Data visualisation",
+    href: `${GITHUB}/interactive-pdf`,
+    color: "#ffb300",
+    ink: "#131313",
+    fact: { n: "0", t: "charting libraries: every chart is hand-built SVG" },
+    overview: [
+      "An interactive report that works offline. The story, the charts and the table all follow the same filters.",
+      "Data is encrypted in the browser before it syncs, so the server only ever stores ciphertext.",
+    ],
+    architecture: [
+      "The vault uses AES-256-GCM with a key derived from your passphrase.",
+      "A Cloudflare Worker keeps the encrypted copy and skips the write when nothing has changed.",
+      "Three roles, admin, editor and viewer, decide who can do what.",
+    ],
+    stack: ["TypeScript", "React", "Web Crypto", "Cloudflare Workers", "Tailwind CSS"],
+  },
+  {
+    slug: "arq",
+    title: "arQ",
+    line: "Plan delivery routes and compare the solvers.",
+    category: "Fleet dispatch prototype",
+    href: `${GITHUB}/arq-frontend`,
+    color: "#00a05a",
+    ink: "#ffffff",
+    fact: { n: "4", t: "solver options on the planning screen" },
+    overview: [
+      "A dispatch workspace for reviewing delivery routes, solver proposals and the risk of arriving late. It was built for the Quant-A-Maze 3.0 challenge.",
+    ],
+    architecture: [
+      "The web app covers planning, plan comparison, fleet and order records, diagnostics and recovery.",
+      "Simulated, preview and unavailable data are always labelled as such.",
+      "Limits: it is a prototype. It has not run a live fleet or a real quantum processor, and it claims no quantum advantage.",
+    ],
+    stack: ["TypeScript", "React", "Vite", "Python", "FastAPI"],
+  },
+  {
+    slug: "arcadeo",
+    title: "ArcadeO",
+    line: "An arcade for two, on one device or two.",
+    category: "Multiplayer games",
+    href: `${GITHUB}/ArcadeO`,
+    color: "#b8ff00",
+    ink: "#131313",
+    fact: { n: "8", t: "two-player games" },
+    overview: [
+      "An installable arcade for two players: Connect Four, Ludo, Snakes & Ladders, Dots & Boxes, SOS, Hand Cricket, Rock Paper Scissors and Sudoku.",
+      "Play together on one device, or apart on two.",
+    ],
+    architecture: [
+      "The rules run on the server, so neither player can cheat from the browser.",
+      "Each live match is held by a Cloudflare Durable Object with its own SQLite storage.",
+      "Status: built and checked locally. It is not deployed yet.",
+    ],
+    stack: ["TypeScript", "React", "Cloudflare Workers", "Durable Objects", "D1"],
+  },
+  {
+    slug: "costellar",
+    title: "Costellar",
+    line: "Trace a constellation and see how it was matched.",
+    category: "Astronomy and automata",
+    href: `${GITHUB}/AstroFA`,
+    color: "#0062ff",
+    ink: "#ffffff",
+    fact: { n: "8,921", t: "real stars from the HYG database" },
+    overview: [
+      "An explorable night sky built from a real star catalogue. Draw a shape over the stars, and Costellar tells you which constellation it matches.",
+      "An automata lab then shows the machine behind the match.",
+    ],
+    architecture: [
+      "A C++ matcher compares your trace with a set of known patterns.",
+      "Limits: you can browse all 88 constellations, but it recognises only 12 of them.",
+    ],
+    stack: ["TypeScript", "React", "Three.js", "C++", "Node.js"],
+  },
 ];
+
+/** The six on Home. The Projects page shows all of them. */
+export const featured = projects.slice(0, 6);
 
 const bySlug = (slug: string) => projects.find((p) => p.slug === slug)!;
 
 /** Hero posters, left to right. Palintrace is the centre card. */
 export const heroProjects = ["tact", "super-harness", "palintrace", "constellation-lab", "rulecanvas"].map(bySlug);
-export const otherProjects = projects.filter((p) => p.slug !== "palintrace");

@@ -27,13 +27,16 @@
 @keyframes heroCardIn { from { opacity: 0; } to { opacity: 1; } }
 .hero-scene.hero-scene-active {
   --pin: 394px;
-  height: calc(100svh - var(--nav-height) + var(--pin) + 340svh);
+  height: calc(100svh - var(--nav-height) + var(--pin) + 440svh);
 }
 .hero-scene.hero-scene-active .hero-stage {
   top: calc(var(--nav-height) - var(--pin));
   height: calc(100svh - var(--nav-height) + var(--pin));
 }
-.hero-scene.hero-scene-active .hero-window-layer { top: var(--pin); }
+/* The stage spans the whole window so the screen can enlarge edge to edge. */
+.hero-scene.hero-scene-active .hero-stage { width: var(--full, 100%); margin-left: calc(50% - var(--full, 100%) / 2); }
+.hero-scene.hero-scene-active .hero-window-layer { top: var(--pin); padding: 0; }
+.hero-scene.hero-scene-active .featured-window { width: 100%; height: 100%; aspect-ratio: auto; }
 
 /* The dot screen */
 .featured-window { display: block; padding: 0; overflow: hidden; background-color: var(--bg-dark); border: 0; }

@@ -17,6 +17,11 @@ const ALL_SLUGS = [
   'constellation-lab',
   'rulecanvas',
   'zencmd',
+  'seasify',
+  'meridian-folio',
+  'arq',
+  'arcadeo',
+  'costellar',
 ];
 
 const MIME = {

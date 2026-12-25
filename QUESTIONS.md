@@ -168,3 +168,4 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Ganesha is the gold line drawing from the SOMU website.
 - One number per project on the Projects screen (`fact` in `portfolio.ts`), all from his READMEs.
 - Story speed: change `N * 85` in `StoryPills.tsx`.
+- Added projects (2026-12-26): my pick of six from his public GitHub. Order and text are in `portfolio.ts`; Home still shows the first six (`featured`). Screenshots in `films/shots/` contain the apps' own sample data. Left out: SIH, Enclave, Tact-like private work, coursework and forks.

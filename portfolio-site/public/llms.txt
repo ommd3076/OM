@@ -78,6 +78,76 @@ Share code or text and pull it into any terminal with one command. It’s free a
 - Code: https://github.com/ommd3076/termlink
 - Live: https://zencmd.zcmd.workers.dev
 
+### Seasify
+Pattern recognition. Finds storm surges in tide data.
+
+Seasify reads live water levels from NOAA stations and turns them into a short string of symbols. Small state machines then look for storm surges, tide blowouts and harbour waves in that string.
+A threshold alert only sees that the water is high. Seasify follows how it rose, held and fell.
+
+- The engine builds an NFA from a pattern, converts it to a DFA and minimises it.
+- An Automata Lab shows each machine and lets you step through a sequence.
+- Past events are bundled, Hurricane Sandy among them, so it also works offline.
+- 303 tests cover the science, the automata and the interface.
+- Built with: TypeScript, React, Zustand, Recharts, Leaflet
+- Code: https://github.com/ommd3076/seasify
+
+### Learning CRC Visually
+Explainer film. Error checking, explained in a film made with code.
+
+A narrated film that explains the cyclic redundancy check, the maths that tells a computer its data arrived intact. The style follows 3Blue1Brown.
+
+- Every frame is drawn by code with Remotion, and the equations are set in KaTeX.
+- It works through one full CRC-16 long division, then flips a single bit to show how the error is caught.
+- The narration uses the Kokoro-82M voice model.
+- Built with: TypeScript, Remotion, KaTeX, Kokoro-82M
+- Code: https://github.com/ommd3076/learning-crc-visually
+
+### Meridian Folio
+Data visualisation. A data report you can explore, with a locked vault.
+
+An interactive report that works offline. The story, the charts and the table all follow the same filters.
+Data is encrypted in the browser before it syncs, so the server only ever stores ciphertext.
+
+- The vault uses AES-256-GCM with a key derived from your passphrase.
+- A Cloudflare Worker keeps the encrypted copy and skips the write when nothing has changed.
+- Three roles, admin, editor and viewer, decide who can do what.
+- Built with: TypeScript, React, Web Crypto, Cloudflare Workers, Tailwind CSS
+- Code: https://github.com/ommd3076/interactive-pdf
+
+### arQ
+Fleet dispatch prototype. Plan delivery routes and compare the solvers.
+
+A dispatch workspace for reviewing delivery routes, solver proposals and the risk of arriving late. It was built for the Quant-A-Maze 3.0 challenge.
+
+- The web app covers planning, plan comparison, fleet and order records, diagnostics and recovery.
+- Simulated, preview and unavailable data are always labelled as such.
+- Limits: it is a prototype. It has not run a live fleet or a real quantum processor, and it claims no quantum advantage.
+- Built with: TypeScript, React, Vite, Python, FastAPI
+- Code: https://github.com/ommd3076/arq-frontend
+
+### ArcadeO
+Multiplayer games. An arcade for two, on one device or two.
+
+An installable arcade for two players: Connect Four, Ludo, Snakes & Ladders, Dots & Boxes, SOS, Hand Cricket, Rock Paper Scissors and Sudoku.
+Play together on one device, or apart on two.
+
+- The rules run on the server, so neither player can cheat from the browser.
+- Each live match is held by a Cloudflare Durable Object with its own SQLite storage.
+- Status: built and checked locally. It is not deployed yet.
+- Built with: TypeScript, React, Cloudflare Workers, Durable Objects, D1
+- Code: https://github.com/ommd3076/ArcadeO
+
+### Costellar
+Astronomy and automata. Trace a constellation and see how it was matched.
+
+An explorable night sky built from a real star catalogue. Draw a shape over the stars, and Costellar tells you which constellation it matches.
+An automata lab then shows the machine behind the match.
+
+- A C++ matcher compares your trace with a set of known patterns.
+- Limits: you can browse all 88 constellations, but it recognises only 12 of them.
+- Built with: TypeScript, React, Three.js, C++, Node.js
+- Code: https://github.com/ommd3076/AstroFA
+
 ## Palintrace results
 360-run benchmark on a mock app with a scripted model.
 - Replay without guards: 47.5% of runs failed.

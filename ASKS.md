@@ -133,3 +133,10 @@ Checked live at 1536x864, 1536x690 and 390 wide, with reduced motion, by keyboar
 - Menu and Contact page: DONE (removed). Navbar button and /contact go to /about#contact.
 - Card image prompts: DONE, `docs/rework/IMAGE-PROMPTS.md`.
 - Waiting on owner: trishul (none found by file name), extra profile links (bookmarks held none that are clearly his), six images, paper details, resume, web address.
+
+## 2026-12-26 (owner, after the rework)
+Checked live at 1536x864, 1536x690, 1024x768 and 390 wide, with reduced motion; no sideways scroll, no page errors, 60 fps.
+- The screen should enlarge: DONE. It arrives at about half size and grows until it fills the window under the navbar, then holds.
+- [02] tool tiles tall and narrow: DONE. 72 x 112 (were 288 x 112). Logo only; the 14 without a logo show their name running up the tile. Hover shows any name.
+- Projects without the monitor, full screen: DONE. The layout is worked out from the window size, so the lines always meet the film.
+- More projects: DONE, 12 in all. Added Seasify, Learning CRC Visually, Meridian Folio, arQ, ArcadeO, Costellar. Facts from their READMEs, plus the star count from the old project record. Their films use his real screenshots; CRC is a cut of his own video.
