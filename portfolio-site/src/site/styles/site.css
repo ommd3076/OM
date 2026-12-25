@@ -2,6 +2,7 @@
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/win95fa/index.css";
 @import "lenis/dist/lenis.css";
 @import "./globals.css";
 
@@ -113,34 +114,6 @@
   text-decoration: underline;
 }
 
-/* Reference components keep their own CSS; these map its old tokens onto AMOGHA's. */
-.featured-monitor-reel,
-.story-done-card {
-  --ultramarine: var(--blue);
-  --cream: #ffffff;
-  --ink: var(--ink-primary);
-  --font-display: var(--font-serif);
-  --font-label: var(--font-ui);
-  --font-text: var(--font-ui);
-}
-.featured-monitor-reel {
-  display: block;
-  height: auto !important;
-  aspect-ratio: auto !important;
-  width: min(1086px, 100%);
-  border: 0;
-  background: transparent;
-  overflow: clip;
-}
-.featured-monitor-reel .work-stage-outer {
-  height: 300vh;
-  margin-top: 0;
-}
-.featured-monitor-reel .work-stage-sticky {
-  top: 52px;
-  height: calc(100vh - 52px);
-}
-
 /* Hero: longer scroll for rise, hold, spread, window rise and expand (owner, 2026-12-16). */
 .hero-scene.hero-scene-active {
   height: calc(100svh - var(--nav-height) + 420svh);
@@ -210,4 +183,11 @@
     padding: 20px;
     font-size: 12px;
   }
+}
+
+/* Only Om's name uses Instrument Serif (.hero-name, .end-giant-name). Everything else is Inter. */
+.intro-heading, .cta-heading, .type-heading, .amogha-menu-link, .font-helin-italic, .font-helin-serif {
+  font-family: var(--font-ui);
+  font-style: normal;
+  letter-spacing: -0.03em;
 }

@@ -1,16 +1,13 @@
 import { Link } from "react-router-dom";
 import { profile, projects } from "../data/portfolio";
+import { ArchPortrait, CarpetEdge, Medallion } from "../about/Ornament";
 import SpiralClock from "../refs/SpiralClock";
 
 // About, built only from AMOGHA's Home sections (intro block, dark now band, about cards,
 // projects rows, say hello). Every fact comes from the owner (CLAUDE.md) or src/data/portfolio.ts.
 const FACTS = [
-  { title: "Education", body: "Third-year ISE student at VVCE, Mysuru." },
-  {
-    title: "Papers",
-    body: "A few papers are under review. One is accepted at Elsevier and not yet published.",
-  },
-  { title: "Cerenetics", body: "Founder at Cerenetics." },
+  { title: "Research", body: "Doing research since my first semester." },
+  { title: "Cerenetics", body: "I founded it. Then I shut it down, on purpose, to learn more." },
 ] as const;
 
 export default function AboutPage() {
@@ -29,17 +26,14 @@ export default function AboutPage() {
                 {profile.name}
               </h1>
               <p className="hero-desc about-hero-desc">
-                <span className="block">Third-year ISE student at VVCE, Mysuru.</span>
-                <span className="block">
-                  I like beginning with the friction people have learned to work around.
-                </span>
+                <span className="block">{profile.role}.</span>
+                <span className="block">{profile.tagline}</span>
               </p>
             </div>
-            <div className="about-card-media about-portrait">
-              <img src="/om-portrait.png" alt={`Portrait of ${profile.name}`} />
-            </div>
+            <ArchPortrait src="/om-portrait.png" alt={`Portrait of ${profile.name}`} />
           </div>
         </div>
+        <CarpetEdge />
       </section>
 
       <section aria-labelledby="heading-now" className="dark-band">
@@ -64,7 +58,7 @@ export default function AboutPage() {
             <div className="now-card">
               <h3 className="now-card-title">Right now</h3>
               <p className="now-card-body">
-                Refining boundary-case scenario replay and graph validation across revisions.
+                Building Palintrace and Tact, and looking for an early AI team to join.
               </p>
             </div>
             <div className="now-card now-card-clock">
@@ -92,13 +86,16 @@ export default function AboutPage() {
               </h2>
             </div>
           </div>
-          <div className="about-grid">
-            {FACTS.map((card) => (
-              <div key={card.title} className="about-card about-card-static">
-                <h3 className="about-card-title">{card.title}</h3>
-                <p className="about-card-body">{card.body}</p>
-              </div>
-            ))}
+          <div className="facts">
+            <dl>
+              {FACTS.map((fact) => (
+                <div key={fact.title}>
+                  <dt>{fact.title}</dt>
+                  <dd>{fact.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <Medallion />
           </div>
         </div>
       </section>
@@ -151,10 +148,10 @@ export default function AboutPage() {
             <h2 id="heading-cta" className="cta-heading">
               Say hello
             </h2>
-            <p className="cta-line">Write to me at {profile.email}.</p>
-            <Link to="/contact" className="cta-btn">
-              Contact me
-            </Link>
+            <p className="cta-line">{profile.email}</p>
+            <a href={`mailto:${profile.email}`} className="cta-btn">
+              Email me
+            </a>
           </div>
         </div>
       </section>

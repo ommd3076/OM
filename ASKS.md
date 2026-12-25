@@ -86,3 +86,11 @@ Status key: open, in progress, done (with how checked), waiting on owner, parked
 
 ## 2026-12-16 (owner, repeated): hero order: see all five cards fully, then they spread and leave, then the big window rises and expands, then the next section
 - Status: done on desktop. Scroll is longer (hero 420svh): cards rise until all five are fully visible, hold, spread apart, drop out (outer first), the window rises at 55% size and expands to full, holds, then the tools strip. The window is a plain terminal listing only real data (name, education, project names). Checked live at 1536x864 at 22%, 47%, 66% and 98% of the hero. On phones AMOGHA's scene does not run (cards, then the terminal, stacked); 390 has no sideways scroll.
+
+## 2026-12-25 (owner): finish the portfolio tonight, starting with a go / no-go plan
+- Plan written: `docs/PRODUCTION-PLAN.md`. Status: approved and built.
+- Waiting on owner: six card images, accepted paper details, his UI elements and references, resume PDF.
+- Owner to fix: papers P1 and P2 in Research-07 spell his name "Doddmani".
+- 2026-12-25 references as recorded, not approximated (dot-matrix cards, card wheel, vertical pill carousel on Home; ornament on About; only his name in Instrument Serif italic): dot cards, pill carousel and About ornament built; card wheel dropped by the owner.
+- 2026-12-25 separate private repos: done. ommd3076/portfolio-template-content-architecture and ommd3076/portfolio-template-animated-story, pushed and both build.
+- 2026-12-25 "clear everything": done. Old unused site code removed (still in git). Old plans, briefs and tests kept.

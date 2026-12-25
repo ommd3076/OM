@@ -145,3 +145,18 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Pill carousel (R3/R4) replaces the grey "featured project" box and pins for 300vh while it steps through 7 projects. If it feels long, change `.featured-monitor-reel .work-stage-outer` height in `src/site/styles/site.css`.
 - AMOGHA's 0-to-100 intro counter was not ported (CLAUDE.md's opening is a different pixel intro). Say if you want AMOGHA's.
 - The old `src/variations/` and `src/components/` code is no longer used by the app but is not deleted (deleting waits for you).
+
+## 2026-12-25 owner's answers (question sprint)
+- Role: AI product engineer, not "full stack". Audience: recruiters. Main action: email. Voice: plain and confident with bold founder lines.
+- AMOGHA hero stays; Audienceful structure after it. Off-white, black, blue. Indian richness only on About, decided later (maybe a small Shiva).
+- Six projects, Palintrace leads. Cards use hypersaturated designed artwork from prompts, not screenshots.
+- Cerenetics is shut down. Papers: accepted ones only; submitted ones are added as they are accepted.
+- New inspirations go to version 2; his own UI elements and references are allowed.
+- My calls, easy to change: which six projects, card colours, spiral clock, carousel and capsules leave Home, ZenCMD as sixth.
+
+## 2026-12-25 build: my calls, easy to change
+- AI tools list and order: Claude Code, Antigravity, Gemini, Claude Haiku (`src/site/home/Tools.tsx`). Om to confirm.
+- Story text is in `src/site/home/StoryPills.tsx`. Each chapter stays 2.6 s plus 0.3 s a word.
+- Each Palintrace number names its source under the cards. The dialog card shows designed behaviour, not a recorded run.
+- The numbered tags stay although the design skills advise against them: they come from the approved Audienceful reference.
+- Waiting on Om: six images, paper details, resume, the site's web address (needed for the share image), a small Shiva for About.

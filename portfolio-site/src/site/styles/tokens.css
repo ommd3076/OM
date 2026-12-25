@@ -4,21 +4,21 @@
 
 :root {
   /* Core Surfaces */
-  --bg-canvas: #ffffff;
-  --bg-surface: #ffffff;
+  --bg-canvas: #fdfcfc;
+  --bg-surface: #fdfcfc;
   --bg-plate: #f7f7f7;
   --bg-plate-soft: #f5f5f5;
 
   /* Ink Scale */
   --ink-primary: #131313;
-  --ink-secondary: rgba(19, 19, 19, 0.56);
+  --ink-secondary: rgba(19, 19, 19, 0.64);
   --ink-category: rgba(19, 19, 19, 0.56);
-  --ink-role: rgba(19, 19, 19, 0.32);
-  --ink-meta: rgba(19, 19, 19, 0.44);
+  --ink-role: rgba(19, 19, 19, 0.64);
+  --ink-meta: rgba(19, 19, 19, 0.64);
   --ink-footer: #a3a3a3;
 
   /* Dark Process & Footer Surfaces */
-  --bg-dark: #131313;
+  --bg-dark: #0b0b0b;
   --bg-dark-card: #1b1b1b;
   --border-dark: #333333;
   --connector-dark: #555555;
@@ -28,7 +28,7 @@
 
   /* Accents */
   --accent-link: #2189ff;
-  --sketches-cue: #ca0808;
+  --sketches-cue: #0062ff;
   --blue: #0062ff;
   --blue-hover: #0055dd;
 
@@ -51,7 +51,7 @@
   --nav-text-muted: rgba(255, 255, 255, 0.44);
 
   /* Dark Full-Screen Menu & Focus */
-  --menu-bg: #131313;
+  --menu-bg: #0b0b0b;
   --menu-ink: #ffffff;
   --menu-ink-muted: rgba(255, 255, 255, 0.56);
   --menu-note: rgba(255, 255, 255, 0.72);

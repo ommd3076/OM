@@ -20,8 +20,8 @@ function useTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
     const slug = pathname.startsWith("/projects/") ? pathname.slice("/projects/".length) : null;
-    const page = slug ? projects.find((p) => p.slug === slug)?.title : TITLES[pathname];
-    document.title = page ? `${page} · ${profile.name}` : `${profile.name} — ${profile.rolePrefix}`;
+    const page = slug ? projects.find((p) => p.slug === slug)?.title : (TITLES[pathname] ?? (pathname === "/" ? undefined : "Page not found"));
+    document.title = page ? `${page} · ${profile.name}` : `${profile.name}, ${profile.role}`;
     window.scrollTo(0, 0);
   }, [pathname]);
 }

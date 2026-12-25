@@ -349,9 +349,9 @@ html.intro-pending .hero-card {
     height: 17px;
     z-index: 10;
     pointer-events: none;
-    --dot: #131313;
-    --bg-top: #ffffff;
-    --bg-bottom: #ffffff;
+    --dot: #0b0b0b;
+    --bg-top: #fdfcfc;
+    --bg-bottom: #fdfcfc;
     background-image:
       radial-gradient(circle, var(--dot) 1px, rgba(0, 0, 0, 0) 1.5px),
       linear-gradient(var(--bg-top), var(--bg-top)),
@@ -373,20 +373,20 @@ html.intro-pending .hero-card {
 
   .dark-band .frame-marker {
     --dot: rgba(255, 255, 255, 0.6);
-    --bg-top: #131313;
-    --bg-bottom: #131313;
+    --bg-top: #0b0b0b;
+    --bg-bottom: #0b0b0b;
   }
 
   .frame-marker.frame-marker-seam-l2d {
     --dot: rgba(255, 255, 255, 0.6);
-    --bg-top: #ffffff;
-    --bg-bottom: #131313;
+    --bg-top: #fdfcfc;
+    --bg-bottom: #0b0b0b;
   }
 
   .frame-marker.frame-marker-seam-d2l {
-    --dot: #131313;
-    --bg-top: #131313;
-    --bg-bottom: #ffffff;
+    --dot: #0b0b0b;
+    --bg-top: #0b0b0b;
+    --bg-bottom: #fdfcfc;
   }
 }
 

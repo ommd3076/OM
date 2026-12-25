@@ -2,19 +2,19 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
-import SpiralClock from "../refs/SpiralClock";
-import CapsuleStack from "../refs/CapsuleStack";
-import PillCarousel from "../refs/PillCarousel";
-import { PORTFOLIO_DATA } from "../../data/portfolio";
 import {
-  Fragment,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
-import { heroCards, profile, projects } from "../data/portfolio";
+import { heroProjects, otherProjects, profile, projects } from "../data/portfolio";
+import Heading, { Px } from "../home/Heading";
+import Palintrace from "../home/Palintrace";
+import Poster from "../home/Poster";
+import StoryPills from "../home/StoryPills";
+import Tools from "../home/Tools";
+import "../home/home.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,90 +47,12 @@ function cubicBezierEase(x1: number, y1: number, x2: number, y2: number) {
 
 const EASE_EXPO_OUT = cubicBezierEase(0.16, 1, 0.3, 1);
 
-interface StorySegment {
-  words: string[];
-  mark?: boolean;
-}
-
-interface StoryChapter {
-  num: string;
-  title: string;
-  fullText: string;
-  segments: StorySegment[];
-  panel: "paper" | "code" | "done";
-}
-
-// Split a sentence into plain and marked runs (AMOGHA's word-by-word ink reveal).
-function chapter(num: string, title: string, fullText: string, marks: string[], panel: StoryChapter["panel"]): StoryChapter {
-  const segments: StorySegment[] = [];
-  let rest = fullText;
-  for (const m of marks) {
-    const i = rest.indexOf(m);
-    if (i < 0) continue;
-    const before = rest.slice(0, i).trim();
-    if (before) segments.push({ words: before.split(/\s+/) });
-    segments.push({ words: m.split(/\s+/), mark: true });
-    rest = rest.slice(i + m.length);
-  }
-  if (rest.trim()) segments.push({ words: rest.trim().split(/\s+/) });
-  return { num, title, fullText, segments, panel };
-}
-
-// Om's Constellation Lab case study, word for word (src/data/portfolio.ts, caseStudies).
-const STORY_CHAPTERS: StoryChapter[] = [
-  chapter(
-    "01",
-    "Problem & Operational Constraints",
-    "Comparing scheduling algorithms fairly requires separating solver heuristics from the physical check that certifies whether a proposed schedule actually obeys orbital and hardware constraints.",
-    ["separating solver heuristics", "physical check"],
-    "paper",
-  ),
-  chapter(
-    "02",
-    "Architecture & Independent Verifier",
-    "Every configuration parameter carries an explicit provenance tag—VERIFIED_SOURCE, MODEL_ESTIMATE, SYNTHETIC_ASSUMPTION, MEASURED_EXPERIMENT, or UNVERIFIED—so reviewers never confuse physical constants with synthetic assumptions.",
-    ["explicit provenance tag", "synthetic assumptions."],
-    "code",
-  ),
-  chapter(
-    "03",
-    "Key Engineering Takeaways",
-    "Decoupling verification from optimization caught edge-case transition assumptions early and made cross-algorithm comparisons honest and reproducible.",
-    ["Decoupling verification", "honest and reproducible."],
-    "done",
-  ),
-];
-
-const CODE_BAR_WIDTHS = [
-  "52%",
-  "78%",
-  "44%",
-  "68%",
-  "34%",
-  "80%",
-  "58%",
-  "40%",
-  "64%",
-] as const;
-
-const ABOUT_CARDS = [
-  {
-    title: "Education",
-    mediaLabel: "",
-    body: "Third-year ISE student at VVCE, Mysuru.",
-  },
-  {
-    title: "Papers",
-    mediaLabel: "",
-    body: "A few papers are under review. One is accepted at Elsevier and not yet published.",
-  },
-  {
-    title: "Cerenetics",
-    mediaLabel: "",
-    body: "Founder at Cerenetics.",
-  },
-] as const;
-
+const MARKERS = (
+  <>
+    <span className="frame-marker frame-marker-left" aria-hidden="true" />
+    <span className="frame-marker frame-marker-right" aria-hidden="true" />
+  </>
+);
 
 type GlowMode = "none" | "reduced" | "pointer" | "drift";
 
@@ -139,19 +61,6 @@ export default function HomePage() {
   const giantNameRef = useRef<HTMLParagraphElement>(null);
   const glowRef = useRef<HTMLSpanElement>(null);
   const [glowMode, setGlowMode] = useState<GlowMode>("none");
-
-  const marqueeCards = useMemo(() => {
-    if (heroCards.length >= 5) {
-      return [
-        heroCards[2],
-        heroCards[1],
-        heroCards[3],
-        heroCards[0],
-        heroCards[4],
-      ];
-    }
-    return heroCards;
-  }, []);
 
   // Main GSAP scroll scenes (Hero sticky wave + Story sticky chapters + Footer giant name entrance)
   useEffect(() => {
@@ -308,113 +217,6 @@ export default function HomePage() {
             }
           }
 
-          // Section 9: Story sticky scroll chapters
-          const storyEl = root.querySelector<HTMLElement>("[data-story]");
-          const storyChapters = gsap.utils.toArray<HTMLElement>(
-            "[data-story-chapter]",
-            root
-          );
-          const storyPanels = gsap.utils.toArray<HTMLElement>(
-            "[data-story-panel]",
-            root
-          );
-          const storyNodes = gsap.utils.toArray<HTMLElement>(
-            "[data-story-node]",
-            root
-          );
-
-          const chapterWords = storyChapters.map((ch) =>
-            gsap.utils.toArray<HTMLElement>("[data-story-word]", ch)
-          );
-          const chapterMarks = storyChapters.map((ch) =>
-            gsap.utils
-              .toArray<HTMLElement>("[data-story-mark]", ch)
-              .map((markEl) => ({
-                markEl,
-                lastWordIndex: Number(markEl.dataset.lastWordIndex ?? "-1"),
-              }))
-          );
-
-          const applyStoryProgress = (p: number) => {
-            const activeIdx = p < 0.33 ? 0 : p < 0.66 ? 1 : 2;
-
-            storyChapters.forEach((ch, idx) => {
-              ch.setAttribute("data-active", idx === activeIdx ? "true" : "false");
-            });
-            storyPanels.forEach((panel, idx) => {
-              panel.setAttribute(
-                "data-active",
-                idx === activeIdx ? "true" : "false"
-              );
-            });
-            storyNodes.forEach((node, idx) => {
-              node.setAttribute(
-                "data-active",
-                idx === activeIdx ? "true" : "false"
-              );
-            });
-
-            storyChapters.forEach((_, cIdx) => {
-              const cStart = cIdx === 0 ? 0 : cIdx === 1 ? 0.33 : 0.66;
-              const cEnd = cIdx === 0 ? 0.33 : cIdx === 1 ? 0.66 : 1.0;
-              let lp = 0;
-              if (cIdx < activeIdx) {
-                lp = 1;
-              } else if (cIdx === activeIdx) {
-                lp = Math.max(0, Math.min(1, (p - cStart) / (cEnd - cStart)));
-              }
-
-              const words = chapterWords[cIdx];
-              const total = words.length || 1;
-              const wordProgresses: number[] = [];
-
-              words.forEach((wordEl, wIdx) => {
-                const wStart = (wIdx / total) * 0.78;
-                const wEnd = wStart + 0.14;
-                const wProg = Math.max(
-                  0,
-                  Math.min(1, (lp - wStart) / (wEnd - wStart))
-                );
-                wordProgresses.push(wProg);
-                wordEl.style.setProperty(
-                  "--w-op",
-                  (0.32 + 0.68 * wProg).toFixed(3)
-                );
-              });
-
-              chapterMarks[cIdx].forEach(({ markEl, lastWordIndex }) => {
-                const isLit =
-                  lastWordIndex >= 0 &&
-                  (wordProgresses[lastWordIndex] ?? 0) >= 0.99;
-                if (isLit) {
-                  markEl.setAttribute("data-lit", "true");
-                } else {
-                  markEl.removeAttribute("data-lit");
-                }
-              });
-            });
-          };
-
-          if (storyEl && storyChapters.length === 3) {
-            storyEl.classList.add("story-motion");
-            applyStoryProgress(0);
-
-            const storyState = { p: 0 };
-            gsap.to(storyState, {
-              p: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: storyEl,
-                start: "top 52px",
-                end: "bottom bottom",
-                scrub: 1,
-                invalidateOnRefresh: true,
-                onUpdate: () => applyStoryProgress(storyState.p),
-              },
-              onUpdate: () => applyStoryProgress(storyState.p),
-            });
-          }
-
           return () => {
             heroScene?.classList.remove("hero-scene-active");
             if (heroText) heroText.style.willChange = "auto";
@@ -423,16 +225,6 @@ export default function HomePage() {
             });
             if (featuredWindow) featuredWindow.style.willChange = "auto";
 
-            storyEl?.classList.remove("story-motion");
-            storyChapters.forEach((ch) => ch.removeAttribute("data-active"));
-            storyPanels.forEach((p) => p.removeAttribute("data-active"));
-            storyNodes.forEach((n) => n.removeAttribute("data-active"));
-            chapterWords.forEach((words) => {
-              words.forEach((w) => w.style.removeProperty("--w-op"));
-            });
-            chapterMarks.forEach((marks) => {
-              marks.forEach(({ markEl }) => markEl.removeAttribute("data-lit"));
-            });
           };
         }
       );
@@ -604,33 +396,6 @@ export default function HomePage() {
       velTrigger.kill();
       anim?.cancel();
       marqueeEl.classList.remove("marquee-on");
-    };
-  }, []);
-
-  // Section 8: Featured monitor off-screen pause
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const monitorEl = root.querySelector<HTMLElement>(
-      "[data-featured-monitor]"
-    );
-    if (!monitorEl) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        monitorEl.classList.toggle("is-visible", entry.isIntersecting);
-      },
-      { rootMargin: "150px 0px" }
-    );
-    observer.observe(monitorEl);
-
-    return () => {
-      observer.disconnect();
-      monitorEl.classList.remove("is-visible");
     };
   }, []);
 
@@ -810,17 +575,6 @@ export default function HomePage() {
   const firstName = nameParts[0] || profile.name;
   const lastName = nameParts.slice(1).join(" ");
 
-  const skillCells = [
-    ...Array.from({ length: 3 }, (_, idx) => ({
-      value: profile.languages[idx]?.trim() || "",
-      placeholder: `language ${idx + 1}`,
-    })),
-    ...Array.from({ length: 3 }, (_, idx) => ({
-      value: profile.tools[idx]?.trim() || "",
-      placeholder: `tool ${idx + 1}`,
-    })),
-  ];
-
   return (
     <div ref={rootRef}>
       <noscript>
@@ -849,18 +603,16 @@ export default function HomePage() {
                   </h1>
 
                   <p className="hero-desc">
-                    <span className="block">Third-year ISE student at VVCE, Mysuru.</span>
-                    <span data-slot="name-sentence" className="block">
-                      I like beginning with the friction people have learned to work around.
-                    </span>
+                    <span className="block">{profile.role}.</span>
+                    <span className="block">{profile.tagline}</span>
                   </p>
 
-                  <a href="#work" className="hero-btn">
-                    See my work
+                  <a href={`mailto:${profile.email}`} className="hero-btn">
+                    Email me
                   </a>
                 </div>
 
-                {heroCards.map((card, idx) => {
+                {heroProjects.map((project, idx) => {
                   const k = idx - 2;
                   const dist = Math.abs(k);
                   const topDesktop =
@@ -873,7 +625,7 @@ export default function HomePage() {
 
                   return (
                     <div
-                      key={card.label}
+                      key={project.slug}
                       data-hero-card-track={k}
                       className="hero-card-track"
                       style={
@@ -890,17 +642,7 @@ export default function HomePage() {
                         className="hero-card"
                         style={{ "--card-delay": delay } as CSSProperties}
                       >
-                        {card.image ? (
-                          <img
-                            src={card.image}
-                            alt=""
-                            className="block h-full w-full object-cover"
-                          />
-                        ) : (
-                          <p className="hero-card-caption">
-                            <span className="ph">{card.label}</span>
-                          </p>
-                        )}
+                        <Poster project={project} />
                       </div>
                     </div>
                   );
@@ -916,7 +658,7 @@ export default function HomePage() {
                   </div>
                   <div className="hero-terminal-body">
                     <p><span className="hero-terminal-prompt">$</span> whoami</p>
-                    <p>{profile.name}, {profile.studying}</p>
+                    <p>{profile.name}, {profile.role}</p>
                     <p><span className="hero-terminal-prompt">$</span> ls projects</p>
                     {projects.map((p) => (
                       <p key={p.slug}>
@@ -932,135 +674,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 1: Languages and tools strip */}
-      <section
-        data-section="tools"
-        aria-label="Languages and tools"
-        className="light-band"
-      >
+      {/* 01 Palintrace */}
+      <section id="work" data-section="palintrace" aria-labelledby="heading-palintrace" className="light-band scroll-mt-[52px]">
         <div className="frame">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-          <div className="strip-wrap">
-            <div className="strip-grid">
-              {skillCells.map((cell) => (
-                <div key={cell.placeholder} className="strip-cell">
-                  {cell.value ? (
-                    <span>{cell.value}</span>
-                  ) : (
-                    <span className="ph">{cell.placeholder}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+          {MARKERS}
+          <Heading
+            num="01"
+            label="Palintrace"
+            id="heading-palintrace"
+            lead={
+              <>
+                Palintrace records a browser task once, then replays it without calling the model. When the page changes, it
+                hands control back. When it can’t verify a step that can’t be undone, it asks a human.{" "}
+                <Link to="/projects/palintrace" className="text-link">See how it works</Link>
+              </>
+            }
+          >
+            Agents that know <Px>when to stop.</Px>
+          </Heading>
+          <Palintrace />
         </div>
       </section>
 
-      {/* Section 2: Selected projects marquee */}
-      <section
-        id="work"
-        data-section="work"
-        aria-labelledby="heading-work"
-        className="light-band scroll-mt-[52px]"
-      >
+      {/* 02 Selected work */}
+      <section data-section="work" aria-labelledby="heading-work" className="light-band">
         <div className="frame">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-
-          <div className="intro-block">
-            <div className="intro-header">
-              <div className="intro-copy">
-                <span className="intro-tag" aria-hidden="true">
-                  [01]
-                </span>
-                <h2 id="heading-work" className="intro-heading">
-                  Selected projects
-                </h2>
-                <p className="intro-caption">
-                  {profile.bioParagraphs[0]}
-                </p>
-              </div>
-
-              <Link
-                to="/projects"
-                className="helin-arrow-link inline-flex items-baseline gap-1.5 text-[14px] leading-[1.4] text-[var(--ink-primary)] whitespace-nowrap"
-              >
-                <span>All projects</span>
-                <span aria-hidden="true" className="helin-arrow">
-                  →
-                </span>
-              </Link>
-            </div>
-          </div>
-
+          {MARKERS}
+          <Heading
+            num="02"
+            label="Selected work"
+            id="heading-work"
+            lead={<Link to="/projects" className="text-link">See all projects</Link>}
+          >
+            <Px>Five more</Px> things I built.
+          </Heading>
           <div className="showcase-pad">
             <div data-marquee className="marquee">
               <div data-marquee-track className="marquee-track">
                 <div className="marquee-set">
-                  {marqueeCards.map((card) => (
-                    <div key={`set1-${card.label}`} className="marquee-item">
-                      <div
-                        className={`marquee-card ${
-                          card.image ? "marquee-card-has-img" : ""
-                        }`}
-                      >
-                        {card.image ? (
-                          <img
-                            src={card.image}
-                            alt=""
-                            className="block h-full w-full object-cover object-top"
-                          />
-                        ) : (
-                          <span className="ph text-[14px] leading-[21px]">
-                            {card.label}
-                          </span>
-                        )}
+                  {otherProjects.map((project) => (
+                    <Link key={project.slug} to={`/projects/${project.slug}`} className="marquee-item">
+                      <div className="marquee-card">
+                        <Poster project={project} />
                       </div>
-                      <p className="marquee-caption">{card.label}</p>
-                    </div>
+                      <p className="marquee-caption">{project.category}</p>
+                    </Link>
                   ))}
                 </div>
-
-                <div
-                  data-marquee-duplicate
-                  aria-hidden="true"
-                  inert={true}
-                  className="marquee-set"
-                >
-                  {marqueeCards.map((card) => (
-                    <div key={`set2-${card.label}`} className="marquee-item">
-                      <div
-                        className={`marquee-card ${
-                          card.image ? "marquee-card-has-img" : ""
-                        }`}
-                      >
-                        {card.image ? (
-                          <img
-                            src={card.image}
-                            alt=""
-                            className="block h-full w-full object-cover object-top"
-                          />
-                        ) : (
-                          <span className="ph text-[14px] leading-[21px]">
-                            {card.label}
-                          </span>
-                        )}
+                <div data-marquee-duplicate aria-hidden="true" inert={true} className="marquee-set">
+                  {otherProjects.map((project) => (
+                    <Link key={project.slug} to={`/projects/${project.slug}`} className="marquee-item" tabIndex={-1}>
+                      <div className="marquee-card">
+                        <Poster project={project} />
                       </div>
-                      <p className="marquee-caption">{card.label}</p>
-                    </div>
+                      <p className="marquee-caption">{project.category}</p>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -1069,341 +737,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Empty framed spacer, light (241px) */}
-      <div
-        data-section="spacer-light"
-        aria-hidden="true"
-        className="light-band"
-      >
-        <div className="frame spacer-light">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-
-      {/* Section 7: Dark band (Studying, Looking for, Right now) */}
-      <section
-        data-section="now"
-        aria-labelledby="heading-now"
-        className="dark-band"
-      >
+      {/* 03 Story */}
+      <section data-section="story" aria-labelledby="heading-story" className="light-band">
         <div className="frame">
-          <span
-            className="frame-marker frame-marker-left frame-marker-seam-l2d"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right frame-marker-seam-l2d"
-            aria-hidden="true"
-          />
+          {MARKERS}
+          <Heading num="03" label="My story" id="heading-story">
+            How I <Px>got here.</Px>
+          </Heading>
+          <StoryPills />
+        </div>
+      </section>
 
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [02]
-              </span>
-              <h2 id="heading-now" className="intro-heading">
-                Where I am now
-              </h2>
-            </div>
-          </div>
+      {/* 04 Tools */}
+      <section data-section="tools" aria-labelledby="heading-tools" className="dark-band">
+        <div className="frame">
+          {MARKERS}
+          <Heading num="04" label="How I work" id="heading-tools">
+            The AI tools <Px>I build with.</Px>
+          </Heading>
+          <Tools />
+        </div>
+      </section>
 
-          <div className="now-grid">
-            <div className="now-card">
-              <h3 className="now-card-title">Studying</h3>
-              <p className="now-card-body">
-                {profile.studying.trim() || (
-                  <span className="ph">college, degree and year</span>
-                )}
-              </p>
-            </div>
-
-            <div className="now-card">
-              <h3 className="now-card-title">Right now</h3>
-              <p className="now-card-body">
-                Refining boundary-case scenario replay and graph validation across revisions.
-              </p>
-            </div>
-
-            <div className="now-card now-card-clock">
-              <h3 className="now-card-title">Based in</h3>
-              <p className="now-card-body">{profile.location}</p>
-              <div className="now-clock">
-                <SpiralClock />
-              </div>
-            </div>
+      {/* 05 Cerenetics */}
+      <section data-section="cerenetics" aria-labelledby="heading-cerenetics" className="light-band">
+        <div className="frame">
+          {MARKERS}
+          <Heading num="05" label="Cerenetics" id="heading-cerenetics">
+            I founded Cerenetics. Then I shut it down, <Px>on purpose.</Px>
+          </Heading>
+          <div className="closing">
+            <p>I still had more to learn, so I closed it and went back to building.</p>
+            <p>The next one gets a better engineer.</p>
           </div>
         </div>
       </section>
 
-      {/* Section 8: Featured project frame */}
-      <section
-        data-section="featured"
-        aria-labelledby="heading-featured"
-        className="light-band"
-      >
+      {/* Contact */}
+      <section data-section="cta" aria-labelledby="heading-cta" className="dark-band">
         <div className="frame">
-          <span
-            className="frame-marker frame-marker-left frame-marker-seam-d2l"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right frame-marker-seam-d2l"
-            aria-hidden="true"
-          />
-
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [03]
-              </span>
-              <h2 id="heading-featured" className="intro-heading">
-                Featured project
-              </h2>
-            </div>
-          </div>
-
-          <div className="showcase-pad">
-            <div data-featured-monitor className="featured-monitor featured-monitor-reel">
-              <PillCarousel projects={PORTFOLIO_DATA.showcaseProjects.filter((p) => p.slug !== "cerenetics")} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 9: Story ("How a project goes") */}
-      <section
-        data-section="story"
-        aria-labelledby="heading-story"
-        className="light-band"
-      >
-        <div className="frame">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [04]
-              </span>
-              <h2 id="heading-story" className="intro-heading">
-                How a project goes
-              </h2>
-            </div>
-          </div>
-
-          <div data-story className="story">
-            <div className="story-stage">
-              <div className="story-rail" aria-hidden="true">
-                <span className="story-rail-line" />
-                {STORY_CHAPTERS.map((ch, idx) => (
-                  <span
-                    key={ch.num}
-                    data-story-node={idx}
-                    data-active={idx === 0 ? "true" : "false"}
-                    className="story-rail-node"
-                  >
-                    <span className="story-rail-fill" />
-                  </span>
-                ))}
-              </div>
-
-              <div className="story-visual-frame" aria-hidden="true" />
-
-              {STORY_CHAPTERS.map((ch, chIdx) => {
-                let runningWordIdx = 0;
-
-                return (
-                  <Fragment key={ch.num}>
-                    <div
-                      data-story-chapter={chIdx}
-                      className="story-chapter"
-                    >
-                      <span className="story-num">{ch.num}</span>
-                      <h3 className="story-title">{ch.title}</h3>
-                      <p className="story-para" aria-label={ch.fullText}>
-                        {ch.segments.map((seg, sIdx) => {
-                          const startWordIdx = runningWordIdx;
-                          runningWordIdx += seg.words.length;
-                          const lastWordIdx = runningWordIdx - 1;
-
-                          const wordNodes = seg.words.map((word, wIdx) => (
-                            <Fragment key={`${sIdx}-${wIdx}`}>
-                              {wIdx > 0 ? " " : null}
-                              <span
-                                data-story-word={startWordIdx + wIdx}
-                                className="story-word"
-                              >
-                                {word}
-                              </span>
-                            </Fragment>
-                          ));
-
-                          return (
-                            <Fragment key={sIdx}>
-                              {sIdx > 0 ? " " : null}
-                              {seg.mark ? (
-                                <mark
-                                  aria-hidden="true"
-                                  data-story-mark
-                                  data-last-word-index={lastWordIdx}
-                                  className="story-mark"
-                                >
-                                  {wordNodes}
-                                </mark>
-                              ) : (
-                                <span aria-hidden="true">{wordNodes}</span>
-                              )}
-                            </Fragment>
-                          );
-                        })}
-                      </p>
-                    </div>
-
-                    <div
-                      data-story-panel={chIdx}
-                      className="story-panel-slot"
-                    >
-                      <div className="story-visual">
-                        {ch.panel === "paper" ? (
-                          <div className="story-paper">
-                            <div
-                              className="story-paper-lines"
-                              aria-hidden="true"
-                            >
-                              {Array.from({ length: 8 }, (_, lineIdx) => (
-                                <div
-                                  key={lineIdx}
-                                  className="story-paper-line"
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ) : ch.panel === "code" ? (
-                          <div className="story-code" aria-hidden="true">
-                            {CODE_BAR_WIDTHS.map((width, barIdx) => (
-                              <div
-                                key={barIdx}
-                                className="story-code-bar"
-                                style={
-                                  {
-                                    width,
-                                    "--bar-i": barIdx,
-                                  } as CSSProperties
-                                }
-                              />
-                            ))}
-                          </div>
-                        ) : (
-                          <div className="story-done">
-                            <div className="story-done-card">
-                              <CapsuleStack items={PORTFOLIO_DATA.benefits.items.filter((b) => !/instrument/i.test(b.title + b.description)).slice(0, 5)} palette="amogha" />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </Fragment>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 10: Three about cards */}
-      <section
-        data-section="about"
-        aria-label="About Om"
-        className="light-band"
-      >
-        <div className="frame">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-
-          <div className="about-grid">
-            {ABOUT_CARDS.map((card) => (
-              <Link
-                key={card.title}
-                to="/about"
-                className="about-card"
-              >
-                <div className="about-card-media">
-                  <span className="ph text-[14px]">{card.mediaLabel}</span>
-                </div>
-                <h2 className="about-card-title">{card.title}</h2>
-                <p className="about-card-body">
-                  {card.body}
-                </p>
-                <span className="about-card-link">Read more →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 11: Empty framed spacer (161px) */}
-      <div
-        data-section="spacer-pre-cta"
-        aria-hidden="true"
-        className="light-band"
-      >
-        <div className="frame spacer-pre-cta">
-          <span
-            className="frame-marker frame-marker-left"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right"
-            aria-hidden="true"
-          />
-        </div>
-      </div>
-
-      {/* Section 12: Say hello (dark, centred) */}
-      <section
-        data-section="cta"
-        aria-labelledby="heading-cta"
-        className="dark-band"
-      >
-        <div className="frame">
-          <span
-            className="frame-marker frame-marker-left frame-marker-seam-l2d"
-            aria-hidden="true"
-          />
-          <span
-            className="frame-marker frame-marker-right frame-marker-seam-l2d"
-            aria-hidden="true"
-          />
-
+          {MARKERS}
           <div className="cta-band">
-            <h2 id="heading-cta" className="cta-heading">
-              Say hello
+            <h2 id="heading-cta" className="cta-heading display">
+              Building something <Px>with AI?</Px>
             </h2>
-            <p className="cta-line">
-              Write to me at {profile.email}.
-            </p>
-            <Link to="/contact" className="cta-btn">
-              Contact me
-            </Link>
+            <p className="cta-line">{profile.email}</p>
+            <a href={`mailto:${profile.email}`} className="cta-btn">Email me</a>
           </div>
         </div>
       </section>
@@ -1425,35 +804,17 @@ export default function HomePage() {
               <span>{profile.copyright}</span>
 
               <div className="end-links">
-                {profile.footerLinks.length > 0 ? (
-                  profile.footerLinks.map((item) =>
-                    item.external ? (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="end-footer-link"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.label}
-                        to={item.href}
-                        className="end-footer-link"
-                      >
-                        {item.label}
-                      </Link>
-                    )
-                  )
-                ) : (
-                  <>
-                    <span className="ph end-footer-link">link 1</span>
-                    <span className="ph end-footer-link">link 2</span>
-                    <span className="ph end-footer-link">link 3</span>
-                  </>
-                )}
+                {profile.footerLinks.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="end-footer-link"
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
             </div>
 

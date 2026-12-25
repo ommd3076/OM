@@ -5,20 +5,19 @@ Om is the owner and approves the design. Facts come only from him and from data 
 
 ## Direction
 
-Updated 2026-12-09 00:45 from the owner's goal. This section beats briefs and research notes.
+Updated 2026-12-25 (owner approved). The plan is `docs/PRODUCTION-PLAN.md`; it beats older briefs and notes.
 
-- **Home `/` (changed by the owner, 2026-12-13): an exact replica of the white-and-blue landing page in `C:\ommd3076\Proejcts\AMOGHA` (structure, CSS and motion copied; only Om's real content). It replaces the line below for the `main` variation. See `QUESTIONS.md` 2026-12-13.**
-- ~~Home `/` (superseded):~~ exactly the owner's Figma "Home — Smoked glass" (https://www.figma.com/proto/6btQvlyUyAJgkzmi4QMvnR/Om-Doddamani-%E2%80%94-Portfolio-Home?node-id=3-25&starting-point-node-id=3%3A25): `#000`, 480px column, name Instrument Serif italic 24/29 `#F0EDE8`, Newsreader 18/29, two paragraphs, 32px gaps, scroll cue after 3s, the large smoked-glass "Menu" pill at the bottom, soft optical backdrop. **No portrait.**
-- **Menu:** the Figma pill (on Home, About, Notes) opens a separate full page modelled on the menu of https://www.mariavasilyeva.com/ : huge stacked serif words, small numbering, thin rules, side-edge labels; hover slowly widens and spaces the letters, calm and consistent. No scribbles: black-and-white square pixels. Owner, 2026-12-09 morning: squares must be visible (about 3 to 8 px, replacing the earlier 1x1 / 2x2 for the menu), move dynamically, and never cross the words. Entries Home, Work, About, plus LinkedIn, GitHub, email (no Contact page). Optional subtle sound, off by default.
-- **Projects `/work`:** the existing 7-section page. Never change its look or content; only integrate and update its pill-header links. Orange stays only here.
-- **About:** the most creative page. The pixel portrait (`public/om-portrait.png`) appears ONLY here, with the bottom-right sparkle cropped out; it stays still, with a slow light-sweep shimmer on appear and hover.
-- **Notes:** removed for now (owner, 2026-12-09 about 01:45: "remove entire notes module for now"). No Notes page, link, menu entry or API. This overrides every Notes line above and in the goal. The old code is in git at commit `d509943`; `portfolio-site/data/` stays untouched. Do not rebuild it unless the owner asks.
-- **Opening:** first visit only, under 2s, skippable: tiny white pixels drift on black, settle into his name, resolve into real type.
-- **Pixel details:** black and white only.
-- **Motion rules:** `transform`, `opacity`, `clip-path` or canvas. 60 fps. Every animation has a still version under `prefers-reduced-motion`.
-- **Taste:** quiet minimalism, Indian-tradition richness through rhythm and craft (not themed colour), pixel/techie, slow still motion. No AI slop, placeholders, component-library look, invented copy, or words like "visionary".
+- **Who it is for:** recruiters at early-stage AI companies. Om is an **AI product engineer**, never "full stack". Main action: email him.
+- **Look:** off-white `#fdfcfc`, black `#0b0b0b`, blue `#0062ff`. Saturated colour only in project artwork, the story pills and the dot waves. Rich ornament only on About.
+- **Type:** Inter, plus the pixel font (`WIN95FA`) on one phrase per heading and on numbers. Instrument Serif italic is only for Om's large name.
+- **Home:** hero and scroll scene stay as they are; then Palintrace, selected work, story pills, AI tools, Cerenetics, contact.
+- **References are matched as recorded** (plan section 12), not from memory.
+- **Cerenetics is shut down.** Never write "Founder at Cerenetics" as a current role.
+- **Papers:** accepted ones only, once Om sends the details.
+- **Project artwork:** `portfolio-site/src/site/assets/projects/<slug>.webp` replaces the flat colour automatically.
+- **Motion:** 60 fps, and every animation has a still version under `prefers-reduced-motion`.
+- **Taste:** no AI slop, placeholders, invented copy, or words like "visionary".
 - **Git:** commit locally after each verified milestone, explicit paths only; never `.codex/`, `.env*`, `portfolio-site/data/`. No push, no deploy.
-- **Until 07:00 on 2026-12-09:** work continuously; write `docs/MORNING-REPORT.md` by then.
 
 ## Commands
 
@@ -28,24 +27,7 @@ Updated 2026-12-09 00:45 from the owner's goal. This section beats briefs and re
 
 ## Who does what
 
-| Who | Job |
-|---|---|
-| Main session (Claude Code) | Plan, review, direct, report. Does not write the site's code. |
-| One Haiku subagent at a time (low effort) | Reading, analysis, research, writing briefs, checks. Never code. |
-| AGY (Antigravity) | All code. |
-
-- Never run several agents or builders at once.
-- The main session may code only the specific pieces the owner names.
-
-## Using AGY
-
-1. Haiku writes the full brief to a file in `docs/briefs/`. The main session reads it before sending.
-2. A brief names the goal, files, exact sizes, timings and CSS selectors, what must not change, how to check it, and the report file to write. AGY may not run git, install packages, open `.env` files or save screenshots.
-3. **Browser only** (the owner's rule; never the `agy` terminal): Claude in Chrome, instance `om-solar-crater`, project `OM`, at https://antigravity.google.com/u/4/r/e6ab82eb-d703-4bfa-a356-e905020b49c9-v2 (the bare root opens another account and shows Offline). Send one short paragraph pointing to the brief file.
-
-- Fix rounds: continue the same AGY conversation.
-- **If AGY runs out of quota** (owner's instruction, 2026-12-09): in Brave, switch from the current account (`ommdoddamni30@gmail.com`) to the default account `om.m.d0830@gmail.com` (`/u/0/`). Never type a password or approve a sign-in challenge. Under the default account the instance showed Offline at 00:23, so the desktop app may need that account too.
-- Expect AGY's first pass to be broken even when tests pass. Check it live and send back measured faults.
+Claude Code plans, writes the code and checks it (owner, 2026-12-25). Subagents only when the owner asks, one at a time.
 
 ## Design work
 

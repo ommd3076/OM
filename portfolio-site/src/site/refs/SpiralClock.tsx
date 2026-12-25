@@ -352,7 +352,7 @@ export default function SpiralClock() {
       }
 
       // Numerals 12, 1..11
-      ctx.font = `${numeralFontSize}px "Instrument Serif", Georgia, serif`;
+      ctx.font = `${numeralFontSize}px "WIN95FA", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (let i = 0; i < 12; i++) {
@@ -465,7 +465,7 @@ export default function SpiralClock() {
     reducedMotionQuery.addEventListener('change', onReducedChange);
 
     Promise.all([
-      document.fonts.load('22px "Instrument Serif"'),
+      document.fonts.load('22px "WIN95FA"'),
       document.fonts.load('10px "Geist Mono Variable"'),
       document.fonts.load('10px "Geist Mono"'),
     ])
