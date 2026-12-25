@@ -15,11 +15,11 @@ export default function ProjectDetailPage() {
       <div className="helin-case-container">
         <div className="rounded-[12px] border border-[var(--border-hairline)] bg-white px-6 py-8 sm:px-10 sm:py-10">
           <Link
-            to="/"
+            to="/projects"
             className="inline-flex h-[30px] items-center gap-1.5 rounded-[8px] border border-[rgba(19,19,19,0.12)] px-3 text-[14px] leading-[17.5px] text-[var(--ink-secondary)] transition-colors hover:border-[rgba(19,19,19,0.28)] hover:text-[#131313]"
           >
             <span aria-hidden="true">&larr;</span>
-            <span>Back to home</span>
+            <span>All projects</span>
           </Link>
 
           <header className="mt-10 pb-10 border-b border-[var(--border-hairline)] text-center sm:text-left">

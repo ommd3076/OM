@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Film Stage</title>
+  <style>
+    @font-face {
+      font-family: "Inter Variable";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+      src: url("/fonts/inter.woff2") format("woff2-variations");
+    }
+    @font-face {
+      font-family: "WIN95FA";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("/fonts/win95fa.woff2") format("woff2");
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #fdfcfc;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    canvas {
+      display: block;
+      width: min(100vw, 177.7778vh);
+      height: min(56.25vw, 100vh);
+      background: #fdfcfc;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1600" height="900"></canvas>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('f') || 'palintrace';
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    window.ready = false;
+
+    const load = async () => {
+      await document.fonts.load('500 96px "Inter Variable"');
+      await document.fonts.load('400 48px "WIN95FA"');
+      await document.fonts.ready;
+      const mod = await import(`./scenes/${slug}.js`);
+      window.filmMeta = { duration: mod.duration, poster: mod.poster, slug };
+      window.seek = (t) => {
+        const clamped = ((t % mod.duration) + mod.duration) % mod.duration;
+        mod.draw(ctx, t >= mod.duration ? mod.duration : clamped);
+      };
+      mod.draw(ctx, mod.poster);
+      window.ready = true;
+
+      if (!params.has('render')) {
+        let start = performance.now();
+        const tick = (now) => {
+          const t = ((now - start) / 1000) % mod.duration;
+          mod.draw(ctx, t);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    };
+
+    load().catch((err) => {
+      console.error(err);
+      window.filmError = String(err);
+    });
+  </script>
+</body>
+</html>

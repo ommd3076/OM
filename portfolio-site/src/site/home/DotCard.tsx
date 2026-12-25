@@ -5,7 +5,7 @@ import { createQuad, fit, prefersReduced, rgb, type Quad } from "./gl";
 // lets the new face resolve behind it (refs/Screen Recording 2026-12-12 072233.mp4).
 const FRAG = `
 precision highp float;
-uniform vec2 uRes; uniform float uDpr; uniform vec2 uO; uniform float uR; uniform float uRest;
+uniform vec2 uRes; uniform float uDpr; uniform vec2 uO; uniform float uR; uniform float uRest; uniform float uT;
 uniform vec3 uA; uniform vec3 uB; uniform vec3 uC;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 void main(){
@@ -18,7 +18,9 @@ void main(){
   float front = smoothstep(-46.0 * h, 26.0, behind);
   float body = front * (1.0 - smoothstep(70.0, 250.0, behind + 60.0 * h));
   vec2 e = min(c, uRes - c);
-  float edge = 1.0 - smoothstep(0.0, 44.0, min(e.x, e.y) + 26.0 * h);
+  // The dots left at the edges never stop: two slow swells travel round the card.
+  float swell = 0.5 + 0.5 * sin(uT * 1.5 + (c.x - c.y) * 0.017 + 0.7 * sin(uT * 0.6 + c.y * 0.021));
+  float edge = 1.0 - smoothstep(0.0, 14.0 + 30.0 * swell, min(e.x, e.y) + 18.0 * h);
   float k = max(body, edge * front * uRest);
   float r = cell * 0.5 * sqrt(clamp(k, 0.0, 1.0)) * 0.92;
   float dotA = r < 0.35 ? 0.0 : 1.0 - smoothstep(r - 0.6, r + 0.4, distance(p, c));
@@ -35,6 +37,8 @@ const WAVE_MS = 1500;
 
 export interface DotCardProps {
   className?: string;
+  /** Stays on the card while the faces change. */
+  head: ReactNode;
   before: ReactNode;
   after: ReactNode;
   action: string;
@@ -44,7 +48,7 @@ export interface DotCardProps {
   autoplay?: boolean;
 }
 
-export default function DotCard({ className = "", before, after, action, undo, colors, autoplay }: DotCardProps) {
+export default function DotCard({ className = "", head, before, after, action, undo, colors, autoplay }: DotCardProps) {
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -53,6 +57,9 @@ export default function DotCard({ className = "", before, after, action, undo, c
   const quad = useRef<Quad | null>(null);
   const raf = useRef(0);
   const touched = useRef(false);
+  const waving = useRef(false);
+  const visible = useRef(false);
+  const idle = useRef<() => void>(() => {});
 
   useEffect(
     () => () => {
@@ -91,6 +98,7 @@ export default function DotCard({ className = "", before, after, action, undo, c
     q.set("uB", ...rgb(colors[1]));
     q.set("uC", ...rgb(colors[2]));
     setBusy(true);
+    waving.current = true;
     const t0 = performance.now();
     const frame = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - t0) / WAVE_MS));
@@ -98,18 +106,44 @@ export default function DotCard({ className = "", before, after, action, undo, c
       const r = e * reach;
       el.style.setProperty("--r", `${r.toFixed(1)}px`);
       q.set("uR", r);
-      q.set("uRest", 0.9 - 0.45 * t);
+      q.set("uRest", 0.9 - 0.35 * t);
+      q.set("uT", now / 1000);
       q.draw();
       if (t < 1) raf.current = requestAnimationFrame(frame);
       else {
         setOn((v) => !v);
         setBusy(false);
+        waving.current = false;
+        idle.current();
       }
+    };
+    idle.current = () => {
+      cancelAnimationFrame(raf.current);
+      const loop = (now: number) => {
+        if (waving.current || !visible.current) return;
+        fit(cv);
+        q.set("uT", now / 1000);
+        q.draw();
+        raf.current = requestAnimationFrame(loop);
+      };
+      raf.current = requestAnimationFrame(loop);
     };
     cancelAnimationFrame(raf.current);
     el.style.setProperty("--r", "0px");
     raf.current = requestAnimationFrame(frame);
   }, [colors]);
+
+  // The idle loop only runs while the card is on screen.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      visible.current = Boolean(e?.isIntersecting);
+      if (visible.current && !waving.current) idle.current();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const el = root.current;
@@ -141,6 +175,7 @@ export default function DotCard({ className = "", before, after, action, undo, c
 
   return (
     <div ref={root} className={`dot-card ${className}`}>
+      <div className="dot-head">{head}</div>
       <div className="dot-faces" aria-live="polite">
         {face(before, !on)}
         {face(after, on)}

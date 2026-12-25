@@ -1,0 +1,59 @@
+/* The room: a pale wall and a steel table edge. Everything on the screen is measured in cqw,
+   so the layout is the same picture at every size. */
+.mon-scroll { position: relative; }
+.mon-pin { position: sticky; top: var(--nav-height); height: calc(100svh - var(--nav-height)); display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  background: linear-gradient(#eceded 0 calc(100% - 92px), #b9bcbd calc(100% - 92px), #d3d5d6 calc(100% - 88px), #c4c7c8); }
+.mon { --w: min(1240px, calc(100vw - 64px), calc((100svh - var(--nav-height) - 150px) * 1.6)); position: relative; z-index: 1; flex: none; width: var(--w); margin-top: 22px; padding: 12px; border-radius: 18px; background: #131313; }
+.mon-screen { position: relative; aspect-ratio: 16 / 10; container-type: size; overflow: hidden; border-radius: 7px; background: var(--bg-canvas); }
+.mon-stand { flex: 1; min-height: 0; width: 210px; margin-bottom: 58px; background: linear-gradient(90deg, #9b9fa1, #cfd2d3 18% 82%, #9b9fa1); border-bottom: 7px solid #8d9193; }
+
+.mon-v, .mon-h { position: absolute; top: 0; left: 0; background: rgba(19, 19, 19, 0.16); transition: transform 1100ms cubic-bezier(0.7, 0, 0.1, 1); }
+.mon-v { width: 1px; height: 100%; transform: translateX(calc(var(--p) * 1cqw)); }
+.mon-h { width: 100%; height: 1px; transform: translateY(calc(var(--p) * 1cqh)); }
+.mon-x { position: absolute; top: -7px; left: -7px; width: 15px; height: 15px; transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.1, 1);
+  background: linear-gradient(#131313, #131313) 50% 50% / 15px 1px no-repeat, linear-gradient(#131313, #131313) 50% 50% / 1px 15px no-repeat; }
+
+.mon-film { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 16 / 9; transform-origin: 0 0; transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqh)) scale(var(--s)); transition: transform 1150ms cubic-bezier(0.7, 0, 0.1, 1) 60ms; overflow: hidden; background: #131313; }
+.mon-film > div { position: absolute; inset: 0; z-index: 0; clip-path: inset(0 0 0 100%); transition: clip-path 0s 1150ms; }
+.mon-film > .is-on { z-index: 1; clip-path: inset(0); transition: clip-path 900ms cubic-bezier(0.7, 0, 0.1, 1) 180ms; }
+.mon-film video, .stack-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mon-film .poster-title { font-size: 7cqw; } .mon-film .poster-line { font-size: 3cqw; } .mon-film .poster-copy { padding: 3cqw; }
+/* A hairline round the film, since most films have a paper background. */
+.mon-film::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #131313; pointer-events: none; }
+
+.mon-text > div { position: absolute; z-index: 2; }
+.mon-text p, .mon-text h2 { overflow: hidden; }
+.mon-text :is(p, h2) > span { display: block; animation: monIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.mon-text.is-out :is(p, h2) > span { animation: monOut 300ms cubic-bezier(0.7, 0, 0.84, 0) both; }
+.mon-title { width: 36cqw; }
+.mon-title h2 { padding-bottom: 0.08em; font-family: "WIN95FA", var(--font-ui); font-weight: 400; font-size: 5.4cqw; line-height: 0.98; letter-spacing: -0.03em; -webkit-font-smoothing: none; }
+.mon-title p { margin-top: 0.8cqw; font-size: max(14px, 1.4cqw); line-height: 1.5; color: var(--ink-secondary); }
+.mon-title h2 > span { animation-delay: 420ms; } .mon-title p > span { animation-delay: 490ms; }
+.mon-body { width: 27cqw; font-size: max(14px, 1.5cqw); line-height: 1.55; }
+.mon-body p:first-child { margin-bottom: 0.8cqw; font-size: max(16px, 2cqw); line-height: 1.3; letter-spacing: -0.02em; }
+.mon-body p:nth-child(1) > span { animation-delay: 560ms; } .mon-body p:nth-child(2) > span { animation-delay: 620ms; } .mon-body p:nth-child(3) > span { animation-delay: 670ms; } .mon-body p:nth-child(4) > span { animation-delay: 720ms; }
+.mon-body a, .stack-links a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.mon-body a:hover, .stack-links a:hover { color: var(--blue); }
+.mon-fact { display: flex; align-items: baseline; gap: 1.2cqw; width: 33cqw; padding-top: 0.6cqw; }
+.mon-fact p:first-child { flex: none; font-family: "WIN95FA", monospace; font-size: 4.6cqw; line-height: 1; letter-spacing: -0.02em; -webkit-font-smoothing: none; }
+.mon-fact p:last-child { font-size: max(14px, 1.4cqw); line-height: 1.4; color: var(--ink-secondary); text-wrap: balance; }
+.mon-fact p:first-child > span { animation-delay: 700ms; } .mon-fact p:last-child > span { animation-delay: 780ms; }
+.mon-text.is-out * { animation-delay: 0ms !important; }
+@keyframes monIn { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes monOut { from { transform: none; } to { transform: translateY(-105%); } }
+
+.mon-index { position: absolute; z-index: 2; bottom: 14px; display: flex; gap: 4px; }
+.mon-index button { height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; color: rgba(19, 19, 19, 0.72); cursor: pointer; transition: background-color 200ms, color 200ms; }
+.mon-index button:hover { color: #131313; }
+.mon-index button[aria-current] { background: #131313; color: #fff; }
+.mon-pin :is(a, button):focus-visible, .stack a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.stack-h1 { padding: 40px 20px 28px; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 400; }
+.stack { display: grid; gap: 64px; padding: 0 20px 72px; max-width: 760px; margin-inline: auto; }
+.stack-film { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; border: 1px solid var(--card-border); }
+.stack h2 { margin-top: 18px; font-family: "WIN95FA", var(--font-ui); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: -0.02em; -webkit-font-smoothing: none; }
+.stack-line { margin-top: 10px; font-size: 18px; line-height: 26px; }
+.stack-fact { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink-secondary); }
+.stack-fact strong { font-family: "WIN95FA", monospace; font-weight: 400; font-size: 24px; color: var(--ink-primary); -webkit-font-smoothing: none; }
+.stack-links { margin-top: 6px; display: flex; gap: 24px; font-size: 16px; }
+.stack-links a { display: inline-flex; align-items: center; min-height: 44px; }

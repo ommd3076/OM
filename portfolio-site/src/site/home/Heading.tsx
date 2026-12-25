@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "./home.css";
 
 /** Audienceful's heading: Inter, with one phrase in the pixel font. */
 export function Px({ children }: { children: ReactNode }) {

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import "./about.css";
 
 // Original drawings. The rules (nested cusped shapes, one opening inside another) come from
-// Mughal arches and carpet medallions; no outside artwork is used.
+// carpet medallions; no outside artwork is used.
 const RED = "#7a1420";
 const DEEP = "#4a0a12";
 const CREAM = "#f3e8d2";
@@ -27,51 +27,6 @@ function useOpen<T extends Element>() {
     return () => io.disconnect();
   }, []);
   return ref;
-}
-
-/** Cusped arch standing on y = 0, centred on x = 0. */
-function arch(w: number, h: number) {
-  const x = (v: number) => (v * w).toFixed(1);
-  const y = (v: number) => (-v * h).toFixed(1);
-  const r = (w * 0.17).toFixed(1);
-  const a = (px: number, py: number) => `A${r} ${r} 0 0 1 ${x(px)} ${y(py)}`;
-  return [
-    `M${x(-0.5)} 0V${y(0.62)}`,
-    a(-0.42, 0.75),
-    a(-0.26, 0.855),
-    `C${x(-0.14)} ${y(0.87)} ${x(-0.04)} ${y(0.92)} 0 ${y(1)}`,
-    `C${x(0.04)} ${y(0.92)} ${x(0.14)} ${y(0.87)} ${x(0.26)} ${y(0.855)}`,
-    a(0.42, 0.75),
-    a(0.5, 0.62),
-    "V0Z",
-  ].join("");
-}
-
-const ARCHES = [
-  { w: 640, h: 760, fill: BLUE },
-  { w: 560, h: 684, fill: TURQ },
-  { w: 536, h: 660, fill: DEEP },
-  { w: 452, h: 578, fill: CREAM },
-  { w: 432, h: 558, fill: RED },
-  { w: 352, h: 478, fill: CREAM },
-];
-const INNER = arch(334, 460);
-
-export function ArchPortrait({ src, alt }: { src: string; alt: string }) {
-  const ref = useOpen<SVGSVGElement>();
-  return (
-    <svg ref={ref} className="arches" viewBox="-330 -780 660 780" role="img" aria-label={alt}>
-      <defs>
-        <clipPath id="arch-window">
-          <path d={INNER} />
-        </clipPath>
-      </defs>
-      {ARCHES.map((a, i) => (
-        <path key={a.w} className="arch" d={arch(a.w, a.h)} fill={a.fill} style={{ transitionDelay: `${(ARCHES.length - 1 - i) * 130}ms` }} />
-      ))}
-      <image href={src} x="-190" y="-470" width="380" height="490" preserveAspectRatio="xMidYMin slice" clipPath="url(#arch-window)" style={{ imageRendering: "pixelated" }} />
-    </svg>
-  );
 }
 
 const at = (r: number, a: number) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;

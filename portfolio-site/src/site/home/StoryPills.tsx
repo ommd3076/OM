@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createQuad, fit, prefersReduced, rgb, type Quad } from "./gl";
 
 // Vertical pill carousel, matched to refs/Screen Recording 2026-12-13 005744.mp4:
-// clean centre pill, edge pills pulled through a lens with colour fringes, each step a
-// fast start and a long landing (settles at about 1.6 s).
+// clean centre pill, edge pills pulled through a lens with colour fringes. Scroll moves it,
+// slowly on purpose (owner, 2026-12-25): each chapter holds, then hands over to the next.
 interface Chapter {
   when: string;
   title: string;
@@ -67,11 +67,16 @@ const CHAPTERS: Chapter[] = [
 const N = CHAPTERS.length;
 const PILL_W = 220;
 const PILL_H = 296;
-const STEP_MS = 1600;
 const OUT_MS = 280;
+/** Share of each chapter's scroll where the pill stays still. */
+const HOLD = 0.55;
 
-/** Time to read a chapter: the text lands first, then about 200 words a minute. */
-const dwell = (c: Chapter) => 2600 + c.body.split(" ").length * 300;
+/** Scroll progress, in chapters, to pill position: flat while reading, eased in between. */
+const track = (v: number) => {
+  const i = Math.min(N - 1, Math.floor(v));
+  const t = Math.max(0, (v - i - HOLD) / (1 - HOLD));
+  return Math.min(N - 1, i + t * t * (3 - 2 * t));
+};
 
 const FRAG = `
 precision highp float;
@@ -151,28 +156,15 @@ function drawAtlas(): HTMLCanvasElement {
   return c;
 }
 
-const settle = (t: number) => {
-  // Short ramp up, then a long exponential landing.
-  const ramp = 0.1;
-  const k = 6.5;
-  const raw = (v: number) =>
-    v < ramp ? (v * v) / (2 * ramp) : ramp / 2 + (1 - Math.exp(-k * (v - ramp))) / k;
-  return raw(t) / raw(1);
-};
-
 export default function StoryPills() {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [index, setIndex] = useState(0); // where the pills are heading
   const [shown, setShown] = useState(0); // which text is on screen
-  const [leaving, setLeaving] = useState(false);
   const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [held, setHeld] = useState(false);
+  const leaving = index !== shown;
   const pos = useRef(0);
-  const slot = useRef(0);
   const paint = useRef<() => void>(() => {});
-  const raf = useRef(0);
 
   // WebGL setup
   useEffect(() => {
@@ -213,113 +205,102 @@ export default function StoryPills() {
     };
   }, []);
 
-  const step = useCallback((dir: 1 | -1) => {
-    slot.current += dir;
-    const next = ((slot.current % N) + N) % N;
-    setIndex(next);
-    cancelAnimationFrame(raf.current);
-    if (prefersReduced()) {
-      pos.current = slot.current;
-      paint.current();
-      setShown(next);
-      return;
-    }
-    setLeaving(true);
-    const from = pos.current;
-    const to = slot.current;
-    const t0 = performance.now();
-    const frame = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - t0) / STEP_MS));
-      pos.current = from + (to - from) * settle(t);
-      paint.current();
-      if (t < 1) raf.current = requestAnimationFrame(frame);
+  // Scroll drives the pills. A little lag keeps a mouse wheel from making it jump.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || prefersReduced()) return;
+    let raf = 0;
+    let last = 0;
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const pin = el.firstElementChild as HTMLElement;
+      const room = el.offsetHeight - pin.offsetHeight;
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      const v = Math.min(1, Math.max(0, (top - el.getBoundingClientRect().top) / room)) * N;
+      const goal = track(v);
+      const next = pos.current + (goal - pos.current) * (1 - Math.pow(0.004, dt));
+      if (Math.abs(next - pos.current) > 0.0002) {
+        pos.current = next;
+        paint.current();
+        setIndex(Math.round(next));
+      }
+      raf = requestAnimationFrame(loop);
     };
-    raf.current = requestAnimationFrame(frame);
+    const io = new IntersectionObserver(([e]) => {
+      setInView(Boolean(e?.isIntersecting));
+      cancelAnimationFrame(raf);
+      if (e?.isIntersecting) {
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+      }
+    });
+    io.observe(el);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, []);
-
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   // Old text leaves, then the new text writes itself in.
   useEffect(() => {
-    if (!leaving) return;
-    const t = window.setTimeout(() => {
-      setShown(index);
-      setLeaving(false);
-    }, OUT_MS);
+    if (index === shown) return;
+    const t = window.setTimeout(() => setShown(index), OUT_MS);
     return () => window.clearTimeout(t);
-  }, [leaving, index]);
-
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(Boolean(e?.isIntersecting)), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const running = inView && !paused && !held && !leaving;
-  useEffect(() => {
-    if (!running || prefersReduced()) return;
-    const t = window.setTimeout(() => step(1), dwell(CHAPTERS[shown]));
-    return () => window.clearTimeout(t);
-  }, [running, shown, step]);
+  }, [index, shown]);
 
   const ch = CHAPTERS[shown];
   const live = inView && !leaving;
   let n = 0;
 
   return (
-    <div
-      ref={root}
-      className="pills"
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="My story"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-    >
-      <div className={`pills-head ${live ? "is-in" : ""} ${leaving ? "is-out" : ""}`} key={`h${shown}`}>
-        <p className="pills-when">{ch.when}</p>
-        <h3 className="pills-title" aria-label={ch.title}>
-          {ch.title.split(" ").map((word, wi) => (
-            <span className="pills-word" aria-hidden="true" key={wi}>
-              {[...word].map((c, ci) => (
-                <span className="pills-char" style={{ animationDelay: `${n++ * 34}ms` }} key={ci}>
-                  {c}
+    <>
+      <div ref={root} className="pills-scroll" style={{ height: `calc(100svh + ${N * 85}svh)` }} aria-hidden="true">
+        <div className="pills">
+          <div className={`pills-head ${live ? "is-in" : ""} ${leaving ? "is-out" : ""}`} key={`h${shown}`}>
+            <p className="pills-when">{ch.when}</p>
+            <p className="pills-title">
+              {ch.title.split(" ").map((word, wi) => (
+                <span className="pills-word" key={wi}>
+                  {[...word].map((c, ci) => (
+                    <span className="pills-char" style={{ animationDelay: `${n++ * 34}ms` }} key={ci}>
+                      {c}
+                    </span>
+                  ))}
                 </span>
               ))}
-            </span>
-          ))}
-        </h3>
-      </div>
+            </p>
+          </div>
 
-      <div className="pills-stage">
-        <canvas ref={canvas} aria-hidden="true" />
-        <span className="pills-corner tl" aria-hidden="true">Om</span>
-        <span className="pills-corner tr" aria-hidden="true">Story</span>
-        <span className="pills-corner bl" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-        <span className="pills-corner br" aria-hidden="true">{String(N).padStart(2, "0")}</span>
-      </div>
+          <div className="pills-stage">
+            <canvas ref={canvas} />
+            <span className="pills-corner bl">{index + 1}</span>
+            <span className="pills-corner br">{N}</span>
+          </div>
 
-      <div className={`pills-body ${live ? "is-in" : ""} ${leaving ? "is-out" : ""}`} key={`b${shown}`}>
-        <p aria-label={ch.body}>
-          {ch.body.split(" ").map((word, i) => (
-            <span aria-hidden="true" key={i}>
-              <span className="pills-bw" style={{ animationDelay: `${420 + i * 55}ms` }}>
-                {word}
-              </span>{" "}
-            </span>
-          ))}
-        </p>
+          <div className={`pills-body ${live ? "is-in" : ""} ${leaving ? "is-out" : ""}`} key={`b${shown}`}>
+            <p>
+              {ch.body.split(" ").map((word, i) => (
+                <span key={i}>
+                  <span className="pills-bw" style={{ animationDelay: `${360 + i * 55}ms` }}>
+                    {word}
+                  </span>{" "}
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
       </div>
-
-      <div className="pills-controls">
-        <button type="button" onClick={() => step(-1)} aria-label="Previous chapter">←</button>
-        <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
-          {paused ? "Play" : "Pause"}
-        </button>
-        <button type="button" onClick={() => step(1)} aria-label="Next chapter">→</button>
-      </div>
-    </div>
+      {/* The same story as plain text: for screen readers, and on screen with reduced motion. */}
+      <ol className="pills-plain">
+        {CHAPTERS.map((c) => (
+          <li key={c.title}>
+            <p className="pills-when">{c.when}</p>
+            <h3 className="pills-title">{c.title}</h3>
+            <p>{c.body}</p>
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

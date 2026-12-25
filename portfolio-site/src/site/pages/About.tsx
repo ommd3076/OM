@@ -1,159 +1,93 @@
-import { Link } from "react-router-dom";
-import { profile, projects } from "../data/portfolio";
-import { ArchPortrait, CarpetEdge, Medallion } from "../about/Ornament";
-import SpiralClock from "../refs/SpiralClock";
+import ganesha from "../assets/ganesha.webp";
+import { profile } from "../data/portfolio";
+import { CarpetEdge, Medallion } from "../about/Ornament";
+import { Px } from "../home/Heading";
 
-// About, built only from AMOGHA's Home sections (intro block, dark now band, about cards,
-// projects rows, say hello). Every fact comes from the owner (CLAUDE.md) or src/data/portfolio.ts.
+// Structure from helin.design/about-me (docs/rework/PLAN.md). Facts come from the owner (CLAUDE.md).
+const READS = [
+  { topic: "Neuroscience", where: "Neuroscience News, PNAS, Frontiers" },
+  { topic: "Psychology", where: "Psychology Today" },
+  { topic: "How people learn", where: "Harvard Business Review" },
+  { topic: "Science", where: "Nature, ScienceDaily" },
+  { topic: "Technology", where: "MIT Technology Review" },
+  { topic: "Old books", where: "Project Gutenberg, the Bhagavad Gita" },
+];
+
 const FACTS = [
-  { title: "Research", body: "Doing research since my first semester." },
-  { title: "Cerenetics", body: "I founded it. Then I shut it down, on purpose, to learn more." },
-] as const;
+  { title: "Now", body: "Building Palintrace and Tact, and looking for an early AI team to join." },
+  { title: "Since 2023", body: "Building AI products." },
+  { title: "Since my first semester", body: "Doing research." },
+  { title: "Studying", body: "Information Science and Engineering, third year, at VVCE in Mysuru." },
+];
 
 export default function AboutPage() {
   return (
     <div className="about-page">
-      <section aria-labelledby="heading-about" className="light-band">
-        <div className="frame">
-          <span className="frame-marker frame-marker-left" aria-hidden="true" />
-          <span className="frame-marker frame-marker-right" aria-hidden="true" />
-          <div className="about-hero">
-            <div className="about-hero-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [01]
-              </span>
-              <h1 id="heading-about" className="hero-name about-hero-name">
-                {profile.name}
-              </h1>
-              <p className="hero-desc about-hero-desc">
-                <span className="block">{profile.role}.</span>
-                <span className="block">{profile.tagline}</span>
-              </p>
-            </div>
-            <ArchPortrait src="/om-portrait.png" alt={`Portrait of ${profile.name}`} />
-          </div>
+      <section aria-labelledby="heading-about" className="ab-hello">
+        <img src={ganesha} alt="Ganesha" width={88} height={88} />
+        <p className="ab-role">
+          {profile.role}
+          <br />
+          {profile.location}
+        </p>
+        <h1 id="heading-about">
+          <span>Hello, I’m</span> <span className="ab-name">{profile.name}</span>
+        </h1>
+        <div className="ab-copy">
+          <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product in 2023.</p>
+          <p>Building shows me what works. Research makes me prove it.</p>
         </div>
-        <CarpetEdge />
       </section>
 
-      <section aria-labelledby="heading-now" className="dark-band">
-        <div className="frame">
-          <span className="frame-marker frame-marker-left" aria-hidden="true" />
-          <span className="frame-marker frame-marker-right" aria-hidden="true" />
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [02]
-              </span>
-              <h2 id="heading-now" className="intro-heading">
-                Where I am now
-              </h2>
+      <CarpetEdge />
+
+      <section aria-labelledby="heading-reads" className="ab-block">
+        <h2 id="heading-reads" className="ab-h2">
+          I read well <Px>outside of code.</Px>
+        </h2>
+        <dl className="ab-list">
+          {READS.map((r) => (
+            <div key={r.topic}>
+              <dt>{r.topic}</dt>
+              <dd>{r.where}</dd>
             </div>
-          </div>
-          <div className="now-grid">
-            <div className="now-card">
-              <h3 className="now-card-title">Studying</h3>
-              <p className="now-card-body">{profile.studying}</p>
-            </div>
-            <div className="now-card">
-              <h3 className="now-card-title">Right now</h3>
-              <p className="now-card-body">
-                Building Palintrace and Tact, and looking for an early AI team to join.
-              </p>
-            </div>
-            <div className="now-card now-card-clock">
-              <h3 className="now-card-title">Based in</h3>
-              <p className="now-card-body">{profile.location}</p>
-              <div className="now-clock">
-                <SpiralClock />
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="heading-facts" className="ab-short">
+        <div>
+          <h2 id="heading-facts" className="ab-h2">In short</h2>
+          <dl>
+            {FACTS.map((f) => (
+              <div key={f.title}>
+                <dt>{f.title}</dt>
+                <dd>{f.body}</dd>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="heading-facts" className="light-band">
-        <div className="frame">
-          <span className="frame-marker frame-marker-left" aria-hidden="true" />
-          <span className="frame-marker frame-marker-right" aria-hidden="true" />
-          <div className="intro-block">
-            <div className="intro-copy">
-              <span className="intro-tag" aria-hidden="true">
-                [03]
-              </span>
-              <h2 id="heading-facts" className="intro-heading">
-                In short
-              </h2>
-            </div>
-          </div>
-          <div className="facts">
-            <dl>
-              {FACTS.map((fact) => (
-                <div key={fact.title}>
-                  <dt>{fact.title}</dt>
-                  <dd>{fact.body}</dd>
-                </div>
-              ))}
-            </dl>
-            <Medallion />
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="heading-projects" className="light-band">
-        <div className="frame">
-          <span className="frame-marker frame-marker-left" aria-hidden="true" />
-          <span className="frame-marker frame-marker-right" aria-hidden="true" />
-          <div className="intro-block">
-            <div className="intro-header">
-              <div className="intro-copy">
-                <span className="intro-tag" aria-hidden="true">
-                  [04]
-                </span>
-                <h2 id="heading-projects" className="intro-heading">
-                  Projects
-                </h2>
-              </div>
-              <Link
-                to="/projects"
-                className="helin-arrow-link inline-flex items-baseline gap-1.5 text-[14px] leading-[1.4] text-[var(--ink-primary)] whitespace-nowrap"
-              >
-                <span>All projects</span>
-                <span aria-hidden="true" className="helin-arrow">
-                  →
-                </span>
-              </Link>
-            </div>
-          </div>
-          <div className="about-rows">
-            {projects.map((project, idx) => (
-              <Link key={project.slug} to={`/projects/${project.slug}`} className="about-row">
-                <span className="type-body tabular-nums">{String(idx + 1).padStart(2, "0")}</span>
-                <span className="type-caption text-right">
-                  <span className="text-[var(--ink-primary)]">{project.title}</span>
-                  <span aria-hidden="true">{"  "}</span>
-                  <span className="text-[var(--ink-secondary)]">{project.category}</span>
-                </span>
-              </Link>
             ))}
-          </div>
+          </dl>
         </div>
+        <Medallion />
       </section>
 
-      <section aria-labelledby="heading-cta" className="dark-band">
-        <div className="frame">
-          <span className="frame-marker frame-marker-left" aria-hidden="true" />
-          <span className="frame-marker frame-marker-right" aria-hidden="true" />
-          <div className="cta-band">
-            <h2 id="heading-cta" className="cta-heading">
-              Say hello
-            </h2>
-            <p className="cta-line">{profile.email}</p>
-            <a href={`mailto:${profile.email}`} className="cta-btn">
-              Email me
-            </a>
-          </div>
-        </div>
+      <section aria-label="What I live by" className="ab-worship">
+        <p>
+          Work is <Px>worship.</Px>
+        </p>
+      </section>
+
+      <section id="contact" aria-labelledby="heading-contact" className="ab-contact">
+        <h2 id="heading-contact" className="ab-h2">
+          Building something <Px>with AI?</Px>
+        </h2>
+        <a className="ab-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul>
+          {profile.footerLinks.filter((l) => l.href.startsWith("http")).map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

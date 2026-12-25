@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 export function LenisGsapSync() {
-  const pathname = useLocation().pathname;
+  const { pathname, hash, key } = useLocation();
   const lenisRef = useRef<import("lenis").default | null>(null);
 
   useEffect(() => {
@@ -67,19 +67,22 @@ export function LenisGsapSync() {
   }, []);
 
   useEffect(() => {
-    // Scroll to top cleanly on route change unless hash anchor is targeted
-    if (!window.location.hash) {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      }
+    // A new page starts at the top, unless the link points at a section of it.
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) {
+      const smooth = Boolean(lenisRef.current) && window.scrollY > 0;
+      if (smooth) lenisRef.current?.scrollTo(target, { offset: -52 });
+      else window.scrollTo(0, window.scrollY + target.getBoundingClientRect().top - 52);
+    } else if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
     const id = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
     });
     return () => cancelAnimationFrame(id);
-  }, [pathname]);
+  }, [pathname, hash, key]);
 
   return null;
 }

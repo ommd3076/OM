@@ -160,3 +160,11 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Each Palintrace number names its source under the cards. The dialog card shows designed behaviour, not a recorded run.
 - The numbered tags stay although the design skills advise against them: they come from the approved Audienceful reference.
 - Waiting on Om: six images, paper details, resume, the site's web address (needed for the share image), a small Shiva for About.
+
+## 2026-12-26 rework: my calls, easy to change
+- The tool list is `portfolio-site/src/site/data/tools.ts`. It mixes installed apps, stacks from his repos and bookmarked tools; Om to remove any he does not know. If the length changes, change `TOOL_COUNT` in `Home.tsx`.
+- Reading topics on About come from sites in his bookmarks (`READS` in `About.tsx`). Om to confirm.
+- The portrait and the arch around it left About, because Helin's structure opens with text. Both are in git.
+- Ganesha is the gold line drawing from the SOMU website.
+- One number per project on the Projects screen (`fact` in `portfolio.ts`), all from his READMEs.
+- Story speed: change `N * 85` in `StoryPills.tsx`.

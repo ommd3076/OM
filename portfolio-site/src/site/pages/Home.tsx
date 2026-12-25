@@ -3,20 +3,26 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "react-router-dom";
 import {
+  lazy,
+  Suspense,
   useEffect,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
-import { heroProjects, otherProjects, profile, projects } from "../data/portfolio";
+import { heroProjects, profile } from "../data/portfolio";
+import FieldScreen from "../home/FieldScreen";
 import Heading, { Px } from "../home/Heading";
 import Palintrace from "../home/Palintrace";
 import Poster from "../home/Poster";
 import StoryPills from "../home/StoryPills";
-import Tools from "../home/Tools";
 import "../home/home.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ToolsBand = lazy(() => import("../home/ToolsBand"));
+/** Length of TOOLS in data/tools.ts, kept here so the logos load only when needed. */
+const TOOL_COUNT = 105;
 
 function cubicBezierEase(x1: number, y1: number, x2: number, y2: number) {
   const cx = 3 * x1;
@@ -62,7 +68,7 @@ export default function HomePage() {
   const glowRef = useRef<HTMLSpanElement>(null);
   const [glowMode, setGlowMode] = useState<GlowMode>("none");
 
-  // Main GSAP scroll scenes (Hero sticky wave + Story sticky chapters + Footer giant name entrance)
+  // Scroll scenes: hero cards and screen, footer name entrance
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -106,7 +112,6 @@ export default function HomePage() {
         () => {
           // Section 0: Hero scroll scene
           const heroScene = root.querySelector<HTMLElement>("[data-hero-scene]");
-          const heroText = root.querySelector<HTMLElement>("[data-hero-text]");
           const tracks = gsap.utils.toArray<HTMLElement>(
             "[data-hero-card-track]",
             root
@@ -115,23 +120,21 @@ export default function HomePage() {
             "[data-featured-window]"
           );
 
+          const pinOffset = () =>
+            parseFloat(getComputedStyle(heroScene!).getPropertyValue("--pin")) || 0;
+
           if (heroScene) {
             heroScene.classList.add("hero-scene-active");
 
             const heroTl = gsap.timeline({
               scrollTrigger: {
                 trigger: heroScene,
-                start: "top 52px",
+                start: () => `top ${52 - pinOffset()}px`,
                 end: "bottom bottom",
                 scrub: 1.2,
                 invalidateOnRefresh: true,
                 onToggle: (self) => {
                   const wc = self.isActive ? "transform" : "auto";
-                  if (heroText) {
-                    heroText.style.willChange = self.isActive
-                      ? "transform, opacity"
-                      : "auto";
-                  }
                   tracks.forEach((tr) => {
                     tr.style.willChange = wc;
                   });
@@ -142,84 +145,43 @@ export default function HomePage() {
               },
             });
 
-            // Owner's order (2026-12-16): all five cards rise fully into view, hold,
-            // spread apart and leave, then the window rises small and expands, hold.
-            const canvas = root.querySelector<HTMLElement>(".hero-canvas");
-            const lift = () => {
-              if (!canvas) return 0;
-              const lowest = Math.max(
-                ...tracks.map((t) => t.offsetTop + t.offsetHeight)
-              );
-              return Math.max(0, lowest - (canvas.clientHeight - 32));
-            };
-
-            if (heroText) {
-              heroTl.fromTo(
-                heroText,
-                { opacity: 1, y: 0 },
-                { opacity: 0, y: -40, duration: 0.4, ease: "none" },
-                0
-              );
-            }
-
+            // Owner's order (2026-12-25): the page scrolls until the centre card sits just under
+            // the navbar and the scene pins there (sticky, see site.css). Nothing rises.
+            // The cards then split sideways and leave, and the screen follows the centre card up.
             tracks.forEach((track) => {
               const k = Number(track.dataset.heroCardTrack || "0");
-              const dist = Math.abs(k);
-
-              // 1. rise until every card is fully visible
-              heroTl.fromTo(
-                track,
-                { y: 0 },
-                { y: () => -lift(), duration: 0.55, ease: "power1.inOut" },
-                0
-              );
-
-              // 2. hold (0.55 to 0.8), 3. spread apart
-              heroTl.fromTo(
-                track,
-                { x: 0, rotation: 0 },
-                {
-                  x: () => k * 0.16 * window.innerWidth,
-                  rotation: k * 5,
-                  duration: 0.55,
-                  ease: "power2.inOut",
-                },
-                0.8
-              );
-
-              // 4. drop out, outer cards first
+              if (k === 0) {
+                heroTl.to(track, { y: () => -window.innerHeight, duration: 0.7, ease: "power2.in" }, 0.75);
+                return;
+              }
+              const side = Math.sign(k);
+              // Outer pair leaves first so the inner pair never crosses it.
               heroTl.to(
                 track,
                 {
-                  y: () => window.innerHeight + 80,
-                  duration: 0.5,
+                  x: () => side * (window.innerWidth * 0.62 + (2 - Math.abs(k)) * 160),
+                  rotation: side * 7,
+                  duration: 0.8,
                   ease: "power2.in",
                 },
-                1.05 + (2 - dist) * 0.08
+                0.12 + (2 - Math.abs(k)) * 0.14
               );
             });
 
             if (featuredWindow) {
-              // 5. window rises small, then expands to full size
               heroTl.fromTo(
                 featuredWindow,
-                { y: () => window.innerHeight * 0.9, scale: 0.55, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-                1.45
+                { y: () => window.innerHeight, scale: 0.72 },
+                { y: 0, scale: 1, duration: 0.9, ease: "power2.out" },
+                0.95
               );
-              heroTl.to(
-                featuredWindow,
-                { scale: 1, duration: 0.5, ease: "power2.inOut" },
-                1.8
-              );
-              // 6. hold the open window before the next section
-              heroTl.to({}, { duration: 0.35 }, 2.3);
+              // Hold the screen: this is where people play with it.
+              heroTl.to({}, { duration: 0.8 }, 1.85);
             }
           }
 
           return () => {
             heroScene?.classList.remove("hero-scene-active");
-            if (heroText) heroText.style.willChange = "auto";
             tracks.forEach((tr) => {
               tr.style.willChange = "auto";
             });
@@ -259,143 +221,6 @@ export default function HomePage() {
       window.clearTimeout(routeRevealTimer);
       window.removeEventListener("resize", handleResize);
       ctx.revert();
-    };
-  }, []);
-
-  // Section 2: Projects Marquee (Web Animations API + scroll velocity boost + offscreen pause)
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMq.matches) return;
-
-    const workSection = root.querySelector<HTMLElement>('[data-section="work"]');
-    const marqueeEl = root.querySelector<HTMLElement>("[data-marquee]");
-    const trackEl = root.querySelector<HTMLElement>("[data-marquee-track]");
-    const duplicateSet = root.querySelector<HTMLElement>(
-      "[data-marquee-duplicate]"
-    );
-
-    if (!workSection || !marqueeEl || !trackEl || !duplicateSet) return;
-
-    marqueeEl.classList.add("marquee-on");
-
-    let anim: Animation | null = null;
-    let rafId = 0;
-    let inView = false;
-    let currentBoost = 0;
-    let lastScrollTs = 0;
-
-    const velTrigger = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: () => {
-        lastScrollTs = performance.now();
-      },
-    });
-
-    const buildAnimation = () => {
-      const prevProgress =
-        anim && anim.effect
-          ? Number(anim.effect.getComputedTiming().progress ?? 0)
-          : 0;
-      anim?.cancel();
-
-      const loopDistance =
-        duplicateSet.offsetLeft > 0
-          ? duplicateSet.offsetLeft
-          : trackEl.scrollWidth / 2;
-      if (loopDistance <= 0) return;
-
-      const speed = window.innerWidth < 700 ? 90 : 140;
-      const durationMs = (loopDistance / speed) * 1000;
-
-      anim = trackEl.animate(
-        [
-          { transform: "translate3d(0, 0, 0)" },
-          { transform: `translate3d(-${loopDistance}px, 0, 0)` },
-        ],
-        {
-          duration: durationMs,
-          iterations: Infinity,
-          easing: "linear",
-        }
-      );
-
-      if (prevProgress > 0 && Number.isFinite(prevProgress)) {
-        anim.currentTime = prevProgress * durationMs;
-      }
-
-      if (!inView) {
-        anim.pause();
-      }
-    };
-
-    const tick = () => {
-      if (!inView || !anim) {
-        rafId = 0;
-        return;
-      }
-
-      const now = performance.now();
-      const rawVel =
-        now - lastScrollTs > 100 ? 0 : Math.abs(velTrigger.getVelocity());
-      const targetBoost = Math.min(3, Math.max(0, rawVel / 600));
-      currentBoost += (targetBoost - currentBoost) * 0.08;
-      if (currentBoost < 0.001 && targetBoost === 0) {
-        currentBoost = 0;
-      }
-      anim.playbackRate = 1 + currentBoost;
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const startLoop = () => {
-      if (!rafId && inView) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    const stopLoop = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    };
-
-    buildAnimation();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        inView = entry.isIntersecting;
-        if (inView) {
-          anim?.play();
-          startLoop();
-        } else {
-          anim?.pause();
-          stopLoop();
-        }
-      },
-      { rootMargin: "200px 0px" }
-    );
-    observer.observe(workSection);
-
-    const mobileMq = window.matchMedia("(max-width: 699px)");
-    const onBreakpointChange = () => {
-      buildAnimation();
-    };
-    mobileMq.addEventListener("change", onBreakpointChange);
-
-    return () => {
-      stopLoop();
-      observer.disconnect();
-      mobileMq.removeEventListener("change", onBreakpointChange);
-      velTrigger.kill();
-      anim?.cancel();
-      marqueeEl.classList.remove("marquee-on");
     };
   }, []);
 
@@ -650,23 +475,8 @@ export default function HomePage() {
               </div>
 
               <div className="hero-window-layer">
-                <div data-featured-window className="featured-window hero-terminal">
-                  <div className="hero-terminal-bar" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="hero-terminal-body">
-                    <p><span className="hero-terminal-prompt">$</span> whoami</p>
-                    <p>{profile.name}, {profile.role}</p>
-                    <p><span className="hero-terminal-prompt">$</span> ls projects</p>
-                    {projects.map((p) => (
-                      <p key={p.slug}>
-                        {p.title}  <span className="hero-terminal-dim">{p.category}</span>
-                      </p>
-                    ))}
-                    <p><span className="hero-terminal-prompt">$</span> <span className="hero-terminal-caret" /></p>
-                  </div>
+                <div data-featured-window className="featured-window">
+                  <FieldScreen />
                 </div>
               </div>
             </div>
@@ -684,8 +494,8 @@ export default function HomePage() {
             id="heading-palintrace"
             lead={
               <>
-                Palintrace records a browser task once, then replays it without calling the model. When the page changes, it
-                hands control back. When it can’t verify a step that can’t be undone, it asks a human.{" "}
+                AI agents can use a website for you, but they are slow, and a wrong click can’t always be undone. Palintrace
+                lets an agent learn a task once, repeat it from memory, and ask before anything risky.{" "}
                 <Link to="/projects/palintrace" className="text-link">See how it works</Link>
               </>
             }
@@ -696,44 +506,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 Selected work */}
-      <section data-section="work" aria-labelledby="heading-work" className="light-band">
+      {/* 02 Tools */}
+      <section data-section="tools" aria-labelledby="heading-tools" className="light-band">
         <div className="frame">
           {MARKERS}
           <Heading
             num="02"
-            label="Selected work"
-            id="heading-work"
-            lead={<Link to="/projects" className="text-link">See all projects</Link>}
+            label="Tools"
+            id="heading-tools"
+            lead="Each one is installed on my machine, used in my code or saved in my bookmarks. I’ve been trying tools for years, and that’s how I built my technical intuition. When a new one comes out, most of it already feels familiar."
           >
-            <Px>Five more</Px> things I built.
+            <Px>{TOOL_COUNT} tools</Px> taught me how to learn the next one.
           </Heading>
-          <div className="showcase-pad">
-            <div data-marquee className="marquee">
-              <div data-marquee-track className="marquee-track">
-                <div className="marquee-set">
-                  {otherProjects.map((project) => (
-                    <Link key={project.slug} to={`/projects/${project.slug}`} className="marquee-item">
-                      <div className="marquee-card">
-                        <Poster project={project} />
-                      </div>
-                      <p className="marquee-caption">{project.category}</p>
-                    </Link>
-                  ))}
-                </div>
-                <div data-marquee-duplicate aria-hidden="true" inert={true} className="marquee-set">
-                  {otherProjects.map((project) => (
-                    <Link key={project.slug} to={`/projects/${project.slug}`} className="marquee-item" tabIndex={-1}>
-                      <div className="marquee-card">
-                        <Poster project={project} />
-                      </div>
-                      <p className="marquee-caption">{project.category}</p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <Suspense fallback={<div className="band" />}>
+            <ToolsBand />
+          </Suspense>
         </div>
       </section>
 
@@ -748,22 +535,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 Tools */}
-      <section data-section="tools" aria-labelledby="heading-tools" className="dark-band">
-        <div className="frame">
-          {MARKERS}
-          <Heading num="04" label="How I work" id="heading-tools">
-            The AI tools <Px>I build with.</Px>
-          </Heading>
-          <Tools />
-        </div>
-      </section>
-
-      {/* 05 Cerenetics */}
+      {/* 04 Cerenetics */}
       <section data-section="cerenetics" aria-labelledby="heading-cerenetics" className="light-band">
         <div className="frame">
           {MARKERS}
-          <Heading num="05" label="Cerenetics" id="heading-cerenetics">
+          <Heading num="04" label="Cerenetics" id="heading-cerenetics">
             I founded Cerenetics. Then I shut it down, <Px>on purpose.</Px>
           </Heading>
           <div className="closing">

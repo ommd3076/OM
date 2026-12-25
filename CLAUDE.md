@@ -5,12 +5,14 @@ Om is the owner and approves the design. Facts come only from him and from data 
 
 ## Direction
 
-Updated 2026-12-25 (owner approved). The plan is `docs/PRODUCTION-PLAN.md`; it beats older briefs and notes.
+Updated 2026-12-26 (owner approved). The plan is `docs/rework/PLAN.md`; it beats `docs/PRODUCTION-PLAN.md` and older notes.
 
 - **Who it is for:** recruiters at early-stage AI companies. Om is an **AI product engineer**, never "full stack". Main action: email him.
 - **Look:** off-white `#fdfcfc`, black `#0b0b0b`, blue `#0062ff`. Saturated colour only in project artwork, the story pills and the dot waves. Rich ornament only on About.
 - **Type:** Inter, plus the pixel font (`WIN95FA`) on one phrase per heading and on numbers. Instrument Serif italic is only for Om's large name.
-- **Home:** hero and scroll scene stay as they are; then Palintrace, selected work, story pills, AI tools, Cerenetics, contact.
+- **Home:** hero (cards pin, split, leave; nothing rises), dot-field screen, Palintrace, tools band, scroll-driven story, Cerenetics, contact.
+- **Pages:** Home, Projects, About. No menu and no Contact page; contact is `/about#contact`.
+- **Films:** drawn by code in `portfolio-site/films/`, copied to `src/site/assets/films/<slug>.mp4` and `.webp`.
 - **References are matched as recorded** (plan section 12), not from memory.
 - **Cerenetics is shut down.** Never write "Founder at Cerenetics" as a current role.
 - **Papers:** accepted ones only, once Om sends the details.
