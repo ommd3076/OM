@@ -141,3 +141,4 @@ Checked live at 1536x864, 1536x690, 1024x768 and 390 wide, with reduced motion; 
 - Projects without the monitor, full screen: DONE. The layout is worked out from the window size, so the lines always meet the film.
 - More projects: DONE, 12 in all. Added Seasify, Learning CRC Visually, Meridian Folio, arQ, ArcadeO, Costellar. Facts from their READMEs, plus the star count from the old project record. Their films use his real screenshots; CRC is a cut of his own video.
 - 2026-12-26 card images: first prompts rejected ("not good", wants a heavy SaaS feel; study posts.design, UI Skills and Audienceful). New prompts: DONE, `docs/rework/IMAGE-PROMPTS.md`, five hero cards, not test-generated. Images: WAITING ON OWNER.
+- 2026-12-26 Palintrace image, round 2: not good enough (hard band at the top from the prompt, subject small, blank glass, flat light). Prompt rewritten and the band fixed in the other four; not test-generated. WAITING ON OWNER for the new image.
