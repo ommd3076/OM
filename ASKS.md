@@ -221,4 +221,4 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - About pixel strip "not good": DONE. Removed; the trishul stands there instead.
 - Minimal black trishul, Ganesha stays: DONE. Ganesha is unchanged at the top.
 - Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, no sideways scroll. Not checked: a real phone.
-- Push: BLOCKED by GitHub's email privacy setting; waiting on the owner.
+- Push: private email swapped for the GitHub no-reply address in the 57 unpushed commits (owner's go-ahead), then pushed to work-page. No force push.
