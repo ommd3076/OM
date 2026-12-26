@@ -198,5 +198,9 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Add his photo: DONE on About with the pixel portrait (the only picture of him in the project). A real photo: WAITING ON OWNER.
 - llms.txt, agents.txt, more SEO: DONE, all generated from the project data. Canonical links and the sitemap switch on when the build gets SITE_URL: WAITING ON OWNER for the address.
 - BlueStacks was tuned for Free Fire: DONE. Founders: no names, no number: DONE.
-- Home hero: a cool moving background with a pill shape, to show some charisma (sent mid-work): DONE. A capsule of moving light stretches behind his name and turns the letters white; 0 slow frames of 480.
+- Home hero: a cool moving background with a pill shape, to show some charisma (sent mid-work): DONE. A capsule of moving light stretches behind his name and turns the letters white. REMOVED the same night at his request; the pill moved to About.
 - Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, real 404 status. Projects hero: 4 slow frames in 15 s. Not checked: a real phone.
+
+### The pill he saw on Collect UI (2026-12-26, night)
+- Find the pill-shaped moving design he saw on Collect UI (one like it is a bullet train), using a Haiku agent, and show him the matches: IN PROGRESS. The pill now lives on About; restyle it if he picks a reference.
+- Remove the pill from the Home hero, put it in About instead, and make his picture highly animated (it felt too still): DONE. The portrait is 5,720 live pixels that rush in, build him, ripple, follow the pointer and stream away again. Checked at 1536x864, 1536x690, 390 and reduced motion. Not checked: a real phone.

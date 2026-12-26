@@ -13,7 +13,6 @@ import {
 import { heroProjects, profile } from "../data/portfolio";
 import FieldScreen from "../home/FieldScreen";
 import Heading, { Px } from "../home/Heading";
-import NamePill from "../home/NamePill";
 import Palintrace from "../home/Palintrace";
 import Poster from "../home/Poster";
 import StoryPills from "../home/StoryPills";
@@ -435,7 +434,6 @@ export default function HomePage() {
                       </>
                     ) : null}
                   </h1>
-                  <NamePill />
 
                   <p className="hero-desc">
                     <span className="block">{profile.role}.</span>
