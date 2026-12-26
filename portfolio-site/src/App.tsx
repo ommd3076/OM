@@ -1,31 +1,27 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./site/Layout";
-import { profile, projects } from "./site/data/portfolio";
+import { LOST, metaFor } from "./site/data/seo";
 import AboutPage from "./site/pages/About";
 import HomePage from "./site/pages/Home";
 import NotFound from "./site/pages/NotFound";
 import ProjectDetailPage from "./site/pages/ProjectDetail";
 import ProjectsPage from "./site/pages/Projects";
 
-const TITLES: Record<string, string> = {
-  "/projects": "Projects",
-  "/about": "About",
-};
-
-/** AMOGHA's title template: "Page · Name", Home is "Name — role". */
-function useTitle() {
+/** Keeps the tab title and description right while moving between pages. The build writes the same ones into each page's HTML. */
+function useMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const slug = pathname.startsWith("/projects/") ? pathname.slice("/projects/".length) : null;
-    const page = slug ? projects.find((p) => p.slug === slug)?.title : (TITLES[pathname] ?? (pathname === "/" ? undefined : "Page not found"));
-    document.title = page ? `${page} · ${profile.name}` : `${profile.name}, ${profile.role}`;
+    const m = metaFor(pathname.replace(/(.)\/$/, "$1"));
+    document.title = m.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", m.description);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", m === LOST ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1");
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
 }
 
 export default function App() {
-  useTitle();
+  useMeta();
   return (
     <Routes>
       <Route element={<Layout />}>

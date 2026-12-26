@@ -16,6 +16,10 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 const server = http.createServer((req, res) => {
@@ -24,12 +28,17 @@ const server = http.createServer((req, res) => {
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(DIST_DIR, safePath === '/' ? 'index.html' : safePath);
 
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(DIST_DIR, 'index.html');
+  // Each page has its own index.html. Old addresses still open the app, which redirects them; anything else is a real 404.
+  let status = 200;
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) filePath = path.join(filePath, 'index.html');
+  if (!fs.existsSync(filePath)) {
+    const old = /^\/(work|contact|menu)(\/|$)/.test(reqPath);
+    status = old ? 200 : 404;
+    filePath = path.join(DIST_DIR, old ? 'index.html' : '404.html');
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  res.writeHead(200, {
+  res.writeHead(status, {
     'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
   });
   fs.createReadStream(filePath).pipe(res);

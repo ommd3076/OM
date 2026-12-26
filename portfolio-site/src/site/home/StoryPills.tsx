@@ -41,7 +41,7 @@ const CHAPTERS: Chapter[] = [
   {
     when: "Before my company",
     title: "Then I talked to people.",
-    body: "I started talking to people and to founders. That’s how I grew.",
+    body: "I met a lot of people and talked to founders. That’s how I grew.",
     glyph: "hi",
     bg: "#ff7ac8",
     ink: "#131313",

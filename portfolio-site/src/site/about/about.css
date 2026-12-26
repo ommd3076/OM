@@ -1,6 +1,8 @@
 /* About: one calm centred column, white space, and Om's own ornament. */
 .ab-hello { display: flex; flex-direction: column; align-items: center; padding: 72px 20px 112px; text-align: center; }
-.ab-hello img { width: 88px; height: 88px; }
+.ab-hello > img { width: 88px; height: 88px; }
+.ab-face { position: relative; display: block; width: min(320px, 74vw); margin-top: 48px; aspect-ratio: 4 / 5; overflow: hidden; }
+.ab-face > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ab-role { margin-top: 28px; font-size: 16px; line-height: 24px; color: var(--ink-secondary); }
 .ab-hello h1 { margin-top: 40px; font-size: clamp(20px, 2vw, 26px); font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; }
 .ab-hello h1 > span { display: block; }

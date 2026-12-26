@@ -191,3 +191,12 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - "Work is worship" in Instrument Serif, shining golden orange: DONE on About, lit by the pointer.
 - "105 tools" screen: better animation and representation; far more than 105; BlueStacks and tuning emulator settings before AI, learned from YouTube; intuition built over years: DONE. Three beats in one scroll; the count is gone. Tools missing from the wall: WAITING ON OWNER.
 - Checked live: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, no sideways scroll. Slow frames in 180: tools 5, gold 2. Not checked: a real phone.
+
+### Hero, 404, photo, SEO (2026-12-26, night)
+- Projects hero in the style of https://collectui.com/designs/motion-ui-design-inspiration/9f28b513-6064-4f2a-9079-3968b7fb9396: DONE. A turning drum of all project cards, then a globe with the cards in orbit on blue. Draggable, Pause button.
+- 404 page in the style of https://collectui.com/designs/404-page-ui-design-inspiration/4db0245b-3142-4697-a4fb-19ba819b97fa: DONE. Shapes leapfrog, lock into a tile on hover, build a house on "Go home".
+- Add his photo: DONE on About with the pixel portrait (the only picture of him in the project). A real photo: WAITING ON OWNER.
+- llms.txt, agents.txt, more SEO: DONE, all generated from the project data. Canonical links and the sitemap switch on when the build gets SITE_URL: WAITING ON OWNER for the address.
+- BlueStacks was tuned for Free Fire: DONE. Founders: no names, no number: DONE.
+- Home hero: a cool moving background with a pill shape, to show some charisma (sent mid-work): OPEN.
+- Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, real 404 status. Projects hero: 4 slow frames in 15 s. Not checked: a real phone.

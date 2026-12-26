@@ -7,7 +7,7 @@ import { Px } from "./Heading";
 // One scroll, three beats: tuning an emulator before AI, the wall of tools that followed,
 // and a new tool arriving that already has something in common with the old ones.
 const BEATS = [
-  { head: <>Before AI, I was tuning <Px>BlueStacks.</Px></>, body: "I watched YouTube videos, then configured and calibrated the emulator’s settings myself." },
+  { head: <>Before AI, I was tuning <Px>BlueStacks.</Px></>, body: "It was for Free Fire. I watched YouTube videos, then configured and calibrated the emulator’s settings myself." },
   { head: <>Then I kept <Px>trying tools.</Px></>, body: "I’ve been doing it for years. That’s how I built my technical intuition." },
   { head: <>So the next one <Px>feels familiar.</Px></>, body: "When a new tool comes out, most of it is something I’ve already met." },
 ];

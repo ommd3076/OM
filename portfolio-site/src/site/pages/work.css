@@ -4,20 +4,29 @@
 .projects-page h2 { font-weight: 400; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
 .scene { display: block; width: 100%; height: 100%; }
 
-/* Greeting: one line, one sentence, and four-dimensional circles turning behind them */
-.hi { position: relative; height: calc(100svh - var(--nav-height)); min-height: 520px; overflow: hidden; background: var(--bg-dark); color: #fff; }
-.hi-art { position: absolute; inset: 0; width: 100%; height: 100%; animation: fadeIn 1600ms linear both; }
-.hi::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(11, 11, 11, 0.82)); pointer-events: none; }
-.hi-copy, .hi-pause { z-index: 1; }
-.hi h1 span { display: block; } .hi h1 .px { display: inline; white-space: nowrap; }
-.hi-copy { position: absolute; left: var(--side); right: var(--side); bottom: clamp(40px, 7svh, 72px); pointer-events: none; }
-.projects-page .hi h1 { font-weight: 400; font-size: clamp(42px, 5.6vw, 88px); line-height: 1; letter-spacing: -0.045em; animation: hiUp 1100ms var(--out) 200ms both; }
-.hi-copy p { margin-top: 20px; text-wrap: balance; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.45; color: rgba(255, 255, 255, 0.78); animation: hiUp 1100ms var(--out) 320ms both; }
-@keyframes hiUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.hi-pause { position: absolute; right: calc(var(--side) - 12px); bottom: clamp(28px, 5.4svh, 58px); min-height: 44px; padding: 0 12px; font-size: 14px; color: rgba(255, 255, 255, 0.72); cursor: pointer; }
-.hi-pause:hover { color: #fff; }
-.hi-pause:focus-visible { outline: 2px solid #fff; }
+/* Greeting: type as wide as the window, the drum of projects turning through it */
+.hi { --type: min(10.3vw, 25svh); position: relative; height: calc(100svh - var(--nav-height)); min-height: 520px; overflow: hidden; background: var(--bg-canvas); color: #0062ff; user-select: none; -webkit-user-select: none; }
+.hi-copy, .hi-blue, .hi-art { position: absolute; inset: 0; }
+.hi-blue { visibility: hidden; color: #fff; background: linear-gradient(165deg, #0047d6, #0062ff 48%, #2b86ff); }
+.hi-art { width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.hi-art:active { cursor: grabbing; }
+.projects-page .hi h1, .hi-h { font-weight: 400; font-size: var(--type); line-height: 0.98; letter-spacing: -0.055em; }
+.hi-line { position: absolute; white-space: nowrap; }
+.hi-line-0 { left: var(--side); top: clamp(14px, 3.4svh, 34px); margin-left: -0.05em; }
+.hi-line-1 { left: var(--side); right: var(--side); bottom: clamp(56px, 8svh, 80px); display: flex; justify-content: space-between; margin-left: -0.04em; }
+.hi-line .px { display: inline; letter-spacing: -0.03em; }
+.hi-line i { position: relative; display: inline-block; font-style: normal; }
+.is-writing i { animation: hiInk 420ms steps(1) calc(var(--k) * 34ms + 120ms) both; }
+.is-writing i::after { content: ""; position: absolute; inset: 0.12em -0.01em 0.06em; background: var(--c); animation: hiBlock 420ms steps(1) calc(var(--k) * 34ms + 120ms) both; }
+@keyframes hiInk { from { color: transparent; } 55%, to { color: inherit; } }
+@keyframes hiBlock { from { opacity: 0; } 8% { opacity: 1; } 78%, to { opacity: 0; } }
+.hi-copy p { position: absolute; right: var(--side); top: clamp(30px, 6svh, 60px); max-width: 15em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; letter-spacing: -0.015em; text-wrap: balance; color: var(--ink-primary); }
+.hi-blue p { color: #fff; }
+.hi-pause { position: absolute; z-index: 1; right: calc(var(--side) - 12px); bottom: 10px; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--ink-secondary); cursor: pointer; }
+.hi-pause:hover { color: var(--ink-primary); }
+.is-blue .hi-pause { color: #fff; }
+.is-blue .hi-pause:focus-visible { outline: 2px solid #fff; }
+@media (prefers-reduced-motion: reduce) { .is-writing i, .is-writing i::after { animation: none; } .is-writing i::after { content: none; } }
 
 /* Numbers */
 .nums { padding: clamp(72px, 13svh, 130px) var(--side); }
@@ -98,7 +107,9 @@
 
 @media (max-width: 899px) {
   .projects-page { --side: 20px; }
-  .hi-copy { bottom: 76px; } .hi-pause { right: 8px; bottom: 14px; }
+  .hi { --type: 15.4vw; }
+  .hi-line-1 { display: block; bottom: 60px; } .hi-part { display: block; } .hi-line .px { display: block; }
+  .hi-copy p { left: var(--side); right: auto; top: calc(15.4vw + 34px); font-size: 17px; } .hi-pause { right: 8px; bottom: 8px; }
   .nums ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .nums li { padding: 2px 12px 4px 14px; } .nums-t { margin-top: 18px; font-size: 15px; line-height: 21px; }
   .farm-pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 36px; }
