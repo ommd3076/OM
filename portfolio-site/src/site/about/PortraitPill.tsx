@@ -1,3 +1,4 @@
+import { PILL_FOOT, pillHalf, pillWidth } from "./trishul";
 import { useEffect, useRef, useState } from "react";
 import pixels from "../assets/om-pixels.png";
 import { fit, prefersReduced, useRevive } from "../home/gl";
@@ -186,10 +187,9 @@ export default function PortraitPill() {
     const size = () => {
       if (!cv.clientWidth) return;
       [W, H, dpr] = fit(cv);
-      const phone = W < 700;
-      pillW = Math.min(W - (phone ? 24 : 96), 1240);
-      half = phone ? H * 0.36 : H * 0.35;
-      mid = H - half - 14;
+      pillW = pillWidth(W);
+      half = pillHalf(W, H);
+      mid = H - half - PILL_FOOT;
       const h = H - 10; // He stands on the pill's lower edge and rises above its top.
       const w = (h * 96) / 121;
       box = [(W - w) / 2, H - 14 - h, w, h];

@@ -219,3 +219,4 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Tools that open by themselves: `TOUR` in `portfolio-site/src/site/home/ToolsPit.tsx`.
 - Trishul and damaru colour: `--kolam` in `portfolio-site/src/site/about/about.css`. The earlier small black trishul is gone.
 - `portfolio-site/src/lab/`, `ToolsBands.tsx` and the unused looks in `wall.ts` can be deleted once he has chosen.
+- Trishul shape: `stops` in `portfolio-site/src/site/about/trishul.ts` (one row per point: distance from the middle, height, thickness). Pill width: `pillWidth` in the same file.

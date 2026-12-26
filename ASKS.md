@@ -233,3 +233,4 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Prototypes to choose from: DONE, at `/lab` on the dev server only. WAITING ON OWNER to choose.
 - Checked: 1536x864, 1536x690 and 390 wide for About, the window; tools at 1536x864, 390 wide, and 1536x690 with reduced motion only. No page errors, no sideways scroll. Slow frames: at most 2 in any 3.5 to 9 second measurement.
 - Not checked: a real phone; the window side by side with the Loopsii post (only the kolam reference was compared that way).
+- Trishul too long, should be broader like the reference (2026-12-26): DONE. Redrawn in code: wide bowl, pinched neck, tips flung out; it starts at the pill's top as in his sketch. The pill is a little narrower to make room. On wide screens the two lines of text sit in the bowl beside the blade. Checked beside the reference at 1536x864 and 390 wide, and at 1536x690, 1200, 1024 and 1920 wide.
