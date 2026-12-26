@@ -184,3 +184,10 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - "15 public repositories by others": GitHub's figure, but all 15 belong to one account (AmoghShivaram). Remove the last item of `FACTS` in `Numbers.tsx` if that is not what he means by open source.
 - GitHub data is a snapshot in `portfolio-site/src/site/data/github.ts` (2,431 contributions, 371 days, private work included).
 - Chapter names and which project sits where: `chapters` in `portfolio-site/src/site/data/more.ts`.
+
+## 2026-12-26 Projects page, third pass: my calls
+- The book: title, cover and link are unknown, and he was not sure it was on Gumroad, so the page says only "a digital book, early 2023". This replaces the Farm India year question above.
+- Hero background: `portfolio-site/src/site/pages/Hopf.tsx`. Words: `Greeting.tsx`.
+- Scroll step timing: `MOVE` and `HOLD` in `portfolio-site/src/site/pages/useSteps.ts`. Overall wheel speed on this page: `virtualScroll` in `shell/LenisGsapSync.tsx`.
+- Drawings, one function per project: `portfolio-site/src/site/pages/scenes.ts`. They illustrate the idea; they are not recordings of the product.
+- FleetGraph has no entry of its own any more. The count stays at 30 because the book was added.

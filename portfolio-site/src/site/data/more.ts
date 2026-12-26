@@ -12,7 +12,7 @@ const WHITE = "#ffffff";
 // An empty href means the code is private.
 const extra: Entry[] = [
   {
-    slug: "fleetio", title: "FleetIO", line: "Ten warehouse robots, coordinated in your browser.", category: "3D simulation",
+    slug: "fleetio", title: "FleetIO", line: "Ten warehouse robots that book their path before they take it. It began as FleetGraph; this is the second version.", category: "3D simulation",
     href: `${GITHUB}/frontend-fleetio`, live: "https://frontend-fleetio.vercel.app", color: "#ff7a00", ink: INK,
     fact: { n: "10", t: "robots sharing one 16 by 46 metre warehouse" }, stack: ["TypeScript", "React", "Three.js", "Web Workers"],
   },
@@ -52,9 +52,9 @@ const extra: Entry[] = [
     fact: { n: "9", t: "points to look at, once, to calibrate it" }, stack: ["Python", "MediaPipe"],
   },
   {
-    slug: "fleet-graph", title: "FleetGraph", line: "Warehouse robots with no central controller.", category: "Edge AI prototype",
-    href: "", color: "#ff5a1f", ink: INK,
-    fact: { n: "10", t: "simulated robots, each running as its own process" }, stack: ["Python", "Zenoh", "Next.js"],
+    slug: "digital-book", title: "A digital book", line: "My first AI product, made in early 2023.", category: "Digital book",
+    href: "", color: "#0062ff", ink: WHITE,
+    fact: { n: "2023", t: "the year it began" }, stack: [],
   },
   {
     slug: "lognitive", title: "Lognitive", line: "Learn Java by writing it back from memory.", category: "Learning tool",
@@ -106,18 +106,20 @@ const extra: Entry[] = [
 const pool = new Map<string, Entry>([...projects, ...extra].map((p) => [p.slug, p]));
 const pick = (...slugs: string[]) => slugs.map((s) => pool.get(s)!);
 
-/** The first website he built. It opens the story. */
+/** His first AI product. No picture or title of it in the project yet. */
+export const book: Entry = pool.get("digital-book")!;
+/** The first website he built. */
 export const first: Entry = pool.get("farm-india")!;
 
 /** The rest, grouped by what they are about. `px` is the phrase set in the pixel font. */
 export const chapters: { id: string; text: string; px: string; items: Entry[] }[] = [
-  { id: "moves", text: "Robots, routes and", px: "stars.", items: pick("fleetio", "costellar", "seasify", "arq", "fleet-graph") },
+  { id: "moves", text: "Robots, routes and", px: "stars.", items: pick("fleetio", "costellar", "seasify", "arq") },
   { id: "agents", text: "Tools for", px: "agents.", items: pick("agent-plane", "studio-command-centre", "agy-mux", "vocals") },
   { id: "sees", text: "Software that", px: "sees.", items: pick("pensight", "wxll-hx", "ar-portal", "eyemouse") },
   { id: "learn", text: "Easier ways to", px: "learn.", items: pick("learning-crc-visually", "lognitive", "meridian-folio", "lognitive-ai") },
   { id: "everyday", text: "For work, home and", px: "play.", items: pick("arcadeo", "somu-ledger", "vaultdocs", "personal-os", "somu-website", "ai-tribunal") },
 ];
-export const everything: Entry[] = [first, ...featured, ...chapters.flatMap((c) => c.items)];
+export const everything: Entry[] = [book, first, ...featured, ...chapters.flatMap((c) => c.items)];
 
 /** GitHub figures were read from the GitHub API on 2026-12-26. */
 export const counts = {

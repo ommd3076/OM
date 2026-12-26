@@ -21,14 +21,20 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2);
 const total = counts.contributions.toLocaleString("en-US");
 
+/** Tiles are one unit square and never change shape; rows sit PITCH apart. */
+const PITCH = 1.14;
+/** Closed, the year is stretched along its length until the innermost ring just fits its tiles. */
+const STRETCH = PITCH * (1 + (3 * T) / SPAN);
+
 /** Where a point of the flat chart lands once the chart is bent by k (0 flat, 1 closed), always fitted to the window. */
 function bend(k: number, W: number, H: number) {
   const th = Math.max(0.0001, T * k);
-  const R = SPAN / th;
+  const step = PITCH + (STRETCH - PITCH) * k;
+  const R = (SPAN * step) / th;
   const [c, s] = [Math.cos(Math.PI * k), Math.sin(Math.PI * k)];
   const unit = (week: number, row: number): [number, number] => {
-    const phi = (week - SPAN / 2) / R;
-    const d = 3.5 - row;
+    const phi = ((week - SPAN / 2) * step) / R;
+    const d = (3.5 - row) * PITCH;
     const x = (R + d) * Math.sin(phi);
     // R - (R + d) cos(phi), written so it stays exact while R is huge.
     const y = 2 * R * Math.sin(phi / 2) ** 2 - d * Math.cos(phi);
@@ -47,7 +53,8 @@ function bend(k: number, W: number, H: number) {
     const [x, y] = unit(week, row);
     return [W / 2 + (x - (x0 + x1) / 2) * p, H / 2 + (y - (y0 + y1) / 2) * p];
   };
-  return { at, p, R: R * p };
+  const turn = (week: number) => ((week - SPAN / 2) * step) / R + Math.PI * k;
+  return { at, turn, p, R: R * p };
 }
 
 export default function YearRing() {
@@ -64,25 +71,23 @@ export default function YearRing() {
     const cv = canvas.current!;
     const g = cv.getContext("2d")!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let [now, raf, W, H] = [still ? 1 : goal.current, 0, 0, 0];
+    let [now, raf, W, H, dpr] = [still ? 1 : goal.current, 0, 0, 0, 1];
 
     const draw = () => {
       const fill = clamp(now / 0.24);
       const k = ease(clamp((now - 0.16) / 0.6));
-      const { at, p } = bend(k, W, H);
+      const { at, turn, p } = bend(k, W, H);
       g.clearRect(0, 0, W, H);
-      const gap = Math.max(0.05, 1.6 / p) / 2;
       for (let i = 0; i < DAYS.length; i++) {
         const [w, r] = [Math.floor(i / 7) + 1, i % 7];
         const lit = fill >= 1 || w / WEEKS <= fill;
         g.fillStyle = i === hotRef.current ? "#0b0b0b" : SHADES[lit ? Number(LEVELS[i]) : 0];
-        g.beginPath();
-        g.moveTo(...at(w + gap, r + gap));
-        g.lineTo(...at(w + 1 - gap, r + gap));
-        g.lineTo(...at(w + 1 - gap, r + 1 - gap));
-        g.lineTo(...at(w + gap, r + 1 - gap));
-        g.fill();
+        const [x, y] = at(w + 0.5, r + 0.5);
+        const a = turn(w + 0.5);
+        g.setTransform(dpr * Math.cos(a), dpr * Math.sin(a), -dpr * Math.sin(a), dpr * Math.cos(a), dpr * x, dpr * y);
+        g.fillRect(-p / 2, -p / 2, p, p);
       }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.fillStyle = "rgba(19,19,19,.64)";
       g.textAlign = "center";
       g.textBaseline = "middle";
@@ -100,11 +105,10 @@ export default function YearRing() {
     };
     wake.current = () => { if (!still && !raf && W) raf = requestAnimationFrame(tick); };
     const size = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(2, window.devicePixelRatio || 1);
       [W, H] = [cv.clientWidth, cv.clientHeight];
       cv.width = W * dpr;
       cv.height = H * dpr;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
       draw();
     };
     const ro = new ResizeObserver(size);
@@ -116,7 +120,7 @@ export default function YearRing() {
       const { p, R } = bend(1, W, H);
       const [x, y] = [e.clientX - b.left - W / 2, e.clientY - b.top - H / 2];
       const week = Math.floor(((Math.atan2(x, -y) + T) % T) / T * SPAN) - 1;
-      const row = Math.floor(3.5 - (Math.hypot(x, y) - R) / p);
+      const row = Math.floor(3.5 - (Math.hypot(x, y) - R) / (p * PITCH));
       const i = now > 0.76 && row >= 0 && row < 7 && week >= 0 ? week * 7 + row : -1;
       const next = i < DAYS.length ? i : -1;
       if (next === hotRef.current) return;

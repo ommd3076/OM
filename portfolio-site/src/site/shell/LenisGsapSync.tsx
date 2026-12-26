@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocation } from "react-router-dom";
 import { useEffect, useRef } from "react";
+import { scroll } from "./scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,7 @@ export function LenisGsapSync() {
       }
       lenisRef.current?.destroy();
       lenisRef.current = null;
+      scroll.lenis = null;
     };
 
     const start = async () => {
@@ -36,9 +38,15 @@ export function LenisGsapSync() {
         touchMultiplier: 1.4,
         anchors: true,
         stopInertiaOnNavigate: true,
+        // The Projects page is a sequence, so a very fast wheel is slowed down there.
+        virtualScroll: (d) => {
+          if (window.location.pathname === "/projects") d.deltaY = Math.max(-110, Math.min(110, d.deltaY * 0.75));
+          return true;
+        },
       });
 
       lenisRef.current = lenis;
+      scroll.lenis = lenis;
       lenis.on("scroll", ScrollTrigger.update);
 
       rafCallback = (time: number) => {

@@ -166,3 +166,14 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Names list, then the GitHub year that rolls from the flat chart into a circle; pointing at a tile shows that day: DONE.
 - Checked live: 1536x864, 1536x690, 1024x768, 390 wide, reduced motion, jumps, hover, no page errors, 0 to 3 slow frames in 240. Reference frames looked at again before building. Not checked: a real phone, a full keyboard pass.
 - Hero card posters (`docs/rework/card-drafts.jpg`): still WAITING ON OWNER.
+
+### Projects page, third pass (2026-12-26, night)
+- Hero: one header, one line, live abstract background that is not about any project: DONE. Drawn by code (a Hopf fibration), Pause button, no buttons or poster.
+- The five numbers stay: DONE, unchanged.
+- First AI product is a digital book, early 2023; Farm India is his first website: DONE. Gumroad left out because he was unsure. Title and cover WAITING ON OWNER.
+- Slower scrolling, no skipped projects: DONE for mouse wheels. One flick moves one project, each stays about 1.4 s. Checked with a violent spin: all four story steps and all six projects were shown.
+- Concepts instead of screenshots: DONE. 22 projects and the book each have their own live drawing. Farm India keeps its real screenshots; the main six keep their films.
+- FleetGraph and FleetIO: DONE, one FleetIO entry that says FleetGraph was the first version.
+- GitHub circle, tiles all one size: DONE.
+- "Anything else you think should be changed?": answered in the reply.
+- Checked live: 1536x864, 1536x690, 1024x768, 390 wide, reduced motion, jumps from names, one-step scrolling both ways, no page errors, 0 to 3 slow frames in 240. Not checked: a real phone, a trackpad, a full keyboard pass, a new side by side with the reference.

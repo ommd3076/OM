@@ -8,6 +8,8 @@ import FarmStory from "./FarmStory";
 import Greeting from "./Greeting";
 import Numbers from "./Numbers";
 import YearRing from "./YearRing";
+import { scroll } from "../shell/scroll";
+import { useSteps } from "./useSteps";
 import "./projects.css";
 import "./work.css";
 
@@ -65,6 +67,7 @@ const at = (b: Box, up = false): CSSProperties => ({ left: b.x, top: b.y, width:
 
 /** Scroll to a project: one of the six on the stage, or a section further down. */
 export function goTo(slug: string) {
+  scroll.jumped = performance.now();
   const own = document.getElementById(slug);
   const stage = document.getElementById("stage");
   const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 52;
@@ -84,25 +87,18 @@ function Stage() {
   const [live, setLive] = useState(false);
   const [box, setBox] = useState(() => [document.documentElement.clientWidth, window.innerHeight - 52]);
   const index = useRef<HTMLElement>(null);
+  useSteps(root, projects.length, setWant);
+  // Films enter from the side the reader is heading to.
+  const back = want < shown;
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const onScroll = () => {
-      const pin = el.firstElementChild as HTMLElement;
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const room = el.offsetHeight - pin.offsetHeight;
-      const v = (top - el.getBoundingClientRect().top) / room;
-      setWant(Math.min(projects.length - 1, Math.max(0, Math.floor(v * projects.length))));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver(([e]) => setLive(Boolean(e?.isIntersecting)));
     io.observe(el);
     const ro = new ResizeObserver(([e]) => setBox([e.contentRect.width, e.contentRect.height]));
     ro.observe(el.firstElementChild!);
     return () => {
-      window.removeEventListener("scroll", onScroll);
       io.disconnect();
       ro.disconnect();
     };
@@ -142,7 +138,7 @@ function Stage() {
           )),
         )}
 
-        <div className="mon-film" style={{ transform: `translate(${plan.film.x}px, ${plan.film.y}px) scale(${plan.film.w / W})` }}>
+        <div className={`mon-film ${back ? "is-back" : ""}`} style={{ transform: `translate(${plan.film.x}px, ${plan.film.y}px) scale(${plan.film.w / W})` }}>
           {projects.map((q, i) => (
             <div key={q.slug} className={i === want ? "is-on" : ""} inert={i !== want} aria-hidden={i !== want}>
               <Film project={q} on={live && i === want} eager={i === want || i === want + 1} />

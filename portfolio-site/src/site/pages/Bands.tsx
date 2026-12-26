@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { projects } from "../data/portfolio";
 import { chapters, everything, type Entry } from "../data/more";
 import { Px } from "../home/Heading";
-import Film, { filmOf, stillOf } from "./Film";
+import Scene from "./Scene";
 import { useSeen } from "./useSeen";
 
 // One horizontal section per project: a poster in the project's colour, and quiet text on paper beside it.
@@ -30,32 +30,24 @@ function Typed({ text }: { text: string }) {
 function Work({ p, i }: { p: Entry; i: number }) {
   const [ref, seen] = useSeen<HTMLElement>("0px 0px -26% 0px");
   const [near, setNear] = useState(false);
-  const film = filmOf(p.slug);
-  const still = stillOf(p.slug);
   const poster = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    // Only the section across the middle of the window plays its film: two at once drop frames.
+    // Only the section across the middle of the window is drawn.
     const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "-50% 0px -50% 0px" });
     io.observe(poster.current!);
     return () => io.disconnect();
   }, []);
 
-  const pic = Boolean(film || still);
   const to = p.live ?? p.href;
-  const inside = film ? <Film project={p} on={seen && near} /> : pic ? <img src={still} alt={`${p.title} on screen`} loading="lazy" /> : null;
   return (
-    <article ref={ref} id={p.slug} className={`wk ${pic ? "wk-pic" : "wk-num"} p${i % 4} ${i % 2 ? "is-flip" : ""} ${seen ? "is-on" : ""}`} style={{ "--c": p.color, "--ink": p.ink } as CSSProperties}>
+    <article ref={ref} id={p.slug} className={`wk ${i % 2 ? "is-flip" : ""} ${seen ? "is-on" : ""}`} style={{ "--c": p.color, "--ink": p.ink } as CSSProperties}>
       <div ref={poster} className="wk-poster">
-        <span className="wk-grid" aria-hidden="true" />
-        <div className="wk-block">
-          {pic ? (to ? <a href={to} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">{inside}</a> : inside) : <><strong>{p.fact.n}</strong> <p>{p.fact.t}</p></>}
-        </div>
-        {pic ? null : <span className="wk-chip" aria-hidden="true" />}
+        <Scene slug={p.slug} on={seen && near} />
       </div>
       <div className="wk-text">
         <h3><Typed text={p.title} /></h3>
         <p className="wk-line">{p.line}</p>
-        {pic ? <p className="wk-fact"><strong>{p.fact.n}</strong> {p.fact.t}</p> : null}
+        <p className="wk-fact"><strong>{p.fact.n}</strong> {p.fact.t}</p>
         <p className="wk-meta">{p.category}<br />{p.stack.join(", ")}</p>
         {to || DETAIL.has(p.slug) ? (
           <p className="wk-links">
