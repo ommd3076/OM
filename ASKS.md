@@ -177,3 +177,10 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - GitHub circle, tiles all one size: DONE.
 - "Anything else you think should be changed?": answered in the reply.
 - Checked live: 1536x864, 1536x690, 1024x768, 390 wide, reduced motion, jumps from names, one-step scrolling both ways, no page errors, 0 to 3 slow frames in 240. Not checked: a real phone, a trackpad, a full keyboard pass, a new side by side with the reference.
+
+### Main six redrawn (2026-12-26, night)
+- "Redraw the six films" as live drawings in the style of the smaller projects: DONE.
+- Checked live: all six at 1536x864, 1536x690, 390 wide and with reduced motion; no page errors, no sideways scroll, no slow frames in 240 on the three measured (Constellation Lab, ZenCMD, Tact). Not checked: a real phone, a side by side with the reference.
+- GitHub circle: still not good (owner, 2026-12-26). OPEN, waiting on what feels off.
+- Hero background: still not good (owner, 2026-12-26). OPEN, waiting on what feels off.
+- He will choose the projects himself: WAITING ON OWNER. Leave the list alone until then.

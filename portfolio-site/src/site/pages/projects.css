@@ -12,10 +12,6 @@
 .mon-film > div { position: absolute; inset: 0; z-index: 0; clip-path: inset(0 0 0 100%); transition: clip-path 0s 1250ms; }
 .mon-film.is-back > div:not(.is-on) { clip-path: inset(0 100% 0 0); }
 .mon-film > .is-on { z-index: 1; clip-path: inset(0); transition: clip-path 900ms cubic-bezier(0.62, 0, 0.12, 1) 180ms; }
-.mon-film video, .stack-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mon-film .poster-title { font-size: 7cqw; } .mon-film .poster-line { font-size: 3cqw; } .mon-film .poster-copy { padding: 3cqw; }
-/* A hairline round the film, since most films have a paper background. */
-.mon-film::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid #131313; pointer-events: none; }
 
 .mon-text > div { position: absolute; z-index: 2; }
 .mon-text p, .mon-text h2 { overflow: hidden; }
@@ -44,7 +40,7 @@
 .mon-pin :is(a, button):focus-visible, .stack a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 .stack { display: grid; gap: 64px; padding: 56px 20px 72px; max-width: 760px; margin-inline: auto; }
-.stack-film { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; border: 1px solid var(--card-border); }
+.stack-film { aspect-ratio: 16 / 9; overflow: hidden; }
 .stack h2 { margin-top: 18px; font-family: "WIN95FA", var(--font-ui); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: -0.02em; -webkit-font-smoothing: none; }
 .stack-line { margin-top: 10px; font-size: 18px; line-height: 26px; }
 .stack-fact { margin-top: 10px; font-size: 15px; line-height: 22px; color: var(--ink-secondary); }

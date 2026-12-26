@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { featured as projects } from "../data/portfolio";
-import Film from "./Film";
+import Scene from "./Scene";
 import { Px } from "../home/Heading";
 import { Chapters, Index } from "./Bands";
 import FarmStory from "./FarmStory";
@@ -14,7 +14,7 @@ import "./projects.css";
 import "./work.css";
 
 // The whole window is the screen. Scrolling or picking a name re-forms it: the guide lines slide,
-// the text wipes line by line, and the film travels to its new place while it plays.
+// the text wipes line by line, and the drawing travels to its new place while it moves.
 // Reference: Collect UI (docs/rework/PLAN.md); the owner dropped its monitor on 2026-12-26.
 
 // Where the film sits. "side" keeps all text in the free column; "top" puts the title above it.
@@ -140,8 +140,8 @@ function Stage() {
 
         <div className={`mon-film ${back ? "is-back" : ""}`} style={{ transform: `translate(${plan.film.x}px, ${plan.film.y}px) scale(${plan.film.w / W})` }}>
           {projects.map((q, i) => (
-            <div key={q.slug} className={i === want ? "is-on" : ""} inert={i !== want} aria-hidden={i !== want}>
-              <Film project={q} on={live && i === want} eager={i === want || i === want + 1} />
+            <div key={q.slug} className={i === want ? "is-on" : ""} inert={i !== want} aria-hidden={i !== want} style={{ background: q.color }}>
+              <Scene slug={q.slug} on={live && i === want} />
             </div>
           ))}
         </div>
@@ -196,7 +196,7 @@ function Stack() {
     <ul ref={root} className="stack">
       {projects.map((p, i) => (
         <li key={p.slug} id={p.slug}>
-          <div className="stack-film"><Film project={p} on={on === i} /></div>
+          <div className="stack-film" style={{ background: p.color }}><Scene slug={p.slug} on={on === i} /></div>
           <h2>{p.title}</h2>
           <p className="stack-line">{p.line}</p>
           <p className="stack-fact"><strong>{p.fact.n}</strong> {p.fact.t}</p>

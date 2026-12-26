@@ -191,3 +191,8 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Scroll step timing: `MOVE` and `HOLD` in `portfolio-site/src/site/pages/useSteps.ts`. Overall wheel speed on this page: `virtualScroll` in `shell/LenisGsapSync.tsx`.
 - Drawings, one function per project: `portfolio-site/src/site/pages/scenes.ts`. They illustrate the idea; they are not recordings of the product.
 - FleetGraph has no entry of its own any more. The count stays at 30 because the book was added.
+
+## 2026-12-26 Main six redrawn: my calls
+- Drawings: `portfolio-site/src/site/pages/scenesMain.ts`, one function per project. They act out the idea; they are not recordings of the products.
+- Palintrace's fast replays take 0.40 s on screen, the project's own number. The slow first pass is shortened; it does not last 34.12 s.
+- The old films and `pages/Film.tsx` are kept but no longer used. Delete them once he is happy.
