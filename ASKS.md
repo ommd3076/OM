@@ -181,6 +181,13 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 ### Main six redrawn (2026-12-26, night)
 - "Redraw the six films" as live drawings in the style of the smaller projects: DONE.
 - Checked live: all six at 1536x864, 1536x690, 390 wide and with reduced motion; no page errors, no sideways scroll, no slow frames in 240 on the three measured (Constellation Lab, ZenCMD, Tact). Not checked: a real phone, a side by side with the reference.
-- GitHub circle: still not good (owner, 2026-12-26). OPEN, waiting on what feels off.
+- GitHub circle: still not good (owner, 2026-12-26). Answered: fill it with tiles, see below.
 - Hero background: still not good (owner, 2026-12-26). OPEN, waiting on what feels off.
 - He will choose the projects himself: WAITING ON OWNER. Leave the list alone until then.
+
+### Circle, story, gold line, tools (2026-12-26, late)
+- GitHub circle: tiles should fill it: DONE. 371 equal tiles, year runs clockwise, small hole for the total. Awaiting his view.
+- Cerenetics is repeated too often; say that before it he started talking to people and founders, and that is how he grew: DONE. New story chapter; the separate Cerenetics section is gone; the name appears once on the site.
+- "Work is worship" in Instrument Serif, shining golden orange: DONE on About, lit by the pointer.
+- "105 tools" screen: better animation and representation; far more than 105; BlueStacks and tuning emulator settings before AI, learned from YouTube; intuition built over years: DONE. Three beats in one scroll; the count is gone. Tools missing from the wall: WAITING ON OWNER.
+- Checked live: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, no sideways scroll. Slow frames in 180: tools 5, gold 2. Not checked: a real phone.

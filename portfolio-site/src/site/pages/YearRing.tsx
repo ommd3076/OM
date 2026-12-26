@@ -4,8 +4,8 @@ import { DAYS, FIRST_DAY, LEVELS } from "../data/github";
 import { counts } from "../data/more";
 import { useProgress } from "./useSeen";
 
-// GitHub's contribution chart, rolled up: 53 weeks go round, the 7 days of the week are the rings.
-// Scrolling bends the usual rectangle until its two ends meet.
+// GitHub's contribution chart, rolled up. Scrolling bends the usual rectangle until its two ends meet,
+// then every day slides into a place of its own and equal tiles fill the circle. The year runs clockwise.
 const SHADES = ["#ebebeb", "#aecdff", "#6aa3ff", "#0062ff", "#003a99"];
 const WEEKS = Math.ceil(DAYS.length / 7);
 /** Two weeks of space where the year ends and begins. */
@@ -15,7 +15,7 @@ const start = new Date(`${FIRST_DAY}T00:00:00Z`);
 const dateOf = (i: number) => new Date(start.getTime() + i * 86_400_000);
 const MONTHS = DAYS.flatMap((_, i) => {
   const d = dateOf(i);
-  return d.getUTCDate() === 1 ? [{ week: Math.floor(i / 7), name: d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }) }] : [];
+  return d.getUTCDate() === 1 ? [{ day: i, week: Math.floor(i / 7), name: d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }) }] : [];
 });
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2);
@@ -54,8 +54,23 @@ function bend(k: number, W: number, H: number) {
     return [W / 2 + (x - (x0 + x1) / 2) * p, H / 2 + (y - (y0 + y1) / 2) * p];
   };
   const turn = (week: number) => ((week - SPAN / 2) * step) / R + Math.PI * k;
-  return { at, turn, p, R: R * p };
+  return { at, turn, p };
 }
+
+/** Rings of equal tiles, one tile apart, that hold every day exactly. Days take the places in order of angle. */
+function pack(rings: number) {
+  const inner = DAYS.length / (T * rings) - (rings - 1) / 2;
+  const seats: { a: number; r: number }[] = [];
+  let [want, used] = [0, 0];
+  for (let k = 0; k < rings; k++) {
+    want += T * (inner + k);
+    const n = Math.round(want) - used;
+    used += n;
+    for (let j = 0; j < n; j++) seats.push({ a: ((j + 0.5) / n) * T, r: inner + k });
+  }
+  return { seats: seats.sort((x, y) => x.a - y.a || x.r - y.r), outer: inner + rings - 0.5 };
+}
+const PACKS = { wide: pack(8), phone: pack(7) };
 
 export default function YearRing() {
   const root = useRef<HTMLElement>(null);
@@ -77,15 +92,22 @@ export default function YearRing() {
       const fill = clamp(now / 0.24);
       const k = ease(clamp((now - 0.16) / 0.6));
       const { at, turn, p } = bend(k, W, H);
+      const { seats, outer } = W < 600 ? PACKS.phone : PACKS.wide;
+      const unit = (Math.min(W, H) / 2 - 28) / outer;
+      const settle = ease(clamp((now - 0.56) / 0.36));
       g.clearRect(0, 0, W, H);
       for (let i = 0; i < DAYS.length; i++) {
         const [w, r] = [Math.floor(i / 7) + 1, i % 7];
         const lit = fill >= 1 || w / WEEKS <= fill;
         g.fillStyle = i === hotRef.current ? "#0b0b0b" : SHADES[lit ? Number(LEVELS[i]) : 0];
-        const [x, y] = at(w + 0.5, r + 0.5);
-        const a = turn(w + 0.5);
+        const [bx, by] = at(w + 0.5, r + 0.5);
+        const seat = seats[i];
+        const x = bx + (W / 2 + Math.sin(seat.a) * seat.r * unit - bx) * settle;
+        const y = by + (H / 2 - Math.cos(seat.a) * seat.r * unit - by) * settle;
+        const a = turn(w + 0.5) * (1 - settle) + seat.a * settle;
+        const s = p + (unit * 0.9 - p) * settle;
         g.setTransform(dpr * Math.cos(a), dpr * Math.sin(a), -dpr * Math.sin(a), dpr * Math.cos(a), dpr * x, dpr * y);
-        g.fillRect(-p / 2, -p / 2, p, p);
+        g.fillRect(-s / 2, -s / 2, s, s);
       }
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       g.fillStyle = "rgba(19,19,19,.64)";
@@ -93,8 +115,12 @@ export default function YearRing() {
       g.textBaseline = "middle";
       g.font = `${W < 600 ? 11 : 13}px Inter, sans-serif`;
       const far = 14 / p + 0.1;
-      for (const m of MONTHS) g.fillText(m.name, ...at(m.week + 1.5, -far));
-      setClosed(k > 0.97);
+      for (const m of MONTHS) {
+        const [x, y] = at(m.week + 1.5, -far);
+        const [a, r] = [seats[m.day].a, outer * unit + 15];
+        g.fillText(m.name, x + (W / 2 + Math.sin(a) * r - x) * settle, y + (H / 2 - Math.cos(a) * r - y) * settle);
+      }
+      setClosed(settle > 0.9);
     };
     const tick = () => {
       raf = 0;
@@ -114,15 +140,14 @@ export default function YearRing() {
     const ro = new ResizeObserver(size);
     ro.observe(cv);
 
-    // Once it is closed, find the day under the pointer from its angle and distance.
+    // Once it is closed, find the day under the pointer from the nearest seat.
     const onMove = (e: PointerEvent) => {
       const b = cv.getBoundingClientRect();
-      const { p, R } = bend(1, W, H);
+      const { seats, outer } = W < 600 ? PACKS.phone : PACKS.wide;
+      const unit = (Math.min(W, H) / 2 - 28) / outer;
       const [x, y] = [e.clientX - b.left - W / 2, e.clientY - b.top - H / 2];
-      const week = Math.floor(((Math.atan2(x, -y) + T) % T) / T * SPAN) - 1;
-      const row = Math.floor(3.5 - (Math.hypot(x, y) - R) / (p * PITCH));
-      const i = now > 0.76 && row >= 0 && row < 7 && week >= 0 ? week * 7 + row : -1;
-      const next = i < DAYS.length ? i : -1;
+      const i = now > 0.9 ? seats.findIndex((q) => Math.hypot(Math.sin(q.a) * q.r * unit - x, -Math.cos(q.a) * q.r * unit - y) < unit * 0.55) : -1;
+      const next = i;
       if (next === hotRef.current) return;
       hotRef.current = next;
       setHot(next);
@@ -148,7 +173,7 @@ export default function YearRing() {
       <div className="year-pin">
         <h2 id="year-h">My year on <Px>GitHub.</Px></h2>
         <div className="year-wrap">
-          <canvas ref={canvas} role="img" aria-label={`${total} GitHub contributions in the past year, drawn as a circle: one tile a day, one ring for each day of the week.`} />
+          <canvas ref={canvas} role="img" aria-label={`${total} GitHub contributions in the past year, drawn as a circle: one equal tile a day, running clockwise through the year.`} />
           <p className={`year-mid ${closed ? "is-on" : ""}`} aria-hidden="true">
             <strong>{hot >= 0 ? DAYS[hot] : total}</strong>
             <span>{hot >= 0 ? day : "contributions"}</span>

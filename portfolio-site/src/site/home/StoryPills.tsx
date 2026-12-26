@@ -25,7 +25,7 @@ const CHAPTERS: Chapter[] = [
   {
     when: "2023",
     title: "Then I built one.",
-    body: "In 2023 I built my first AI product. I went from using AI to making things with it.",
+    body: "In early 2023 I made my first AI product, a digital book. I went from using AI to making things with it.",
     glyph: "23",
     bg: "#ffe600",
     ink: "#131313",
@@ -39,9 +39,17 @@ const CHAPTERS: Chapter[] = [
     ink: "#131313",
   },
   {
+    when: "Before my company",
+    title: "Then I talked to people.",
+    body: "I started talking to people and to founders. That’s how I grew.",
+    glyph: "hi",
+    bg: "#ff7ac8",
+    ink: "#131313",
+  },
+  {
     when: "Cerenetics",
     title: "Then I founded.",
-    body: "I founded Cerenetics. Then I shut it down, on purpose, because I still had more to learn.",
+    body: "I ran it, then shut it down on purpose. I still had more to learn.",
     glyph: "C",
     bg: "#131313",
     ink: "#ffffff",

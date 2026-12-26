@@ -1,6 +1,7 @@
 import ganesha from "../assets/ganesha.webp";
 import { profile } from "../data/portfolio";
 import { CarpetEdge, Medallion } from "../about/Ornament";
+import GoldLine from "../about/GoldLine";
 import { Px } from "../home/Heading";
 
 // Structure from helin.design/about-me (docs/rework/PLAN.md). Facts come from the owner (CLAUDE.md).
@@ -34,7 +35,7 @@ export default function AboutPage() {
           <span>Hello, I’m</span> <span className="ab-name">{profile.name}</span>
         </h1>
         <div className="ab-copy">
-          <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product in 2023.</p>
+          <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product, a digital book, in early 2023.</p>
           <p>Building shows me what works. Research makes me prove it.</p>
         </div>
       </section>
@@ -71,9 +72,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-label="What I live by" className="ab-worship">
-        <p>
-          Work is <Px>worship.</Px>
-        </p>
+        <GoldLine />
       </section>
 
       <section id="contact" aria-labelledby="heading-contact" className="ab-contact">

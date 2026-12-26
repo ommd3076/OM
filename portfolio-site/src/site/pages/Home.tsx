@@ -20,9 +20,7 @@ import "../home/home.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ToolsBand = lazy(() => import("../home/ToolsBand"));
-/** Length of TOOLS in data/tools.ts, kept here so the logos load only when needed. */
-const TOOL_COUNT = 105;
+const ToolsStory = lazy(() => import("../home/ToolsStory"));
 
 function cubicBezierEase(x1: number, y1: number, x2: number, y2: number) {
   const cx = 3 * x1;
@@ -520,16 +518,8 @@ export default function HomePage() {
       <section data-section="tools" aria-labelledby="heading-tools" className="light-band">
         <div className="frame">
           {MARKERS}
-          <Heading
-            num="02"
-            label="Tools"
-            id="heading-tools"
-            lead="Each one is installed on my machine, used in my code or saved in my bookmarks. I’ve been trying tools for years, and that’s how I built my technical intuition. When a new one comes out, most of it already feels familiar."
-          >
-            <Px>{TOOL_COUNT} tools</Px> taught me how to learn the next one.
-          </Heading>
-          <Suspense fallback={<div className="band" />}>
-            <ToolsBand />
+          <Suspense fallback={<div className="ts" />}>
+            <ToolsStory />
           </Suspense>
         </div>
       </section>
@@ -542,20 +532,6 @@ export default function HomePage() {
             How I <Px>got here.</Px>
           </Heading>
           <StoryPills />
-        </div>
-      </section>
-
-      {/* 04 Cerenetics */}
-      <section data-section="cerenetics" aria-labelledby="heading-cerenetics" className="light-band">
-        <div className="frame">
-          {MARKERS}
-          <Heading num="04" label="Cerenetics" id="heading-cerenetics">
-            I founded Cerenetics. Then I shut it down, <Px>on purpose.</Px>
-          </Heading>
-          <div className="closing">
-            <p>I still had more to learn, so I closed it and went back to building.</p>
-            <p>The next one gets a better engineer.</p>
-          </div>
         </div>
       </section>
 

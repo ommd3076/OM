@@ -196,3 +196,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Drawings: `portfolio-site/src/site/pages/scenesMain.ts`, one function per project. They act out the idea; they are not recordings of the products.
 - Palintrace's fast replays take 0.40 s on screen, the project's own number. The slow first pass is shortened; it does not last 34.12 s.
 - The old films and `pages/Film.tsx` are kept but no longer used. Delete them once he is happy.
+
+## 2026-12-26 Tools, story, gold, circle: my calls
+- The emulator dials (cores, memory, frame rate, density) are typical settings with made-up example values, not his real ones. Change `DIALS` in `portfolio-site/src/site/home/ToolsStory.tsx`.
+- The six "familiar" tools that light up are examples: `FAMILIAR` in the same file.
+- No tool count is shown, since he has used far more than the 105 listed. Add missing ones to `data/tools.ts`.
+- The founders chapter gives no names or dates. Text: `CHAPTERS` in `StoryPills.tsx`.
