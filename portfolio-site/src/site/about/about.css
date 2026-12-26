@@ -31,14 +31,16 @@
 .damaru { display: block; width: 100%; max-width: 860px; margin-inline: auto; overflow: visible; fill: var(--kolam); }
 .dm-lines path { fill: none; stroke: var(--kolam); stroke-width: 3.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2600ms cubic-bezier(0.45, 0, 0.2, 1); }
 .dm-dots circle { opacity: 0; transition: opacity 400ms linear; }
-.dm-loop { fill: none; stroke: var(--kolam); stroke-width: 15; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1800ms cubic-bezier(0.45, 0, 0.2, 1); }
-.dm-rope { fill: none; stroke: #fdfcfc; stroke-width: 2.6; opacity: 0; transition: opacity 500ms linear 1500ms; }
-.dm-lace { fill: none; stroke: var(--kolam); stroke-width: 2.6; }
+.dm-loop { fill: none; stroke: var(--kolam); stroke-width: 7; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1800ms cubic-bezier(0.45, 0, 0.2, 1); }
+.dm-ribbon, .dm-vein { opacity: 0; transition: opacity 700ms linear 1500ms; }
+.dm-vein, .dm-cord { fill: none; stroke: #fdfcfc; stroke-width: 3; stroke-linecap: round; }
 .dm-side, .dm-head, .dm-bead, .dm-knot { opacity: 0; transition: opacity 500ms linear 1100ms; }
-.dm-bead, .dm-knot { stroke: #fdfcfc; stroke-width: 5; }
+.dm-skin, .dm-bead { stroke: #fdfcfc; stroke-width: 5; }
+.dm-gap { fill: #fdfcfc; }
+.dm-ring { fill: none; stroke: var(--kolam); stroke-width: 5; }
 .dm-flower { transform: scale(0) rotate(-90deg); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1) 2300ms; }
 .is-drawn :is(.dm-lines path, .dm-loop) { stroke-dashoffset: 0; }
-.is-drawn :is(.dm-dots circle, .dm-rope, .dm-side, .dm-head, .dm-bead, .dm-knot) { opacity: 1; }
+.is-drawn :is(.dm-dots circle, .dm-ribbon, .dm-vein, .dm-side, .dm-head, .dm-bead, .dm-knot) { opacity: 1; }
 .is-drawn .dm-flower { transform: none; }
 .kolam-line { display: block; width: 100%; height: 48px; margin-top: 40px; fill: var(--kolam); }
 .kolam-line path { fill: none; stroke: var(--kolam); stroke-width: 2.4; }
@@ -73,4 +75,4 @@
 .about-page a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (min-width: 700px) { .ab-list > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (min-width: 900px) { .ab-short { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 80px; padding-inline: 50px; } }
-@media (prefers-reduced-motion: reduce) { .ring { transform: none; } .ring, .dm-lines path, .dm-dots circle, .dm-loop, .dm-rope, .dm-head, .dm-bead, .dm-knot, .dm-flower { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ring { transform: none; } .ring, .dm-lines path, .dm-dots circle, .dm-loop, .dm-ribbon, .dm-vein, .dm-side, .dm-head, .dm-bead, .dm-knot, .dm-flower { transition: none; } }

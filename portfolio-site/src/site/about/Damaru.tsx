@@ -2,27 +2,57 @@ import { useEffect, useRef } from "react";
 import { prefersReduced } from "../home/gl";
 import { kolam } from "./kolam";
 
-// The damaru as an infinity. One endless line is the drum's body: it pinches at the waist and opens to a
-// head at each end, with the lacing strung between. Two beads, the drum's strikers, run along it for ever,
-// and each time they meet a head the beat travels out through the kolam.
+// The damaru inside its infinity. The drum lies on its side, two solid cones meeting at a tied waist, and one
+// endless line swells around both ends and thins where it crosses. Two beads, the drum's strikers, run along
+// that line in opposite directions, one clockwise and one anticlockwise. They strike the two heads together,
+// the beat travels out through the kolam, and they pass each other at the waist.
 const S = 76;
-const DROP = 18;
+const DROP = 62;
 // The grid hangs from the waist: one dot, then a full row under both loops, narrowing to a point.
 const CELLS: [number, number][] = [[0, 1]];
 for (let r = 2; r <= 5; r++) for (let c = r - 6; c <= 6 - r; c++) CELLS.push([c, r]);
 const LINES = kolam(CELLS, S);
-const LOOP = "M0 0C62 -80 122 -118 194 -118C268 -118 308 -62 308 0C308 62 268 118 194 118C122 118 62 80 0 0C-62 -80 -122 -118 -194 -118C-268 -118 -308 -62 -308 0C-308 62 -268 118 -194 118C-122 118 -62 80 0 0Z";
-const LACES = [-84, -56, -28, 0, 28, 56, 84];
-// The skin of a drum seen from its side: a tall, thin lens.
-const SKIN = "M262 -92C284 -52 284 52 262 92C240 52 240 -52 262 -92Z";
+const [A, TALL] = [340, 1.2];
+/** The infinity, counted from the waist: right loop first, then left. */
+const curve = (t: number): [number, number] => {
+  const a = t * Math.PI * 2 - Math.PI / 2;
+  const k = A / (1 + Math.sin(a) ** 2);
+  return [Math.cos(a) * k, Math.sin(a) * Math.cos(a) * k * TALL];
+};
+const N = 480;
+const POINTS = Array.from({ length: N + 1 }, (_, i) => curve(i / N));
+const path = (p: number[][]) => `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")}`;
+const LOOP = path(POINTS);
+/** The same line with a body: broad round the ends, thin at the waist. */
+const edge = (side: number) => POINTS.map(([x, y], i) => {
+  const [a, b] = [POINTS[(i + N - 1) % N], POINTS[(i + 1) % N]];
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const w = (side * (3.5 + 9 * Math.min(1, Math.abs(x) / A) ** 1.4)) / Math.hypot(dx, dy);
+  return [x - dy * w, y + dx * w];
+});
+const RIBBON = `${path(edge(1))}Z${path(edge(-1).reverse())}Z`;
+const VEINS = [0, N / 2].map((n) => path(POINTS.slice(n + 50, n + N / 2 - 49))).join("");
+// Distance along the line, so a bead keeps one steady speed.
+const ALONG = POINTS.reduce<number[]>((l, [x, y], i) => [...l, i ? l[i - 1] + Math.hypot(x - POINTS[i - 1][0], y - POINTS[i - 1][1]) : 0], []);
+const at = (t: number) => {
+  const d = (((t % 1) + 1) % 1) * ALONG[N];
+  let [lo, hi] = [0, N];
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ALONG[m] <= d) lo = m; else hi = m; }
+  const f = (d - ALONG[lo]) / (ALONG[hi] - ALONG[lo]);
+  return [POINTS[lo][0] + (POINTS[hi][0] - POINTS[lo][0]) * f, POINTS[lo][1] + (POINTS[hi][1] - POINTS[lo][1]) * f];
+};
+const HEAD = 226;
+const CONE = `M20 -15Q128 -30 ${HEAD} -86L${HEAD} 86Q128 30 20 15Z`;
+const CORDS = [-58, -29, 0, 29, 58].map((y) => `M36 ${y * 0.17}Q128 ${y * 0.36} ${HEAD - 18} ${y}`).join("");
+const TAIL = [13, 9, 6.5, 4.5];   // a bead and the smaller ones trailing it
 const DOTS = [
   ...CELLS.map(([c, r]) => ({ x: c * S, y: r * S + DROP, r: 5 })),
   // Larger dots in the open corners down both edges, and a few falling away beside the drum.
-  ...[2, 3, 4, 5].flatMap((r) => [-1, 1].map((d) => ({ x: d * (6.62 - r) * S, y: (r - 0.38) * S + DROP + (r === 2 ? 10 : 0), r: r % 2 ? 12 : 9 }))),
-  ...[-1, 1].flatMap((d) => [{ x: d * 352, y: 0, r: 12 }, { x: d * 390, y: 0, r: 7 }, { x: d * 418, y: 0, r: 4 }]),
+  ...[2, 3, 4, 5].flatMap((r) => [-1, 1].map((d) => ({ x: d * (6.62 - r) * S, y: (r - 0.38) * S + DROP + (r === 2 ? 12 : 0), r: r % 2 ? 12 : 9 }))),
+  ...[-1, 1].flatMap((d) => [{ x: d * 388, y: 0, r: 12 }, { x: d * 424, y: 0, r: 7 }, { x: d * 450, y: 0, r: 4 }]),
 ];
 const PETAL = "M0 -12C7 -26 7 -36 0 -56C-7 -36 -7 -26 0 -12Z";
-const TURN = 7; // seconds for a bead to go all the way round
+const TURN = 8; // seconds for a bead to go all the way round
 
 export default function Damaru() {
   const ref = useRef<SVGSVGElement>(null);
@@ -30,35 +60,33 @@ export default function Damaru() {
   useEffect(() => {
     const svg = ref.current!;
     const still = prefersReduced();
-    const loop = svg.querySelector<SVGPathElement>(".dm-loop")!;
     const beads = svg.querySelectorAll<SVGElement>(".dm-bead");
     const dots = svg.querySelectorAll<SVGCircleElement>(".dm-dots circle");
+    const knot = svg.querySelector<SVGElement>(".dm-knot g")!;
     const heads = svg.querySelectorAll<SVGElement>(".dm-head");
-    const total = loop.getTotalLength();
-    const track = Array.from({ length: 401 }, (_, i) => loop.getPointAtLength((i / 400) * total));
-    const at = (t: number) => {
-      const f = (((t % 1) + 1) % 1) * 400;
-      const i = Math.min(399, Math.floor(f));
-      const [a, b] = [track[i], track[i + 1]];
-      return [a.x + (b.x - a.x) * (f - i), a.y + (b.y - a.y) * (f - i)];
-    };
     const paint = (t: number) => {
-      beads.forEach((b, i) => { const [x, y] = at(t / TURN + i / 2); b.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`); });
-      // A bead passes the far end of each head at a quarter and at three quarters of its turn.
+      // The second bead is the first one's mirror image, so the two always turn opposite ways.
+      beads.forEach((b, i) => {
+        const [x, y] = at(t / TURN - (i % TAIL.length) * 0.019);
+        b.setAttribute("transform", `translate(${(i < TAIL.length ? x : -x).toFixed(1)} ${y.toFixed(1)})`);
+      });
+      // Both reach the far ends at a quarter and at three quarters of a turn, and meet at the waist in between.
       const beat = TURN / 2;
       const ago = (t + beat / 2) % beat;
       const hit = Math.exp(-ago * 4.5);
+      const meet = Math.exp(-(((t + beat / 2) % beat - beat / 2) ** 2) * 14);
+      knot.setAttribute("transform", `scale(${(1 + 0.16 * meet).toFixed(3)})`);
       heads.forEach((h, i) => h.setAttribute("transform", `translate(${((i ? 1 : -1) * 9 * hit * Math.cos(ago * 22)).toFixed(2)} 0)`));
       dots.forEach((d, i) => {
         const o = DOTS[i];
-        const far = Math.min(Math.hypot(o.x - 250, o.y), Math.hypot(o.x + 250, o.y));
+        const far = Math.min(Math.hypot(o.x - 226, o.y), Math.hypot(o.x + 226, o.y));
         const w = (far - ago * 190) / 46;
         d.setAttribute("r", (o.r * (1 + 0.95 * Math.exp(-w * w) * Math.exp(-ago * 0.6))).toFixed(2));
       });
     };
     let [raf, start] = [0, 0];
     const tick = (t: number) => { start ||= t; paint((t - start) / 1000); raf = requestAnimationFrame(tick); };
-    paint(TURN * 0.06);
+    paint(TURN * 0.17);
     if (still) { svg.classList.add("is-drawn"); return; }
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
@@ -71,22 +99,24 @@ export default function Damaru() {
   }, []);
 
   return (
-    <svg ref={ref} className="damaru" viewBox="-440 -140 880 740" role="img" aria-label="A damaru drawn as an infinity, inside a kolam">
+    <svg ref={ref} className="damaru" viewBox="-462 -172 924 816" role="img" aria-label="A damaru drawn as an infinity, inside a kolam">
       <g className="dm-lines" transform={`translate(0 ${DROP})`}>{LINES.map((d, i) => <path key={i} d={d} pathLength={1} style={{ transitionDelay: `${500 + i * 160}ms` }} />)}</g>
       <g className="dm-dots">{DOTS.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} style={{ transitionDelay: `${600 + Math.hypot(d.x, d.y) * 2.4}ms` }} />)}</g>
       <path className="dm-loop" d={LOOP} pathLength={1} />
-      <path className="dm-rope" d={LOOP} />
+      <path className="dm-ribbon" fillRule="evenodd" d={RIBBON} />
+      <path className="dm-vein" d={VEINS} />
       {[-1, 1].map((side) => (
         <g key={side} transform={`scale(${side} 1)`} className="dm-side">
-          {LACES.map((y) => <path key={y} className="dm-lace" d={`M30 ${y * 0.1}Q150 ${y * 0.62} ${262 - Math.abs(y) * 0.02} ${y}`} />)}
+          <path d={CONE} />
+          <path className="dm-cord" d={CORDS} />
         </g>
       ))}
       {[-1, 1].map((side) => (
-        <g key={side} className="dm-head"><path d={SKIN} transform={`scale(${side} 1)`} /></g>
+        <g key={side} className="dm-head"><ellipse className="dm-skin" cx={side * HEAD} rx={23} ry={98} /><ellipse className="dm-cord" cx={side * HEAD} rx={12} ry={78} /></g>
       ))}
-      <circle className="dm-knot" r={17} />
-      {[0, 1].map((i) => <circle key={i} className="dm-bead" r={13} />)}
-      <g transform="translate(0 526)">
+      {[...TAIL, ...TAIL].map((r, i) => <circle key={i} className="dm-bead" r={r} />)}
+      <g className="dm-knot"><g><circle className="dm-gap" r={35} /><circle className="dm-ring" r={29} /><circle r={21} /><circle className="dm-gap" r={5} /></g></g>
+      <g transform="translate(0 572)">
         <g className="dm-flower">{Array.from({ length: 8 }, (_, i) => <path key={i} d={PETAL} transform={`rotate(${i * 45})`} />)}</g>
       </g>
     </svg>
