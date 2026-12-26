@@ -198,5 +198,5 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Add his photo: DONE on About with the pixel portrait (the only picture of him in the project). A real photo: WAITING ON OWNER.
 - llms.txt, agents.txt, more SEO: DONE, all generated from the project data. Canonical links and the sitemap switch on when the build gets SITE_URL: WAITING ON OWNER for the address.
 - BlueStacks was tuned for Free Fire: DONE. Founders: no names, no number: DONE.
-- Home hero: a cool moving background with a pill shape, to show some charisma (sent mid-work): OPEN.
+- Home hero: a cool moving background with a pill shape, to show some charisma (sent mid-work): DONE. A capsule of moving light stretches behind his name and turns the letters white; 0 slow frames of 480.
 - Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, real 404 status. Projects hero: 4 slow frames in 15 s. Not checked: a real phone.

@@ -125,3 +125,10 @@
   .pills-plain { position: static; width: auto; height: auto; clip-path: none; display: grid; gap: 40px; padding: 0 20px 72px; max-width: 720px; font-size: 18px; line-height: 27px; }
 }
 @media (prefers-reduced-motion: reduce) and (min-width: 900px) { .pills-plain { padding: 0 50px 96px; } }
+
+/* The capsule behind Om's name. Wider than the text column, so it can run to both sides. */
+.hero-pill { position: absolute; left: -20px; right: -20px; top: 0; width: calc(100% + 40px); height: 300px; pointer-events: none; }
+@media (min-width: 700px) { .hero-pill { left: -32px; right: -32px; width: calc(100% + 64px); } }
+.hero-section .hero-desc { margin-top: 30px; }
+.hero-section .hero-btn { margin-top: 26px; }
+@media (min-width: 700px) { .hero-section .hero-desc { margin-top: 38px; } .hero-section .hero-btn { margin-top: 24px; } }
