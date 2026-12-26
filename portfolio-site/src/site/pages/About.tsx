@@ -1,6 +1,9 @@
+import type { CSSProperties } from "react";
 import ganesha from "../assets/ganesha.webp";
 import { profile } from "../data/portfolio";
-import { Medallion, Trishul } from "../about/Ornament";
+import { Medallion } from "../about/Ornament";
+import KolamTrishul from "../about/KolamTrishul";
+import Damaru, { KolamLine } from "../about/Damaru";
 import GoldLine from "../about/GoldLine";
 import PortraitPill from "../about/PortraitPill";
 import { Px } from "../home/Heading";
@@ -22,10 +25,14 @@ const FACTS = [
   { title: "Studying", body: "Information Science and Engineering, third year, at VVCE in Mysuru." },
 ];
 
+/** On Om's own machine, /about?ink=0b0b0b shows the ornament in another colour (see src/lab). */
+const ink = import.meta.env.DEV ? new URLSearchParams(window.location.search).get("ink")?.match(/^[0-9a-f]{6}$/)?.[0] : undefined;
+
 export default function AboutPage() {
   return (
-    <div className="about-page">
+    <div className="about-page" style={ink ? ({ "--kolam": `#${ink}` } as CSSProperties) : undefined}>
       <section aria-labelledby="heading-about" className="ab-hello">
+        <KolamTrishul />
         <img src={ganesha} alt="Ganesha" width={88} height={88} />
         <p className="ab-role">
           {profile.role}
@@ -42,7 +49,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Trishul />
+      <div className="ab-damaru">
+        <Damaru />
+      </div>
+
+      <section aria-label="What I live by" className="ab-worship">
+        <GoldLine />
+      </section>
+      <KolamLine />
 
       <section aria-labelledby="heading-reads" className="ab-block">
         <h2 id="heading-reads" className="ab-h2">
@@ -71,10 +85,6 @@ export default function AboutPage() {
           </dl>
         </div>
         <Medallion />
-      </section>
-
-      <section aria-label="What I live by" className="ab-worship">
-        <GoldLine />
       </section>
 
       <section id="contact" aria-labelledby="heading-contact" className="ab-contact">

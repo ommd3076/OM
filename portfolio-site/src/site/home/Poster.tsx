@@ -1,13 +1,13 @@
 import { useEffect, useRef } from "react";
 import type { PortfolioProject } from "../data/portfolio";
-import { LOOP, MOTION, drawMotion } from "./cardMotion";
+import { LOOP, MOTION, drawMotion, type Motion } from "./cardMotion";
 import { fit, prefersReduced } from "./gl";
 
 /** A hero card: its title over a loop of motion graphics about the project. `delay` keeps neighbours out of step. */
-export default function Poster({ project, delay = 0 }: { project: PortfolioProject; delay?: number }) {
+export default function Poster({ project, delay = 0, motion }: { project: PortfolioProject; delay?: number; motion?: Motion }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const copy = useRef<HTMLDivElement>(null);
-  const m = MOTION[project.slug];
+  const m = motion ?? MOTION[project.slug];
   useEffect(() => {
     const cv = ref.current;
     const g = cv?.getContext("2d");

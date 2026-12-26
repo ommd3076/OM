@@ -1,9 +1,9 @@
-import { T, abs, box, cl, cos, dot, fill, hypot, io, lerp, line, max, min, part, range, ring, seeded, seg, sin, type G, type P } from "../pages/draw";
+import { T, abs, box, cl, cos, dot, exp, fill, hypot, io, lerp, line, max, min, part, range, ring, seeded, seg, sin, type G, type P } from "../pages/draw";
 
 // One loop of motion graphics per hero card. Flat, fully saturated, and each about what the project does.
 // Coordinates are card px. The graphic centres on (w / 2, c) and fits a radius of r.
 export const LOOP = 10;
-interface Motion { colors: [string, string]; still: number; /** Big words along the bottom, and when each one arrives. */ words?: [number, string][]; draw: (g: G, t: number, w: number, h: number, c: number, r: number) => void }
+export interface Motion { colors: [string, string]; still: number; /** Big words along the bottom, and when each one arrives. */ words?: [number, string][]; draw: (g: G, t: number, w: number, h: number, c: number, r: number) => void }
 const K = "#0b0b0b";
 const W = "#ffffff";
 
@@ -78,30 +78,85 @@ const harness: Motion = {
   },
 };
 
-/** Palintrace: runs forward, stops, replays the same path backward, stops. A stop sign the whole way down. */
+/** Palintrace: one line is learned slowly, stop by stop. Then the same path is replayed at full speed, until a check fails. */
 const oct = (x: number, y: number, r: number, a: number): P[] => range(8).map((i) => [x + cos(a + (i + 0.5) * (T / 8)) * r, y + sin(a + (i + 0.5) * (T / 8)) * r]);
+const LANES = [["#ffe600", -2], [W, -1], [K, 0], ["#ff7ac8", 1], ["#1400ff", 2]] as const;
 const palin: Motion = {
-  colors: ["#ff1f0f", "#ff1f0f"], still: 4.4,
-  draw(g, t, w, h, c, r) {
-    const go = seg(t, 0, 4) - seg(t, 5, 9);
-    const hold = max(seg(t, 3.7, 4.1) - seg(t, 4.9, 5.2), seg(t, 8.7, 9.1) - seg(t, 9.8, 10));
-    const z = go * 9;
-    const far = hypot(w / 2, max(c, h - c)) + 30;
-    const step = 1.33;
-    const n = 14;
-    for (let i = n; i >= -1; i--) {
-      const s = r * 0.42 * step ** (i + (z % 1));
-      if (s > far * 1.6) continue;
-      const id = i - Math.floor(z);
-      const m = ((id % 6) + 6) % 6;
-      fill(g, oct(w / 2, c, s, (i + (z % 1)) * 0.1 * (1 - hold * 0.0)), ["#0b0b0b", "#ff1f0f", "#ff7ac8", "#ff1f0f", "#0b0b0b", "#ffe600"][m]);
+  colors: ["#ff1f0f", "#ff1f0f"], still: 5.6, words: [[0, "learn"], [3.3, "replay"], [6.7, "stop"], [9.3, "learn"]],
+  draw(g, t, w, _h, c, r) {
+    const u = r * 0.43;                                   // half the height of a turn
+    const lane = u * 0.235;
+    const [xl, xr] = [w * 0.5 - r * 0.5, w * 0.5 + r * 0.5];
+    const [top, end] = [c - u * 2, w * 0.5 + u * 0.2];
+    // The path goes right, left, right. `o` moves a lane sideways, so all five stay parallel.
+    const legs = (o: number) => [xr + 40, Math.PI * (u - o), xr - xl, Math.PI * (u + o), end - xl];
+    const route = (o: number) => {
+      g.beginPath();
+      g.moveTo(-40, top + o); g.lineTo(xr, top + o);
+      g.arc(xr, top + u, u - o, -Math.PI / 2, Math.PI / 2);
+      g.lineTo(xl, top + 2 * u - o);
+      g.arc(xl, top + 3 * u, u + o, -Math.PI / 2, Math.PI / 2, true);
+      g.lineTo(end, top + 4 * u + o);
+    };
+    const len = (o: number) => legs(o).reduce((a, b) => a + b, 0);
+    const at = (d: number): [number, number, number] => {
+      const L = legs(0);
+      if (d < L[0]) return [d - 40, top, 0];
+      d -= L[0];
+      if (d < L[1]) { const a = d / u - Math.PI / 2; return [xr + cos(a) * u, top + u + sin(a) * u, a + Math.PI / 2]; }
+      d -= L[1];
+      if (d < L[2]) return [xr - d, top + 2 * u, Math.PI];
+      d -= L[2];
+      if (d < L[3]) { const a = -Math.PI / 2 - d / u; return [xl + cos(a) * u, top + 3 * u + sin(a) * u, a - Math.PI / 2]; }
+      return [xl + d - L[3], top + 4 * u, 0];
+    };
+    const span = (o: number, a: number, b: number, color: string, width: number) => {
+      if (b - a < 0.5) return;
+      g.strokeStyle = color; g.lineWidth = width; g.lineCap = "butt";
+      g.setLineDash([b - a, 9999]); g.lineDashOffset = -a;
+      route(o); g.stroke(); g.setLineDash([]);
+    };
+    const all = len(0);
+    const STOPS = [0.2, 0.45, 0.7, 1];
+    const learn = STOPS.reduce((k, s, i) => k + seg(t, 0.15 + i * 0.75, 0.75 + i * 0.75) * (s - (STOPS[i - 1] ?? 0)), 0);
+    const out = seg(t, 9, 9.7);
+    const halt = seg(t, 6.6, 6.85);
+    LANES.forEach(([color, i]) => {
+      const o = i * lane;
+      const n = len(o);
+      const run = i === 0 ? learn : seg(t, 3.4 + abs(i) * 0.16 + (i > 0 ? 0.08 : 0), 4.2 + abs(i) * 0.16);
+      span(o, out * n, run * n, color, lane + 1);
+    });
+    // Replays: short bright runs that chase each other down the lanes and all freeze together.
+    if (t > 4.1 && out < 1) range(5).forEach((i) => {
+      const o = LANES[i % 5][1] * lane;
+      const n = len(o);
+      const k = ((min(t, 6.75) - 4.1) * 0.95 + i * 0.27) % 1.25 - 0.12;
+      const [a, b] = [max(out, k), min(1, k + 0.2)];
+      if (b > a && t > 4.1 + (i % 5) * 0.1) span(o, a * n, b * n, i % 5 === 1 ? "#ff1f0f" : W, lane * 0.36);
+    });
+    STOPS.slice(0, 3).forEach((s, i) => {
+      const k = seg(t, 0.7 + i * 0.75, 0.95 + i * 0.75) * (1 - out);
+      const [x, y] = at(s * all);
+      if (k > 0) { dot(g, x, y, lane * 1.35 * k, K); dot(g, x, y, lane * 0.8 * k, W); }
+    });
+    if (t < 3.6) {                                       // the hand that teaches it
+      const [x, y] = at(learn * all);
+      const s = u * 0.82 * (1 - seg(t, 3.25, 3.6));
+      const press = STOPS.reduce((m, _, i) => max(m, exp(-(((t - 0.82 - i * 0.75) / 0.09) ** 2))), 0);
+      g.save(); g.translate(x, y); g.scale(1 - press * 0.18, 1 - press * 0.18);
+      const hand: P[] = [[0, 0], [0, s], [s * 0.26, s * 0.76], [s * 0.44, s * 1.16], [s * 0.62, s * 1.08], [s * 0.45, s * 0.7], [s * 0.76, s * 0.7]];
+      g.lineJoin = "round"; line(g, hand, W, lane * 0.9, true); fill(g, hand, K); g.restore();
     }
-    if (hold > 0) {
-      const s = r * 0.8 * hold;
-      fill(g, oct(w / 2, c, s * 1.14, 0), W);
-      fill(g, oct(w / 2, c, s, 0), K);
-      box(g, w / 2 - s * 0.36, c - s * 0.42, s * 0.24, s * 0.84, W);
-      box(g, w / 2 + s * 0.12, c - s * 0.42, s * 0.24, s * 0.84, W);
+    if (halt > 0 && out < 1) {
+      const [x, y] = [end, top + 4 * u];
+      const since = t - 6.75;
+      range(3).forEach((i) => { const k = cl((since - i * 0.14) / 1.1); if (k > 0 && k < 1) { g.lineJoin = "miter"; line(g, oct(x, y, u * (1.3 + k * 3), 0), i % 2 ? "#ffe600" : W, 14 * (1 - k), true); } });
+      const s = u * 1.5 * halt * (1 - out) * (1 + 0.16 * exp(-max(0, since) * 7) * cos(since * 26));
+      fill(g, oct(x, y, s * 1.13, 0), W);
+      fill(g, oct(x, y, s, 0), K);
+      box(g, x - s * 0.36, y - s * 0.4, s * 0.24, s * 0.8, W);
+      box(g, x + s * 0.12, y - s * 0.4, s * 0.24, s * 0.8, W);
     }
   },
 };

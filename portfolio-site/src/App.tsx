@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./site/Layout";
 import { LOST, metaFor } from "./site/data/seo";
@@ -7,6 +7,9 @@ import HomePage from "./site/pages/Home";
 import NotFound from "./site/pages/NotFound";
 import ProjectDetailPage from "./site/pages/ProjectDetail";
 import ProjectsPage from "./site/pages/Projects";
+
+// Design options for Om to choose from. Only on his own machine: the build leaves this page out.
+const Lab = import.meta.env.DEV ? lazy(() => import("./lab/Lab")) : null;
 
 /** Keeps the tab title and description right while moving between pages. The build writes the same ones into each page's HTML. */
 function useMeta() {
@@ -33,6 +36,7 @@ export default function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<Navigate to="/about#contact" replace />} />
         <Route path="/menu" element={<Navigate to="/" replace />} />
+        {Lab && <Route path="/lab" element={<Suspense><Lab /></Suspense>} />}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -1,26 +1,45 @@
 /* About: one calm centred column, white space, and Om's own ornament. */
-.ab-hello { display: flex; flex-direction: column; align-items: center; padding: 72px 20px 112px; text-align: center; }
+.ab-hello { display: flex; flex-direction: column; align-items: center; padding: 72px 20px 400px; text-align: center; }
 .ab-hello > img { width: 88px; height: 88px; }
 /* The live portrait: a pill as wide as the window, with room above it for his head */
 .ab-pill { position: relative; width: calc(100% + 40px); height: clamp(430px, 66svh, 600px); margin: 44px -20px 0; }
 .ab-pill canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
 .ab-pill img { position: absolute; left: 50%; top: 0; width: auto; height: 100%; transform: translateX(-50%); }
 .ab-pill.is-live canvas { opacity: 1; } .ab-pill.is-live img { opacity: 0; }
-@media (max-width: 699px) { .ab-pill { height: 400px; margin-top: 36px; } }
+@media (max-width: 699px) { .ab-hello { padding-bottom: 230px; } .ab-copy { padding-inline: 18px; font-size: 17px; } .ab-pill { width: calc(100% + 4px); height: 400px; margin: 36px -2px 0; } }
 .ab-role { margin-top: 28px; font-size: 16px; line-height: 24px; color: var(--ink-secondary); }
 .ab-hello h1 { margin-top: 40px; font-size: clamp(20px, 2vw, 26px); font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; }
 .ab-hello h1 > span { display: block; }
 .ab-name { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: clamp(56px, 7.4vw, 104px); line-height: 1.04; letter-spacing: 0; }
 .ab-copy { margin-top: 36px; max-width: 520px; font-size: 18px; line-height: 28px; text-wrap: pretty; }
 .ab-copy p + p { margin-top: 18px; }
-/* The trishul stands alone between the greeting and the rest. Staff rises, prongs open, blade lands. */
-.trishul { display: block; height: 232px; width: auto; margin: 0 auto; fill: none; stroke: #0b0b0b; stroke-width: 5; stroke-linecap: butt; }
-.tri-staff, .tri-prong, .tri-bar { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1); }
-.tri-prong { transition-delay: 380ms; }
-.tri-bar { stroke-dashoffset: 1; transition: stroke-dashoffset 500ms cubic-bezier(0.16, 1, 0.3, 1) 760ms; }
-.tri-blade { fill: #0b0b0b; stroke: none; opacity: 0; transform: translateY(-14px); transition: opacity 300ms linear 620ms, transform 700ms cubic-bezier(0.16, 1, 0.3, 1) 620ms; }
-.trishul.is-open .tri-staff, .trishul.is-open .tri-prong, .trishul.is-open .tri-bar { stroke-dashoffset: 0; }
-.trishul.is-open .tri-blade { opacity: 1; transform: none; }
+/* The trishul (KolamTrishul.tsx) and the damaru below it. One red, from the owner's kolam reference. */
+.about-page { --kolam: #b31722; }
+.ab-hello { position: relative; }
+.ab-hello > :not(.kt) { position: relative; z-index: 1; }
+.kt { position: absolute; inset: 0; pointer-events: none; }
+.kt > div, .kt-wipe > div { position: absolute; inset: 0; }
+.kt-wipe { overflow: hidden; will-change: transform; }
+.kt-wipe > div { will-change: transform; }
+.kt svg { display: block; }
+.kt-ink { fill: var(--kolam); }
+.kt-vein { fill: none; stroke: var(--bg-page, #fdfcfc); stroke-linejoin: round; }
+.kt-ghost { opacity: 0.09; }
+.ab-damaru { padding: 40px 20px 72px; }
+.damaru { display: block; width: 100%; max-width: 860px; margin-inline: auto; overflow: visible; fill: var(--kolam); }
+.dm-lines path { fill: none; stroke: var(--kolam); stroke-width: 3.4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2600ms cubic-bezier(0.45, 0, 0.2, 1); }
+.dm-dots circle { opacity: 0; transition: opacity 400ms linear; }
+.dm-loop { fill: none; stroke: var(--kolam); stroke-width: 15; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1800ms cubic-bezier(0.45, 0, 0.2, 1); }
+.dm-rope { fill: none; stroke: #fdfcfc; stroke-width: 2.6; opacity: 0; transition: opacity 500ms linear 1500ms; }
+.dm-lace { fill: none; stroke: var(--kolam); stroke-width: 2.6; }
+.dm-side, .dm-head, .dm-bead, .dm-knot { opacity: 0; transition: opacity 500ms linear 1100ms; }
+.dm-bead, .dm-knot { stroke: #fdfcfc; stroke-width: 5; }
+.dm-flower { transform: scale(0) rotate(-90deg); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1) 2300ms; }
+.is-drawn :is(.dm-lines path, .dm-loop) { stroke-dashoffset: 0; }
+.is-drawn :is(.dm-dots circle, .dm-rope, .dm-side, .dm-head, .dm-bead, .dm-knot) { opacity: 1; }
+.is-drawn .dm-flower { transform: none; }
+.kolam-line { display: block; width: 100%; height: 48px; margin-top: 40px; fill: var(--kolam); }
+.kolam-line path { fill: none; stroke: var(--kolam); stroke-width: 2.4; }
 
 .ab-h2 { font-size: clamp(34px, 4.2vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
 .ab-block { max-width: 760px; margin-inline: auto; padding: 120px 20px; }
@@ -52,4 +71,4 @@
 .about-page a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 @media (min-width: 700px) { .ab-list > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (min-width: 900px) { .ab-short { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 80px; padding-inline: 50px; } }
-@media (prefers-reduced-motion: reduce) { .ring { transform: none; transition: none; } .tri-staff, .tri-prong, .tri-bar { stroke-dashoffset: 0; transition: none; } .tri-blade { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ring { transform: none; } .ring, .dm-lines path, .dm-dots circle, .dm-loop, .dm-rope, .dm-head, .dm-bead, .dm-knot, .dm-flower { transition: none; } }

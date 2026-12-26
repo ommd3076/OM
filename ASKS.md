@@ -222,3 +222,14 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Minimal black trishul, Ganesha stays: DONE. Ganesha is unchanged at the top.
 - Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, no sideways scroll. Not checked: a real phone.
 - Push: private email swapped for the GitHub no-reply address in the 57 unpushed commits (owner's go-ahead), then pushed to work-page. No force push.
+
+### Big refactor (2026-12-26, owner's sketch, owner away)
+- About: a giant trishul holds the pill, faint until scrolling inks it in: DONE. First version (engraved, from Flow) rejected as ultra maximalist; now flat kolam red after his reference `refs/Screenshot 2026-12-12 071848.png`.
+- Google Flow only for the trishul, nothing else: DONE. Its outline was traced from the Flow drawing; everything else is code.
+- Below it the damaru as an infinity, then "Work is worship.", a wavy kolam line, then the other sections: DONE.
+- Home: Palintrace card redone (one line learned, replayed by five, stopped): DONE.
+- Home: the big window runs by itself, saturated wall of turning tiles, one symbol per project: DONE. Reference: Loopsii tiles on posts.design.
+- Tools: 106 discs drop, pile up, can be thrown; one at a time opens to show its name: DONE.
+- Prototypes to choose from: DONE, at `/lab` on the dev server only. WAITING ON OWNER to choose.
+- Checked: 1536x864, 1536x690 and 390 wide for About, the window; tools at 1536x864, 390 wide, and 1536x690 with reduced motion only. No page errors, no sideways scroll. Slow frames: at most 2 in any 3.5 to 9 second measurement.
+- Not checked: a real phone; the window side by side with the Loopsii post (only the kolam reference was compared that way).

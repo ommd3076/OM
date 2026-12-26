@@ -212,3 +212,10 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - About portrait: the engraving was reverted on his review; it is in commit 0fbca77.
 - Tools: "I never stopped trying tools." and the line beside it are mine, built from what he told me. Text and speeds: `portfolio-site/src/site/home/ToolsStory.tsx`. Only tools in `data/tools.ts` plus BlueStacks are shown; he can send more names.
 - Trishul: my own drawing, `Trishul` in `portfolio-site/src/site/about/Ornament.tsx`.
+
+## 2026-12-26 Big refactor: my calls
+- To choose: open `/lab` on the dev server. Window A tiles, B bands, C discs. Palintrace card A line, B record. Tools A pit, B bands. Trishul A red, B black, C blue, D burnt orange. A is live everywhere.
+- Window symbols and colours: `SHEETS` in `portfolio-site/src/site/home/wall.ts`. Seconds per project: `HOLD` in `FieldScreen.tsx`. It has a pause button because it moves by itself.
+- Tools that open by themselves: `TOUR` in `portfolio-site/src/site/home/ToolsPit.tsx`.
+- Trishul and damaru colour: `--kolam` in `portfolio-site/src/site/about/about.css`. The earlier small black trishul is gone.
+- `portfolio-site/src/lab/`, `ToolsBands.tsx` and the unused looks in `wall.ts` can be deleted once he has chosen.

@@ -88,15 +88,17 @@
 }
 
 /* Tools: three drifting bands */
-.ts { min-height: 760px; padding: 72px 0 80px; }
+.ts { min-height: 760px; padding: 72px 0 0; }
 .ts > .kicker, .ts-text { padding-inline: 20px; }
 .ts-text { display: grid; gap: 14px 48px; margin-top: 10px; }
 .ts-text .display { font-size: clamp(32px, 4.2vw, 58px); }
 .ts-body { max-width: 440px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-secondary); text-wrap: pretty; }
-.ts canvas { display: block; width: 100%; height: clamp(390px, 58svh, 520px); margin-top: 44px; touch-action: pan-y; cursor: grab; }
-.ts canvas:active { cursor: grabbing; }
+.ts-pit, .ts-bands { display: block; width: 100%; margin-top: 44px; touch-action: pan-y; }
+.ts-pit { height: clamp(460px, 74svh, 680px); }
+.ts-bands { height: clamp(390px, 58svh, 520px); cursor: grab; }
+.ts-bands:active { cursor: grabbing; }
 @media (min-width: 900px) {
-  .ts { padding: 104px 0 112px; }
+  .ts { padding: 104px 0 0; }
   .ts > .kicker, .ts-text { padding-inline: 50px; }
   .ts-text { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; }
 }
