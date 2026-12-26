@@ -216,5 +216,5 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 ## 2026-12-26 Big refactor: my calls
 - `/lab` on the dev server now has only the Palintrace card (A line, B record) and the trishul colour (A red, B black, C blue, D burnt orange). The rejected window and tools versions are in commit c37890b.
 - Window: card colours `SKINS` and clashing backgrounds `GROUNDS` in `portfolio-site/src/site/home/ribbon.ts`; timing `HOLD` and `MOVE` in `FieldScreen.tsx`. The project list became six marks, and the only words left are the front project's name, which links to it.
-- Tools: `portfolio-site/src/site/home/ToolsLens.tsx` (`grow` is the size under the lens, `STEPS` the route, `HOLD` and `MOVE` the timing).
+- Tools: `portfolio-site/src/site/home/ToolsBoard.tsx` (`HOLD`, `SPEED`, `SWELL` for timing, `GRID` for dot fineness, `glow` for colours). The lens version is in commit d8ebcb6.
 - Trishul shape: `stops` in `portfolio-site/src/site/about/trishul.ts`. Pill width: `pillWidth` there. Colour: `--kolam` in `about.css`.

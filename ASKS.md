@@ -240,3 +240,8 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Window: tiles rejected, better animation from Collect UI: DONE. Ribbon of glossy project cards under a glass lens, after the "Obscura Visuals" piece in his Collect UI favourites.
 - Tools: disc pile rejected, better animation from Collect UI: DONE. App icons through a shallow-focus lens that follows the pointer, after the icon row on Collect UI's Motion page.
 - Checked: 1536x864, 1536x690, 390 wide; trishul also at 1024. Reduced motion (window, tools), pause, marks, card clicks, graphics recovery. At most 1 slow frame in 3.5 to 5 seconds. Not checked: a real phone.
+
+### Damaru and tools (2026-12-26)
+- "fix the damaru... one clock and another anticlock wise": DONE. Solid laced drum inside a swelling infinity line; the beads mirror each other, right loop clockwise, left anticlockwise (measured over a full turn, 0 frames out of step).
+- "i still odnt like the toold": DONE, waiting for his verdict. Icon lens removed; now a black wall of light dots that redraws itself as the next set of tools when a colour wave crosses it.
+- Checked: 1536x864, 1536x690, 390 wide, reduced motion, pause, click; 0 slow frames. Not checked: a real phone.

@@ -1,5 +1,5 @@
 import { Px } from "./Heading";
-import ToolsLens from "./ToolsLens";
+import ToolsBoard from "./ToolsBoard";
 
 export default function ToolsStory() {
   return (
@@ -9,7 +9,7 @@ export default function ToolsStory() {
         <h2 id="heading-tools" className="display">I never stopped <Px>trying tools.</Px></h2>
         <p className="ts-body">From Turbo C and BlueStacks to Claude Code. Years of it built my technical intuition, so a new tool feels familiar.</p>
       </div>
-      <ToolsLens />
+      <ToolsBoard />
     </div>
   );
 }
