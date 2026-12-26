@@ -178,3 +178,9 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - AI Tribunal says "back at the drawing board" because its own notes say the first version was dropped.
 - `vaultdocs.pages.dev` is someone else's app, so VaultDocs has no live link.
 - GitHub counts (88 repositories, 2,426 contributions) are typed in by hand in `counts`, read on 2026-12-26.
+
+## 2026-12-26 Projects page, second pass: my calls
+- Farm India has no date on the page. He calls it his first website, but its first commit is 3 April 2026 while the site says "Building AI products since 2023". Ask him which year he built it.
+- "15 public repositories by others": GitHub's figure, but all 15 belong to one account (AmoghShivaram). Remove the last item of `FACTS` in `Numbers.tsx` if that is not what he means by open source.
+- GitHub data is a snapshot in `portfolio-site/src/site/data/github.ts` (2,431 contributions, 371 days, private work included).
+- Chapter names and which project sits where: `chapters` in `portfolio-site/src/site/data/more.ts`.

@@ -155,3 +155,14 @@ Answers: 15 films if that is right; numbers with GitHub counts; about 30 project
 - Live links: DONE for ZenCMD (address changed: the old one no longer exists), FleetIO, Seasify, Lognitive. Costellar: no deployed address found. WAITING ON OWNER.
 - Checked live: 1536x864 (all 24 sections), 1536x690, 1024x768, 1920x1080, 390 wide, reduced motion, jumps from names, no page errors, no sideways scroll, 0 to 2 slow frames in 300. Compared with the reference from recorded notes, not frame by frame. Not checked: a real phone.
 - Card images, round 4: five optical-illusion posters drawn by code, `docs/rework/card-drafts.jpg`. Not on the site. WAITING ON OWNER.
+
+### Projects page, second pass (2026-12-26, evening)
+Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion like the reference, better storytelling starting from Farm India (his first website, built with AI); a good greeting like a SaaS landing page; then the numbers; the GitHub chart made circular, at the end; calmer, more sophisticated type.
+- Greeting with one re-forming poster (Pause button): DONE.
+- Numbers in one quiet row, including repositories by others he contributed to: DONE.
+- Farm India story, pinned, three beats, with real screenshots of the original version: DONE.
+- Main six: kept as they were.
+- Other 23 in five named chapters, colour kept inside posters on paper, smaller type: DONE.
+- Names list, then the GitHub year that rolls from the flat chart into a circle; pointing at a tile shows that day: DONE.
+- Checked live: 1536x864, 1536x690, 1024x768, 390 wide, reduced motion, jumps, hover, no page errors, 0 to 3 slow frames in 240. Reference frames looked at again before building. Not checked: a real phone, a full keyboard pass.
+- Hero card posters (`docs/rework/card-drafts.jpg`): still WAITING ON OWNER.

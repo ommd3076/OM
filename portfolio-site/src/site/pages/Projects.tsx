@@ -2,9 +2,14 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { featured as projects } from "../data/portfolio";
 import Film from "./Film";
-import Bands from "./Bands";
+import { Px } from "../home/Heading";
+import { Chapters, Index } from "./Bands";
+import FarmStory from "./FarmStory";
+import Greeting from "./Greeting";
 import Numbers from "./Numbers";
+import YearRing from "./YearRing";
 import "./projects.css";
+import "./work.css";
 
 // The whole window is the screen. Scrolling or picking a name re-forms it: the guide lines slide,
 // the text wipes line by line, and the film travels to its new place while it plays.
@@ -222,10 +227,14 @@ export default function ProjectsPage() {
   }, []);
   return (
     <div className="projects-page">
-      <h1 className="sr-only">Projects</h1>
-      <Numbers onPick={goTo} />
+      <Greeting />
+      <Numbers />
+      <FarmStory />
+      <header className="wk-chapter"><h2>The main <Px>six.</Px></h2></header>
       {wide ? <Stage /> : <Stack />}
-      <Bands />
+      <Chapters />
+      <Index onPick={goTo} />
+      <YearRing />
     </div>
   );
 }

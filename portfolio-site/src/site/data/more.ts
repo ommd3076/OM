@@ -1,3 +1,4 @@
+import { DAYS } from "./github";
 import { featured, projects, type PortfolioProject } from "./portfolio";
 
 /** What a project needs to have its own section on the Projects page. */
@@ -102,22 +103,29 @@ const extra: Entry[] = [
   },
 ];
 
-const ORDER = [
-  "fleetio", "seasify", "pensight", "agent-plane", "learning-crc-visually", "agy-mux", "costellar", "wxll-hx",
-  "arq", "ar-portal", "meridian-folio", "vocals", "arcadeo", "eyemouse", "fleet-graph", "lognitive",
-  "farm-india", "vaultdocs", "studio-command-centre", "somu-ledger", "lognitive-ai", "ai-tribunal", "somu-website", "personal-os",
-];
 const pool = new Map<string, Entry>([...projects, ...extra].map((p) => [p.slug, p]));
+const pick = (...slugs: string[]) => slugs.map((s) => pool.get(s)!);
 
-/** Every project after the six full-screen ones, in page order. */
-export const rest: Entry[] = ORDER.map((s) => pool.get(s)!);
-export const everything: Entry[] = [...featured, ...rest];
+/** The first website he built. It opens the story. */
+export const first: Entry = pool.get("farm-india")!;
 
-/** Counts for the opening screen. GitHub figures were read from his profile on 2026-12-26. */
+/** The rest, grouped by what they are about. `px` is the phrase set in the pixel font. */
+export const chapters: { id: string; text: string; px: string; items: Entry[] }[] = [
+  { id: "moves", text: "Robots, routes and", px: "stars.", items: pick("fleetio", "costellar", "seasify", "arq", "fleet-graph") },
+  { id: "agents", text: "Tools for", px: "agents.", items: pick("agent-plane", "studio-command-centre", "agy-mux", "vocals") },
+  { id: "sees", text: "Software that", px: "sees.", items: pick("pensight", "wxll-hx", "ar-portal", "eyemouse") },
+  { id: "learn", text: "Easier ways to", px: "learn.", items: pick("learning-crc-visually", "lognitive", "meridian-folio", "lognitive-ai") },
+  { id: "everyday", text: "For work, home and", px: "play.", items: pick("arcadeo", "somu-ledger", "vaultdocs", "personal-os", "somu-website", "ai-tribunal") },
+];
+export const everything: Entry[] = [first, ...featured, ...chapters.flatMap((c) => c.items)];
+
+/** GitHub figures were read from the GitHub API on 2026-12-26. */
 export const counts = {
   shown: everything.length,
   live: everything.filter((p) => p.live).length,
-  since: 2023,
-  repos: 88,
-  contributions: "2,426",
+  repos: 89,
+  publicRepos: 51,
+  /** Public repositories owned by someone else that he has contributed to. */
+  others: 15,
+  contributions: DAYS.reduce((a, b) => a + b, 0),
 };
