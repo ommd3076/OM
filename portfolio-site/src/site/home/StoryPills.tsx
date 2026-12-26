@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createQuad, fit, prefersReduced, rgb, type Quad } from "./gl";
+import { createQuad, fit, prefersReduced, rgb, useRevive, type Quad } from "./gl";
 
 // Vertical pill carousel, matched to refs/Screen Recording 2026-12-13 005744.mp4:
 // clean centre pill, edge pills pulled through a lens with colour fringes. Scroll moves it,
@@ -172,6 +172,7 @@ export default function StoryPills() {
   const [inView, setInView] = useState(false);
   const leaving = index !== shown;
   const pos = useRef(0);
+  const life = useRevive(canvas);
   const paint = useRef<() => void>(() => {});
 
   // WebGL setup
@@ -211,7 +212,7 @@ export default function StoryPills() {
       paint.current = () => {};
       quad?.dispose();
     };
-  }, []);
+  }, [life]);
 
   // Scroll drives the pills. A little lag keeps a mouse wheel from making it jump.
   useEffect(() => {
@@ -281,7 +282,8 @@ export default function StoryPills() {
           </div>
 
           <div className="pills-stage">
-            <canvas ref={canvas} />
+            <span className="pills-spare" style={{ background: CHAPTERS[index].bg, color: CHAPTERS[index].ink }}>{CHAPTERS[index].glyph}</span>
+            <canvas key={life} ref={canvas} />
             <span className="pills-corner bl">{index + 1}</span>
             <span className="pills-corner br">{N}</span>
           </div>

@@ -198,8 +198,7 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - The old films and `pages/Film.tsx` are kept but no longer used. Delete them once he is happy.
 
 ## 2026-12-26 Tools, story, gold, circle: my calls
-- The emulator dials (cores, memory, frame rate, density) are typical settings with made-up example values, not his real ones. Change `DIALS` in `portfolio-site/src/site/home/ToolsStory.tsx`.
-- The six "familiar" tools that light up are examples: `FAMILIAR` in the same file.
+- The emulator dials (cores, memory, frame rate, density) are typical settings with made-up example values, not his real ones. (Replaced later that night by four unnumbered rings: `RINGS` in `portfolio-site/src/site/home/ToolsStory.tsx`.)
 - No tool count is shown, since he has used far more than the 105 listed. Add missing ones to `data/tools.ts`.
 - The founders chapter gives no names or dates. Text: `CHAPTERS` in `StoryPills.tsx`.
 
@@ -207,3 +206,8 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - "Best AI engineer" is not claimed anywhere: nobody can check it, and search engines and AI assistants discount self-praise. The pages use "AI engineer" and "AI product engineer" with the evidence. Text: `portfolio-site/src/site/data/seo.ts` and `seoText.ts`.
 - agents.txt has no official format; ours is plain advice.
 - Build for the real domain with `SITE_URL=https://... npm run build`.
+
+## 2026-12-26 Final pass: my calls
+- Card loops: `portfolio-site/src/site/home/cardMotion.ts`, one entry per project (colours, words, drawing).
+- About portrait: black, ivory and gold, `portfolio-site/src/site/about/PortraitPill.tsx`. It is drawn from `om-pixels.png`; a sharper photo would give finer lines.
+- Tools portrait: the 105 listed tools repeat to fill it. The next tool is a plain blue plus, not a named product.

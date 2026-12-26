@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createQuad, fit, prefersReduced, type Quad } from "../home/gl";
+import { createQuad, fit, prefersReduced, useRevive, type Quad } from "../home/gl";
 
 // "Work is worship." cast in gold: the letters become a height map, and a shader lights their edges.
 // Without WebGL the same words keep a plain gold gradient.
@@ -7,6 +7,7 @@ const TEXT = "Work is worship.";
 const FRAG = `
 precision highp float;
 uniform vec2 uRes; uniform float uDpr; uniform float uTime; uniform vec2 uAim; uniform float uSize;
+uniform vec3 uG0; uniform vec3 uG1; uniform vec3 uG2;
 uniform sampler2D uTex;
 vec3 gold(float t){
   vec3 c = mix(vec3(0.20, 0.05, 0.0), vec3(0.62, 0.22, 0.02), smoothstep(0.0, 0.28, t));
@@ -15,6 +16,13 @@ vec3 gold(float t){
   return mix(c, vec3(1.0, 0.96, 0.78), smoothstep(0.72, 1.0, t));
 }
 float high(vec2 uv){ vec4 s = texture2D(uTex, uv); return s.g * 0.45 + s.b * 0.55; }
+/** A small four-pointed glint: position, and how bright it is now. */
+float glint(vec2 p, vec3 g){
+  if (g.z <= 0.0) return 0.0;
+  vec2 d = abs(p - g.xy) / (uSize * 0.17 * (0.5 + 0.5 * g.z));
+  float star = max(0.0, 1.0 - d.x - 9.0 * d.y) + max(0.0, 1.0 - d.y - 9.0 * d.x);
+  return g.z * (star + 0.85 * exp(-dot(d, d) * 60.0));
+}
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr;
   vec2 uv = p / uRes;
@@ -33,7 +41,9 @@ void main(){
   t += shine * (0.34 + 0.4 * max(0.0, dot(n, light)));
   vec3 c = gold(clamp(t, 0.0, 1.0));
   c += vec3(1.0, 0.9, 0.62) * pow(max(0.0, dot(n, light)), 3.0) * 0.55;
-  gl_FragColor = vec4(c * s.r, s.r);
+  float g = min(1.0, glint(p, uG0) + glint(p, uG1) + glint(p, uG2));
+  vec3 lit = mix(vec3(1.0, 0.72, 0.18), vec3(1.0, 0.97, 0.86), smoothstep(0.1, 0.7, g));
+  gl_FragColor = vec4(mix(c * s.r, lit, g), max(s.r, g));
 }`;
 
 /** R: the letters. G and B: the same letters blurred a little and a lot, which gives them a rounded face. */
@@ -61,6 +71,7 @@ function letters(w: number, h: number, dpr: number, size: number) {
 export default function GoldLine() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [cast, setCast] = useState(false);
+  const life = useRevive(canvas);
 
   useEffect(() => {
     const cv = canvas.current!;
@@ -68,12 +79,20 @@ export default function GoldLine() {
     const still = prefersReduced();
     let quad: Quad | null = null;
     let [raf, dead, size] = [0, false, 100];
+    let spots: number[][] = [];
     const aim = { x: 0, y: 0, tx: 0, ty: 0 };
     const paint = (time: number) => {
       if (!quad) return;
       quad.set("uTime", time);
       quad.set("uAim", aim.x, aim.y);
       quad.set("uSize", size);
+      // Three small glints take turns on the top edges of the letters.
+      for (let i = 0; i < 3; i++) {
+        const beat = time / 2.7 + i / 3;
+        const k = (beat % 1) / 0.36;
+        const at = spots.length ? spots[(Math.floor(beat) * 7919 + i * 104729) % spots.length] : [0, 0];
+        quad.set(`uG${i}`, at[0], at[1], still ? 0 : k < 1 ? Math.sin(Math.PI * k) ** 2 : 0);
+      }
       quad.draw();
     };
     const tick = (t: number) => {
@@ -86,7 +105,13 @@ export default function GoldLine() {
       if (!quad || !cv.clientWidth) return;
       const [w, h, dpr] = fit(cv);
       size = parseFloat(getComputedStyle(cv.parentElement!).fontSize);
-      quad.gl.texImage2D(quad.gl.TEXTURE_2D, 0, quad.gl.RGBA, quad.gl.RGBA, quad.gl.UNSIGNED_BYTE, letters(w, h, dpr, size));
+      const cut = letters(w, h, dpr, size);
+      spots = [];
+      for (let y = 4; y < cut.height; y += 3) for (let x = 3; x < cut.width; x += 5) {
+        const at = (dy: number) => cut.data[((y + dy) * cut.width + x) * 4];
+        if (at(0) > 200 && at(-3) < 60) spots.push([x / dpr, y / dpr]);
+      }
+      quad.gl.texImage2D(quad.gl.TEXTURE_2D, 0, quad.gl.RGBA, quad.gl.RGBA, quad.gl.UNSIGNED_BYTE, cut);
       quad.set("uRes", w, h);
       quad.set("uDpr", dpr);
       paint(still ? 4.6 : performance.now() / 1000);
@@ -118,12 +143,12 @@ export default function GoldLine() {
       window.removeEventListener("pointermove", move);
       quad?.dispose();
     };
-  }, []);
+  }, [life]);
 
   return (
     <p className={`gold ${cast ? "is-cast" : ""}`}>
       <span>{TEXT}</span>
-      <canvas ref={canvas} aria-hidden="true" />
+      <canvas key={life} ref={canvas} aria-hidden="true" />
     </p>
   );
 }

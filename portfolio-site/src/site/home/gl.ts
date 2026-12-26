@@ -1,3 +1,5 @@
+import { useEffect, useState, type RefObject } from "react";
+
 /** One full-canvas fragment shader. Coordinates in the shader are CSS px, y down. */
 export interface Quad {
   gl: WebGLRenderingContext;
@@ -76,3 +78,22 @@ export const rgb = (hex: string): [number, number, number] => {
 };
 
 export const prefersReduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Browsers drop WebGL canvases when memory runs low. Use the result as the canvas key and as an effect
+ *  dependency: a dropped canvas is hidden at once and replaced with a fresh one a moment later. */
+export function useRevive(ref: RefObject<HTMLCanvasElement | null>): number {
+  const [life, setLife] = useState(0);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    let timer = 0;
+    const lost = (e: Event) => {
+      e.preventDefault();
+      cv.style.visibility = "hidden";
+      timer = window.setTimeout(() => setLife((n) => n + 1), Math.min(8000, 500 * 2 ** life));
+    };
+    cv.addEventListener("webglcontextlost", lost);
+    return () => { window.clearTimeout(timer); cv.removeEventListener("webglcontextlost", lost); };
+  }, [life, ref]);
+  return life;
+}

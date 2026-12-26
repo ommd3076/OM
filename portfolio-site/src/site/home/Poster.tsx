@@ -1,14 +1,36 @@
+import { useEffect, useRef } from "react";
 import type { PortfolioProject } from "../data/portfolio";
+import { LOOP, MOTION, drawMotion } from "./cardMotion";
+import { fit, prefersReduced } from "./gl";
 
-// Drop artwork into src/site/assets/projects/<slug>.webp and it replaces the flat colour.
-const ART = import.meta.glob<string>("../assets/projects/*.webp", { eager: true, query: "?url", import: "default" });
-
-export default function Poster({ project }: { project: PortfolioProject }) {
-  const art = ART[`../assets/projects/${project.slug}.webp`];
+/** A hero card: its title over a loop of motion graphics about the project. `delay` keeps neighbours out of step. */
+export default function Poster({ project, delay = 0 }: { project: PortfolioProject; delay?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const m = MOTION[project.slug];
+  useEffect(() => {
+    const cv = ref.current;
+    const g = cv?.getContext("2d");
+    if (!cv || !g || !m) return;
+    const still = prefersReduced();
+    let raf = 0;
+    const paint = (now: number) => {
+      const [w, h, dpr] = fit(cv);
+      if (!w) return;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawMotion(g, m, still ? m.still : (now / 1000 + delay) % LOOP, w, h, copy.current?.offsetHeight ?? 108);
+    };
+    const tick = (now: number) => { paint(now); raf = requestAnimationFrame(tick); };
+    const ro = new ResizeObserver(() => paint(performance.now()));
+    ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e?.isIntersecting && !still) raf = requestAnimationFrame(tick); });
+    io.observe(cv);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+  }, [m, delay]);
   return (
     <div className="poster" style={{ backgroundColor: project.color, color: project.ink }}>
-      {art ? <img src={art} alt="" loading="lazy" /> : <span className="poster-dots" aria-hidden="true" />}
-      <div className="poster-copy">
+      <canvas ref={ref} aria-hidden="true" />
+      <div ref={copy} className="poster-copy" style={{ backgroundColor: project.slug === "palintrace" ? project.color : undefined }}>
         <p className="poster-title">{project.title}</p>
         <p className="poster-line">{project.line}</p>
       </div>

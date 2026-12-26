@@ -475,7 +475,7 @@ export default function HomePage() {
                         className="hero-card"
                         style={{ "--card-delay": delay } as CSSProperties}
                       >
-                        <Poster project={project} />
+                        <Poster project={project} delay={idx * 2.3} />
                       </div>
                     </div>
                   );

@@ -204,3 +204,12 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 ### The pill he saw on Collect UI (2026-12-26, night)
 - Find the pill-shaped moving design he saw on Collect UI (one like it is a bullet train), using a Haiku agent, and show him the matches: IN PROGRESS. The pill now lives on About; restyle it if he picks a reference.
 - Remove the pill from the Home hero, put it in About instead, and make his picture highly animated (it felt too still): DONE. The portrait is 5,720 live pixels that rush in, build him, ripple, follow the pointer and stream away again. Checked at 1536x864, 1536x690, 390 and reduced motion. Not checked: a real phone.
+
+### Final pass (2026-12-26, late night, owner away studying)
+- About portrait: DONE. Lines sweep in once and stay. New black and gold theme; he is drawn as a banknote-style engraving. Checked at 1536x864, 1536x690, 390 and reduced motion.
+- "Work is worship.": DONE. Small glints take turns on the letter edges.
+- Tools section: DONE, new idea. BlueStacks is tuned like a combination lock, it opens, every tool pours out and builds his portrait, then the next tool drops into the place kept for it. Checked at the three sizes and reduced motion; 11 slow frames of 358 while scrolling.
+- Home section 3 missing: FIXED for the likely cause (browser dropping the graphics when memory is low). A plain pill shows at once and the real one returns by itself. Tested by forcing the drop. His original error was never reproduced.
+- Home cards: DONE. Five cards (Home has five, not six), one loop each. 0 slow frames of 241 at rest. Reference: Wrapped '26, from the earlier viewing; not reopened, since he asked to stop using Collect UI.
+- Memory: DONE for what was ours. Collect UI tabs closed, dev server stopped. Other sessions' programs left alone.
+- Leave Projects as it is. Push everything when finished (his explicit go-ahead).
