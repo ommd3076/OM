@@ -43,10 +43,6 @@ export default function AboutPage() {
           <span>Hello, I’m</span> <span className="ab-name">{profile.name}</span>
         </h1>
         <PortraitPill />
-        <div className="ab-copy">
-          <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product, a digital book, in early 2023.</p>
-          <p>Building shows me what works. Research makes me prove it.</p>
-        </div>
       </section>
 
       <div className="ab-damaru">
@@ -57,6 +53,11 @@ export default function AboutPage() {
         <GoldLine />
       </section>
       <KolamLine />
+
+      <div className="ab-copy">
+        <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product, a digital book, in early 2023.</p>
+        <p>Building shows me what works. Research makes me prove it.</p>
+      </div>
 
       <section aria-labelledby="heading-reads" className="ab-block">
         <h2 id="heading-reads" className="ab-h2">

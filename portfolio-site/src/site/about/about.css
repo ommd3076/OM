@@ -1,20 +1,18 @@
 /* About: one calm centred column, white space, and Om's own ornament. */
-.ab-hello { display: flex; flex-direction: column; align-items: center; padding: 72px 20px 0; text-align: center; --pill: clamp(430px, 66svh, 600px); }
+.ab-hello { display: flex; flex-direction: column; align-items: center; padding: 72px 20px calc(var(--pill) * 0.35 * 1.6 + var(--pill) * 0.4); text-align: center; --pill: clamp(430px, 66svh, 600px); }
 .ab-hello > img { width: 88px; height: 88px; }
 /* The live portrait: a pill as wide as the window, with room above it for his head */
 .ab-pill { position: relative; width: calc(100% + 40px); height: var(--pill); margin: 44px -20px 0; }
 .ab-pill canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; }
 .ab-pill img { position: absolute; left: 50%; top: 0; width: auto; height: 100%; transform: translateX(-50%); }
 .ab-pill.is-live canvas { opacity: 1; } .ab-pill.is-live img { opacity: 0; }
-@media (max-width: 699px) { .ab-hello { padding-bottom: 40px; } .ab-pill { width: calc(100% + 4px); height: 400px; margin: 36px -2px 0; } }
+@media (max-width: 699px) { .ab-hello { padding-bottom: 240px; } .ab-pill { width: calc(100% + 4px); height: 400px; margin: 36px -2px 0; } }
 .ab-role { margin-top: 28px; font-size: 16px; line-height: 24px; color: var(--ink-secondary); }
 .ab-hello h1 { margin-top: 40px; font-size: clamp(20px, 2vw, 26px); font-weight: 400; line-height: 1.3; letter-spacing: -0.02em; }
 .ab-hello h1 > span { display: block; }
 .ab-name { margin-top: 6px; font-family: var(--font-serif); font-style: italic; font-size: clamp(56px, 7.4vw, 104px); line-height: 1.04; letter-spacing: 0; }
-/* The two lines sit in the trishul's bowl, either side of its blade; on narrow screens they follow below it. */
-.ab-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 132px; align-items: start; width: min(860px, 60%); height: calc(var(--pill) * 0.588 + 72px); padding-top: 48px; font-size: 18px; line-height: 28px; text-wrap: pretty; }
-@media (max-width: 1199px) { .ab-hello { padding-bottom: 40px; } .ab-copy { display: block; width: auto; max-width: 520px; height: auto; padding: 0; margin-top: calc(var(--pill) * 0.588 + 72px); } .ab-copy p + p { margin-top: 18px; } }
-@media (max-width: 699px) { .ab-copy { margin-top: 158px; } }
+.ab-copy { max-width: 640px; margin: 88px auto 0; padding-inline: 20px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55; text-align: center; text-wrap: pretty; }
+.ab-copy p + p { margin-top: 18px; }
 /* The trishul (KolamTrishul.tsx) and the damaru below it. One red, from the owner's kolam reference. */
 .about-page { --kolam: #b31722; }
 .ab-hello { position: relative; }
@@ -26,6 +24,8 @@
 .kt svg { display: block; }
 .kt-ink { fill: var(--kolam); }
 .kt-vein { fill: none; stroke: var(--bg-page, #fdfcfc); stroke-linejoin: round; }
+.kt-gap { fill: var(--bg-page, #fdfcfc); }
+.kt-ring { fill: none; stroke: var(--kolam); }
 .kt-ghost { opacity: 0.09; }
 .ab-damaru { padding: 40px 20px 72px; }
 .damaru { display: block; width: 100%; max-width: 860px; margin-inline: auto; overflow: visible; fill: var(--kolam); }

@@ -93,10 +93,7 @@
 .ts-text { display: grid; gap: 14px 48px; margin-top: 10px; }
 .ts-text .display { font-size: clamp(32px, 4.2vw, 58px); }
 .ts-body { max-width: 440px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-secondary); text-wrap: pretty; }
-.ts-pit, .ts-bands { display: block; width: 100%; margin-top: 44px; touch-action: pan-y; }
-.ts-pit { height: clamp(460px, 74svh, 680px); }
-.ts-bands { height: clamp(390px, 58svh, 520px); cursor: grab; }
-.ts-bands:active { cursor: grabbing; }
+.ts-lens { display: block; width: 100%; height: clamp(440px, 74svh, 700px); margin-top: 32px; touch-action: pan-y; -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent); }
 @media (min-width: 900px) {
   .ts { padding: 104px 0 0; }
   .ts > .kicker, .ts-text { padding-inline: 50px; }

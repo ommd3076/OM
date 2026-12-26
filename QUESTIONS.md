@@ -214,9 +214,7 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Trishul: my own drawing, `Trishul` in `portfolio-site/src/site/about/Ornament.tsx`.
 
 ## 2026-12-26 Big refactor: my calls
-- To choose: open `/lab` on the dev server. Window A tiles, B bands, C discs. Palintrace card A line, B record. Tools A pit, B bands. Trishul A red, B black, C blue, D burnt orange. A is live everywhere.
-- Window symbols and colours: `SHEETS` in `portfolio-site/src/site/home/wall.ts`. Seconds per project: `HOLD` in `FieldScreen.tsx`. It has a pause button because it moves by itself.
-- Tools that open by themselves: `TOUR` in `portfolio-site/src/site/home/ToolsPit.tsx`.
-- Trishul and damaru colour: `--kolam` in `portfolio-site/src/site/about/about.css`. The earlier small black trishul is gone.
-- `portfolio-site/src/lab/`, `ToolsBands.tsx` and the unused looks in `wall.ts` can be deleted once he has chosen.
-- Trishul shape: `stops` in `portfolio-site/src/site/about/trishul.ts` (one row per point: distance from the middle, height, thickness). Pill width: `pillWidth` in the same file.
+- `/lab` on the dev server now has only the Palintrace card (A line, B record) and the trishul colour (A red, B black, C blue, D burnt orange). The rejected window and tools versions are in commit c37890b.
+- Window: card colours `SKINS` and clashing backgrounds `GROUNDS` in `portfolio-site/src/site/home/ribbon.ts`; timing `HOLD` and `MOVE` in `FieldScreen.tsx`. The project list became six marks, and the only words left are the front project's name, which links to it.
+- Tools: `portfolio-site/src/site/home/ToolsLens.tsx` (`grow` is the size under the lens, `STEPS` the route, `HOLD` and `MOVE` the timing).
+- Trishul shape: `stops` in `portfolio-site/src/site/about/trishul.ts`. Pill width: `pillWidth` there. Colour: `--kolam` in `about.css`.

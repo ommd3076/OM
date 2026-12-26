@@ -234,3 +234,9 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Checked: 1536x864, 1536x690 and 390 wide for About, the window; tools at 1536x864, 390 wide, and 1536x690 with reduced motion only. No page errors, no sideways scroll. Slow frames: at most 2 in any 3.5 to 9 second measurement.
 - Not checked: a real phone; the window side by side with the Loopsii post (only the kolam reference was compared that way).
 - Trishul too long, should be broader like the reference (2026-12-26): DONE. Redrawn in code: wide bowl, pinched neck, tips flung out; it starts at the pill's top as in his sketch. The pill is a little narrower to make room. On wide screens the two lines of text sit in the bowl beside the blade. Checked beside the reference at 1536x864 and 390 wide, and at 1536x690, 1200, 1024 and 1920 wide.
+
+### Trishul, window and tools again (2026-12-26, his marked screenshots)
+- Trishul more like the reference, no text in it: DONE. Pinched neck, round bowl, long blade with a dot, ringed disc under it. The two lines of text moved below "Work is worship.".
+- Window: tiles rejected, better animation from Collect UI: DONE. Ribbon of glossy project cards under a glass lens, after the "Obscura Visuals" piece in his Collect UI favourites.
+- Tools: disc pile rejected, better animation from Collect UI: DONE. App icons through a shallow-focus lens that follows the pointer, after the icon row on Collect UI's Motion page.
+- Checked: 1536x864, 1536x690, 390 wide; trishul also at 1024. Reduced motion (window, tools), pause, marks, card clicks, graphics recovery. At most 1 slow frame in 3.5 to 5 seconds. Not checked: a real phone.

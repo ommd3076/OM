@@ -38,33 +38,28 @@
 .hero-scene.hero-scene-active .hero-window-layer { top: var(--pin); padding: 0; }
 .hero-scene.hero-scene-active .featured-window { width: 100%; height: 100%; aspect-ratio: auto; }
 
-/* The window that runs by itself (home/FieldScreen.tsx, home/wall.ts). Words stay on the flat side. */
-.featured-window { display: block; padding: 0; overflow: hidden; background-color: #ff1f0f; border: 0; }
-.field { position: absolute; inset: 0; transition: color 200ms linear 260ms; }
+/* The window that runs by itself (home/FieldScreen.tsx, home/ribbon.ts). */
+.featured-window { display: block; padding: 0; overflow: hidden; background-color: #1f12ff; border: 0; }
+.field { position: absolute; inset: 0; color: #fff; transition: background-color 900ms linear; }
 .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.field-who { position: absolute; top: 44px; left: 48px; font-size: 14px; line-height: 20px; }
-.field-list { position: absolute; left: 48px; top: 50%; transform: translateY(-54%); display: flex; flex-direction: column; align-items: flex-start; }
-.field-list button { position: relative; padding: 6px 0; font-family: "WIN95FA", var(--font-ui); font-size: clamp(24px, 2.7vw, 40px); line-height: 1.1; letter-spacing: -0.02em; -webkit-font-smoothing: none; color: inherit; opacity: 0.74; cursor: pointer; transition: opacity 200ms, transform 500ms var(--ease-expo); }
-.field-list button:hover { opacity: 1; }
-.field-list button[aria-pressed="true"] { opacity: 1; transform: translateX(26px); }
-.field-list button::before { content: ""; position: absolute; left: -26px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: currentColor; transform: scale(0); transition: transform 300ms var(--ease-expo); }
-.field-list button[aria-pressed="true"]::before { transform: none; }
-.field-read { position: absolute; left: 48px; bottom: 44px; max-width: 32%; font-size: 17px; line-height: 25px; }
-.field-read a { display: inline-block; margin-top: 4px; text-decoration: underline; text-underline-offset: 4px; }
-.field-run { position: absolute; right: 24px; bottom: 24px; display: grid; place-items: center; width: 44px; height: 44px; background: #0b0b0b; color: #fff; cursor: pointer; }
-.field :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.field-bar { position: absolute; left: 32px; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 24px; pointer-events: none; }
+.field-bar > * { pointer-events: auto; }
+.field-name { flex: 1; font-family: "WIN95FA", var(--font-ui); font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; -webkit-font-smoothing: none; }
+.field-name a { padding: 6px 12px; background: #0b0b0b; color: #fff; }
+.field-marks { display: flex; }
+.field-marks button { position: relative; width: 44px; height: 44px; cursor: pointer; }
+.field-marks button::before { content: ""; position: absolute; left: 5px; right: 5px; top: 19px; height: 6px; background: #fff; box-shadow: 0 0 0 1px rgb(11 11 11 / 0.35); }
+.field-marks button[aria-pressed="true"]::before { background: #0b0b0b; box-shadow: 0 0 0 1px #fff; }
+.field-run { display: grid; place-items: center; width: 44px; height: 44px; background: #0b0b0b; color: #fff; cursor: pointer; }
+.field :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 5px #0b0b0b; }
 @media (max-width: 899px) {
   .featured-window { width: 100%; aspect-ratio: auto; height: 640px; }
-  .field-who { display: none; }
-  .field-list { left: 20px; right: 20px; top: auto; bottom: 112px; transform: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
-  .field-list button { min-height: 44px; font-size: 21px; text-align: left; }
-  .field-list button[aria-pressed="true"] { transform: none; text-decoration: underline; text-underline-offset: 5px; }
-  .field-list button::before { display: none; }
-  .field-read { left: 20px; bottom: 24px; max-width: calc(100% - 96px); }
-  .field-run { right: 16px; }
+  .field-bar { left: 12px; right: 12px; bottom: 14px; flex-wrap: wrap; gap: 6px; }
+  .field-name { flex: 1 0 100%; }
+  .field-marks { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .field, .field-list button, .field-list button::before { transition: none; }
+  .field { transition: none; }
   .field-run { display: none; }
   .hero-card { animation: none; }
 }

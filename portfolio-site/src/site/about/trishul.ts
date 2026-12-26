@@ -3,12 +3,12 @@
 export type P = [number, number];
 
 /** The pill leaves room on both sides for the horns. */
-export const pillWidth = (w: number) => Math.min(w - 2 * Math.max(34, w * 0.145), 1080);
+export const pillWidth = (w: number) => Math.min(w - 2 * Math.max(34, w * 0.18), 960);
 /** Half the pill's height, and its lower edge, inside a canvas of this size. */
 export const pillHalf = (w: number, h: number) => h * (w < 700 ? 0.36 : 0.35);
 export const PILL_FOOT = 14;
 
-export interface Shape { w: number; h: number; horn: string; vein: string; thin: number; spear: string; blade: string; dot: [number, number, number]; top: number; bottom: number }
+export interface Shape { w: number; h: number; horn: string; vein: string; thin: number; spear: string; blade: string; dot: [number, number, number]; disc: [number, number, number]; top: number; bottom: number }
 
 /** Points joined by smooth curves (Catmull and Rom), without the leading M. */
 const line = (pts: P[]) => pts.map((p, i) => {
@@ -40,28 +40,32 @@ function spline(ts: number[], vs: number[]) {
 /** w and h are the greeting's size; top and bottom are the pill's edges inside it. */
 export function build(w: number, h: number, top: number, bottom: number): Shape {
   const phone = w < 700;
-  const a = pillWidth(w) / 2;
   const r = (bottom - top) / 2;
-  const H = Math.min(w / 2 - (phone ? 5 : 18), a * 1.42);     // half the trishul's width
+  const a = Math.max(pillWidth(w) / 2, r);
+  const H = Math.min(w / 2 - (phone ? 5 : 20), a * 1.54);     // half the trishul's width
   const m = H - a;                                             // the room beside the pill
-  const T = phone ? m * 0.62 : m * 0.5;                        // the horn at its thickest
-  const lift = phone ? 54 : r * 0.62;                          // how far the curl stands above the pill
-  const cusp = bottom + (phone ? 94 : r * 1.32);
-  const dip = phone ? 24 : r * 0.36;
+  const T = phone ? m * 0.58 : m * 0.5;                        // the horn at its thickest
+  const lift = phone ? 84 : r * 1.1;                           // how far the curl stands above the pill
+  const D = r * (phone ? 1.15 : 1.75);                         // how deep the bowl is below the pill
+  const cusp = bottom + D;
+  const dip = r * (phone ? 0.32 : 0.5);
   // Half of the horn, from the tip to the centre: distance out from the middle, height, thickness.
   const stops: [number, number, number][] = [
-    [H - T * 0.62, top - lift * 0.02, 0.07],
-    [a + m * 0.6, top - lift * 0.72, 0.2],
-    [a + m * 0.25, top - lift, 0.42],
-    [a - r * 0.06, top - lift * 0.62, 0.58],
-    [a - r * 0.04, top + r * 0.1, 0.66],
-    [a + m * 0.36, top + r * 0.62, 0.76],
-    [a + m * 0.55, top + r * 1.25, 0.94],
-    [a + m * 0.22, bottom + (cusp - bottom) * 0.42, 1],
-    [a * 0.74, cusp + dip * 0.45, 0.94],
-    [a * 0.42, cusp + dip * 0.9, 0.7],
-    [a * 0.16, cusp + dip * 0.5, 0.46],
-    [0, cusp - dip * 0.35, 0.3],
+    [H - T * 0.3, top + lift * 0.12, 0.04],
+    [a + m * 0.8, top - lift * 0.48, 0.15],
+    [a + m * 0.46, top - lift * 0.9, 0.32],
+    [a + m * 0.1, top - lift, 0.48],
+    [a - r * 0.17, top - lift * 0.66, 0.58],
+    [a - r * 0.12, top - lift * 0.1, 0.66],
+    [a + m * 0.22, top + r * 0.55, 0.8],
+    [a + m * 0.47, top + r * 1.15, 0.94],
+    // The belly turns into the bowl along a quarter of an ellipse, so it is round and never pointed.
+    ...[8, 34, 60, 88].map((deg): [number, number, number] => {
+      const [c, q] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
+      return [a * 0.54 + (a * 0.46 + m * 0.53) * c, bottom - r * 0.1 + (D + r * 0.1 + dip * 0.86) * q, 1 - 0.12 * q * q];
+    }),
+    [a * 0.28, cusp + dip * 0.5, 0.56],
+    [0, cusp - dip * 0.6, 0.2],
   ];
   const ts = [0];
   stops.forEach((p, i) => { if (i) ts.push(ts[i - 1] + Math.sqrt(Math.hypot(p[0] - stops[i - 1][0], p[1] - stops[i - 1][1]))); });
@@ -84,14 +88,16 @@ export function build(w: number, h: number, top: number, bottom: number): Shape 
   const [tx, ty] = mid[0];
   const d = Math.hypot(tx - mid[3][0], ty - mid[3][1]) || 1;
   const [ux, uy] = [(tx - mid[3][0]) / d, (ty - mid[3][1]) / d];
-  const L = T * (phone ? 0.8 : 0.62);
+  const L = T * 0.6;
   const at = (f: number, s: number) => `${(tx + ux * L * f - uy * L * s).toFixed(1)} ${(ty + uy * L * f + ux * L * s).toFixed(1)}`;
   const cx = w / 2;
-  const foot = cusp - dip * 0.35 - T * 0.08;
-  const head = bottom + (phone ? 20 : 38);
+  const foot = cusp - dip * 0.6 - T * 0.04;
+  const head = bottom + (phone ? 18 : 34);
   const b = foot - head;
-  const half = phone ? 7.5 : T * 0.21;
+  const half = b * 0.135;
+  const R = phone ? 30 : r * 0.5;
   return {
+    disc: [cx, foot + R * 1.34, R],
     w, h, top: top - lift - T, bottom: cusp + dip + T * 0.5,
     horn: `M${line(outer)}L${line(inner.reverse())}Z`,
     vein: `M${line(vein)}`,
@@ -99,6 +105,6 @@ export function build(w: number, h: number, top: number, bottom: number): Shape 
     spear: `M${at(0.12, 0)}Q${at(0.4, 0.05)} ${at(0.52, 0.24)}Q${at(0.86, 0.1)} ${at(1.25, 0)}Q${at(0.86, -0.1)} ${at(0.52, -0.24)}Q${at(0.4, -0.05)} ${at(0.12, 0)}Z`,
     // Needle at the top, widest low down, then a short diamond foot.
     blade: `M${cx} ${head}C${cx + half * 0.3} ${head + b * 0.3} ${cx + half * 0.7} ${head + b * 0.55} ${cx + half} ${head + b * 0.78}L${cx} ${foot}L${cx - half} ${head + b * 0.78}C${cx - half * 0.7} ${head + b * 0.55} ${cx - half * 0.3} ${head + b * 0.3} ${cx} ${head}Z`,
-    dot: [cx, head - (phone ? 7 : 13), phone ? 3.4 : 7],
+    dot: [cx, head - (phone ? 7 : 15), phone ? 3.6 : 8],
   };
 }

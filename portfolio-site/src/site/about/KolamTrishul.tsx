@@ -16,6 +16,11 @@ function Drawing({ s, ghost }: { s: Shape; ghost?: boolean }) {
       <g>{half}</g>
       <g transform={`matrix(-1 0 0 1 ${s.w} 0)`}>{half}</g>
       <path d={s.blade} className="kt-ink" />
+      {/* The ringed disc under the blade, cut out of the horns by a pale ring as in the reference. */}
+      <circle cx={s.disc[0]} cy={s.disc[1]} r={s.disc[2] * 1.12} className="kt-gap" />
+      <circle cx={s.disc[0]} cy={s.disc[1]} r={s.disc[2] * 0.95} className="kt-ring" strokeWidth={s.disc[2] * 0.09} />
+      <circle cx={s.disc[0]} cy={s.disc[1]} r={s.disc[2] * 0.74} className="kt-ink" />
+      <circle cx={s.disc[0]} cy={s.disc[1]} r={s.disc[2] * 0.15} className="kt-gap" />
       <circle cx={s.dot[0]} cy={s.dot[1]} r={s.dot[2]} className="kt-ink" />
     </svg>
   );
