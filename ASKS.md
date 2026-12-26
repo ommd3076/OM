@@ -213,3 +213,12 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Home cards: DONE. Five cards (Home has five, not six), one loop each. 0 slow frames of 241 at rest. Reference: Wrapped '26, from the earlier viewing; not reopened, since he asked to stop using Collect UI.
 - Memory: DONE for what was ours. Collect UI tabs closed, dev server stopped. Other sessions' programs left alone.
 - Leave Projects as it is. Push everything when finished (his explicit go-ahead).
+
+### After the final pass (2026-12-26, owner's review)
+- About pill "bad, revert it": DONE. The colour pill and pixel portrait are back; he arrives once and stays. The passing light no longer breaks up his face.
+- Google Flow for small images: PARKED until he allows it.
+- Tools: not only BlueStacks, no portrait made of software, a marquee or good animation: DONE. Three drifting bands; tiles open to show the name; follows the pointer, can be dragged. 0 slow frames of 211.
+- About pixel strip "not good": DONE. Removed; the trishul stands there instead.
+- Minimal black trishul, Ganesha stays: DONE. Ganesha is unchanged at the top.
+- Checked: 1536x864, 1536x690, 390 wide, reduced motion, no page errors, no sideways scroll. Not checked: a real phone.
+- Push: BLOCKED by GitHub's email privacy setting; waiting on the owner.

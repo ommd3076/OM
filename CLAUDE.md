@@ -10,9 +10,9 @@ Updated 2026-12-26 (owner approved). The plan is `docs/rework/PLAN.md`; it beats
 - **Who it is for:** recruiters at early-stage AI companies. Om is an **AI product engineer**, never "full stack". Main action: email him.
 - **Look:** off-white `#fdfcfc`, black `#0b0b0b`, blue `#0062ff`. Saturated colour only in project artwork, the story pills and the dot waves. Rich ornament only on About.
 - **Type:** Inter, plus the pixel font (`WIN95FA`) on one phrase per heading and on numbers. Instrument Serif italic is only for Om's large name and "Work is worship.", which is gold (owner, 2026-12-26).
-- **Home:** hero (cards pin, split, leave; nothing rises), dot-field screen, Palintrace, tools story (BlueStacks unlocks, the tools build his portrait, the next one fits in), scroll-driven story, contact. Cerenetics is one chapter of the story, with no section of its own (owner, 2026-12-26).
+- **Home:** hero (cards pin, split, leave; nothing rises), dot-field screen, Palintrace, tools marquee (all his tools, not only BlueStacks), scroll-driven story, contact. Cerenetics is one chapter of the story, with no section of its own (owner, 2026-12-26).
 - **Home cards:** five, each a saturated motion-graphics loop about its project (owner, 2026-12-26).
-- **About:** his portrait is a banknote-style engraving in a black and gold pill; it arrives once and stays (owner, 2026-12-26). No pill in the Home hero.
+- **About:** his pixel portrait in a pill of moving light; it arrives once and stays. Ganesha at the top, one minimal black trishul below the greeting, no pixel strip (owner, 2026-12-26). No pill in the Home hero.
 - **Pages:** Home, Projects, About. No menu and no Contact page; contact is `/about#contact`.
 - **Films:** drawn by code in `portfolio-site/films/`, copied to `src/site/assets/films/<slug>.mp4` and `.webp`.
 - **References are matched as recorded** (plan section 12), not from memory.

@@ -209,5 +209,6 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 
 ## 2026-12-26 Final pass: my calls
 - Card loops: `portfolio-site/src/site/home/cardMotion.ts`, one entry per project (colours, words, drawing).
-- About portrait: black, ivory and gold, `portfolio-site/src/site/about/PortraitPill.tsx`. It is drawn from `om-pixels.png`; a sharper photo would give finer lines.
-- Tools portrait: the 105 listed tools repeat to fill it. The next tool is a plain blue plus, not a named product.
+- About portrait: the engraving was reverted on his review; it is in commit 4cbe49a.
+- Tools: "I never stopped trying tools." and the line beside it are mine, built from what he told me. Text and speeds: `portfolio-site/src/site/home/ToolsStory.tsx`. Only tools in `data/tools.ts` plus BlueStacks are shown; he can send more names.
+- Trishul: my own drawing, `Trishul` in `portfolio-site/src/site/about/Ornament.tsx`.

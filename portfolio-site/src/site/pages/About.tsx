@@ -1,6 +1,6 @@
 import ganesha from "../assets/ganesha.webp";
 import { profile } from "../data/portfolio";
-import { CarpetEdge, Medallion } from "../about/Ornament";
+import { Medallion, Trishul } from "../about/Ornament";
 import GoldLine from "../about/GoldLine";
 import PortraitPill from "../about/PortraitPill";
 import { Px } from "../home/Heading";
@@ -42,7 +42,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <CarpetEdge />
+      <Trishul />
 
       <section aria-labelledby="heading-reads" className="ab-block">
         <h2 id="heading-reads" className="ab-h2">

@@ -74,32 +74,16 @@ export function Medallion() {
   );
 }
 
-// One repeat of the border. Each letter is a square stitch.
-const STITCH = [
-  "cccccccccccccccc",
-  "rrrrrrrccrrrrrrr",
-  "rrrrrrcttcrrrrrr",
-  "crrrrcttttcrrrrc",
-  "bcrrcttccttcrrcb",
-  "crrrrcttttcrrrrc",
-  "rrrrrrcttcrrrrrr",
-  "rrrrrrrccrrrrrrr",
-  "cccccccccccccccc",
-];
-const THREAD: Record<string, string> = { c: CREAM, r: RED, t: TURQ, b: BLUE };
-
-export function CarpetEdge() {
-  const s = 7;
-  const w = 16 * s;
-  const h = STITCH.length * s;
+/** A trishul in as few strokes as it needs: a staff, two curved prongs and the leaf blade between them. */
+export function Trishul() {
+  const ref = useOpen<SVGSVGElement>();
   return (
-    <svg className="carpet" width="100%" height={h} aria-hidden="true" shapeRendering="crispEdges">
-      <defs>
-        <pattern id="carpet-edge" width={w} height={h} patternUnits="userSpaceOnUse">
-          {STITCH.flatMap((row, y) => [...row].map((c, x) => <rect key={`${x}-${y}`} x={x * s} y={y * s} width={s} height={s} fill={THREAD[c]} />))}
-        </pattern>
-      </defs>
-      <rect width="100%" height={h} fill="url(#carpet-edge)" />
+    <svg ref={ref} className="trishul" viewBox="0 0 120 300" role="img" aria-label="Trishul">
+      <path className="tri-staff" pathLength={1} d="M60 300V84" />
+      <path className="tri-prong" pathLength={1} d="M60 104C28 104 12 84 14 58C15 42 22 32 20 16" />
+      <path className="tri-prong" pathLength={1} d="M60 104C92 104 108 84 106 58C105 42 98 32 100 16" />
+      <path className="tri-blade" d="M60 0C66 20 74 34 74 50C74 66 64 74 60 88C56 74 46 66 46 50C46 34 54 20 60 0Z" />
+      <path className="tri-bar" pathLength={1} d="M46 120H74" />
     </svg>
   );
 }
