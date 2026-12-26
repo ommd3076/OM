@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { projects, type PortfolioProject } from "../data/portfolio";
-import Poster from "../home/Poster";
+import { featured as projects } from "../data/portfolio";
+import Film from "./Film";
+import Bands from "./Bands";
+import Numbers from "./Numbers";
 import "./projects.css";
 
 // The whole window is the screen. Scrolling or picking a name re-forms it: the guide lines slide,
 // the text wipes line by line, and the film travels to its new place while it plays.
 // Reference: Collect UI (docs/rework/PLAN.md); the owner dropped its monitor on 2026-12-26.
-// Films: /films. A screen recording saved as assets/films/<slug>.mp4 replaces one.
-const FILMS = import.meta.glob<string>("../assets/films/*.mp4", { eager: true, query: "?url", import: "default" });
-const STILLS = import.meta.glob<string>("../assets/films/*.webp", { eager: true, query: "?url", import: "default" });
 
 // Where the film sits. "side" keeps all text in the free column; "top" puts the title above it.
 // Widths and heights are the most it may take, as a share of the free space.
@@ -59,22 +58,18 @@ function place(i: number, W: number, H: number) {
 const OUT_MS = 340;
 const at = (b: Box, up = false): CSSProperties => ({ left: b.x, top: b.y, width: b.w, transform: up ? "translateY(-100%)" : undefined });
 
-function Film({ project, on, eager }: { project: PortfolioProject; on: boolean; eager?: boolean }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const src = FILMS[`../assets/films/${project.slug}.mp4`];
-  const still = STILLS[`../assets/films/${project.slug}.webp`];
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    if (!on || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.pause();
-      return;
-    }
-    v.currentTime = 0;
-    void v.play().catch(() => {});
-  }, [on]);
-  if (!src) return <Poster project={project} />;
-  return <video ref={ref} src={src} poster={still} muted loop playsInline preload={eager ? "auto" : "none"} aria-label={`Animated explainer for ${project.title}`} />;
+/** Scroll to a project: one of the six on the stage, or a section further down. */
+export function goTo(slug: string) {
+  const own = document.getElementById(slug);
+  const stage = document.getElementById("stage");
+  const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) || 52;
+  if (own) {
+    window.scrollTo({ top: window.scrollY + own.getBoundingClientRect().top - nav });
+  } else if (stage) {
+    const i = projects.findIndex((p) => p.slug === slug);
+    const room = stage.offsetHeight - (stage.firstElementChild as HTMLElement).offsetHeight;
+    window.scrollTo({ top: window.scrollY + stage.getBoundingClientRect().top - nav + (room * (i + 0.5)) / projects.length });
+  }
 }
 
 function Stage() {
@@ -121,15 +116,6 @@ function Stage() {
     if (nav && b) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
   }, [want]);
 
-  const jump = (i: number) => {
-    const el = root.current;
-    if (!el) return;
-    const pin = el.firstElementChild as HTMLElement;
-    const top = parseFloat(getComputedStyle(pin).top) || 0;
-    const room = el.offsetHeight - pin.offsetHeight;
-    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - top + (room * (i + 0.5)) / projects.length });
-  };
-
   const [W, H] = box;
   const plan = place(want, W, H);
   const p = projects[shown];
@@ -137,7 +123,7 @@ function Stage() {
   const out = want !== shown;
 
   return (
-    <div ref={root} className="mon-scroll" style={{ height: `calc(100svh + ${projects.length * 60}svh)` }}>
+    <div ref={root} id="stage" className="mon-scroll" style={{ height: `calc(100svh + ${projects.length * 60}svh)` }}>
       <div className="mon-pin">
         {plan.v.map((x, i) => (
           <span key={`v${i}`} className="mon-v" style={{ transform: `translateX(${x}px)`, transitionDelay: `${i * 60}ms` }} aria-hidden="true" />
@@ -178,7 +164,7 @@ function Stage() {
 
         <nav ref={index} className="mon-index" aria-label="Projects">
           {projects.map((q, i) => (
-            <button key={q.slug} type="button" aria-current={i === want ? "true" : undefined} onClick={() => jump(i)}>
+            <button key={q.slug} type="button" aria-current={i === want ? "true" : undefined} onClick={() => goTo(q.slug)}>
               {q.title}
             </button>
           ))}
@@ -208,7 +194,7 @@ function Stack() {
   return (
     <ul ref={root} className="stack">
       {projects.map((p, i) => (
-        <li key={p.slug}>
+        <li key={p.slug} id={p.slug}>
           <div className="stack-film"><Film project={p} on={on === i} /></div>
           <h2>{p.title}</h2>
           <p className="stack-line">{p.line}</p>
@@ -236,8 +222,10 @@ export default function ProjectsPage() {
   }, []);
   return (
     <div className="projects-page">
-      <h1 className={wide ? "sr-only" : "stack-h1"}>Projects</h1>
+      <h1 className="sr-only">Projects</h1>
+      <Numbers onPick={goTo} />
       {wide ? <Stage /> : <Stack />}
+      <Bands />
     </div>
   );
 }

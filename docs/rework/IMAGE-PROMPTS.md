@@ -1,3 +1,5 @@
+> **Out of date (2026-12-26).** Om rejected this direction. Current drafts are drawn by code: `portfolio-site/films/posters.html`, preview in `card-drafts.jpg`.
+
 # Image prompts for the five hero cards (round 2, 2026-12-26)
 
 Owner rejected round 1 (single craft objects on flat colour). Round 2 follows Audienceful's hero cards and tall product launch posts on posts.design: the interface is the hero, a few large readable words, one real light, and a different visual world per card.

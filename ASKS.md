@@ -142,3 +142,16 @@ Checked live at 1536x864, 1536x690, 1024x768 and 390 wide, with reduced motion; 
 - More projects: DONE, 12 in all. Added Seasify, Learning CRC Visually, Meridian Folio, arQ, ArcadeO, Costellar. Facts from their READMEs, plus the star count from the old project record. Their films use his real screenshots; CRC is a cut of his own video.
 - 2026-12-26 card images: first prompts rejected ("not good", wants a heavy SaaS feel; study posts.design, UI Skills and Audienceful). New prompts: DONE, `docs/rework/IMAGE-PROMPTS.md`, five hero cards, not test-generated. Images: WAITING ON OWNER.
 - 2026-12-26 Palintrace image, round 2: not good enough (hard band at the top from the prompt, subject small, blank glass, flat light). Prompt rewritten and the band fixed in the other four; not test-generated. WAITING ON OWNER for the new image.
+- 2026-12-26 Palintrace image, round 3: REJECTED. No approval dialog; wants something far more unusual. New direction proposed, WAITING ON OWNER.
+- 2026-12-26 Projects page: main projects keep films. Add numbers ("volumes speak"), then animated selected projects, then a big proper list of all the rest, in the style of Stephen Kelman's "6 Sheet Poster Grid System in colour" (https://collectui.com/designs/grid-ui-design-inspiration/3c2c9736-7b6d-4d3f-9b64-ba48b3f3a9af). Show deployed ones too (FleetIO, Seasify, Costellar). OPEN: plan and questions sent. Measured: 88 own GitHub repos, 51 public; live and answering: zencmd.zcmd.workers.dev, frontend-fleetio.vercel.app. No live address found for Seasify or Costellar.
+  Reference, 18 s, five posters: blue, stone, red, yellow, green. Thin visible grid; one flat colour; one or two white blocks; small list plus one larger title; blocks slide and resize along the grid, text types in, the colour wipes to the next poster.
+
+### Projects page, his answers and status (2026-12-26)
+Answers: 15 films if that is right; numbers with GitHub counts; about 30 projects now, 50 at most; no college work; Pensight, AI Tribunal and the other private ones are fine, not Herd the Cats (childish); his own project colours; list reacts to pointing and to scrolling; one horizontal section per project, stacked and scroll-triggered; a click opens the live site or the code; take links from GitHub; card images: a different direction.
+- Opening numbers poster with all 30 names: DONE. Five numbers take turns, Pause button, pointing at a name takes the poster over, a click goes to the project.
+- Six main projects full screen: DONE (as before).
+- One section for each of the other 24: DONE. Colour wipes, white blocks slide and resize on the grid, title types in, small block moves on hover.
+- 15 films: DONE. New: FleetIO (real recording of the live site), PenSight and Agent Plane (drawn illustrations).
+- Live links: DONE for ZenCMD (address changed: the old one no longer exists), FleetIO, Seasify, Lognitive. Costellar: no deployed address found. WAITING ON OWNER.
+- Checked live: 1536x864 (all 24 sections), 1536x690, 1024x768, 1920x1080, 390 wide, reduced motion, jumps from names, no page errors, no sideways scroll, 0 to 2 slow frames in 300. Compared with the reference from recorded notes, not frame by frame. Not checked: a real phone.
+- Card images, round 4: five optical-illusion posters drawn by code, `docs/rework/card-drafts.jpg`. Not on the site. WAITING ON OWNER.

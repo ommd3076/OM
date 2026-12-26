@@ -42,8 +42,7 @@
 .mon-index button[aria-current] { background: #131313; color: #fff; }
 .mon-pin :is(a, button):focus-visible, .stack a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-.stack-h1 { padding: 40px 20px 28px; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em; font-weight: 400; }
-.stack { display: grid; gap: 64px; padding: 0 20px 72px; max-width: 760px; margin-inline: auto; }
+.stack { display: grid; gap: 64px; padding: 56px 20px 72px; max-width: 760px; margin-inline: auto; }
 .stack-film { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; border: 1px solid var(--card-border); }
 .stack h2 { margin-top: 18px; font-family: "WIN95FA", var(--font-ui); font-weight: 400; font-size: 36px; line-height: 1; letter-spacing: -0.02em; -webkit-font-smoothing: none; }
 .stack-line { margin-top: 10px; font-size: 18px; line-height: 26px; }

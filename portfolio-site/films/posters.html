@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Hero card artwork as optical illusions, drawn by code. ?p=<slug>
+const c = document.getElementById('c'), x = c.getContext('2d'), W = 1080, H = 1920, T = Math.PI * 2;
+const INK = '#0b0b0b', clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+const bg = (k) => { x.fillStyle = k; x.fillRect(0, 0, W, H); };
+// A ribbon of changing thickness along sampled points.
+const ribbon = (pts, th, color) => { x.fillStyle = color; x.beginPath(); pts.forEach(([a, b], i) => x.lineTo(a, b - th(i) / 2)); for (let i = pts.length - 1; i >= 0; i--) x.lineTo(pts[i][0], pts[i][1] + th(i) / 2); x.fill(); };
+const P = {
+  // One movement, repeated exactly, until the one line that stops.
+  palintrace() {
+    bg('#ff1f0f');
+    const N = 46;
+    for (let n = 0; n < N; n++) {
+      const pts = [], y0 = 560 + n * 32;
+      const deep = sm(0, 16, n);
+      for (let i = 0; i <= 270; i++) {
+        const u = i / 270, a = u * W;
+        const fold = Math.sin(u * 5.2 + n * 0.085) * 150 + Math.sin(u * 11 - n * 0.13) * 46;
+        pts.push([a, y0 + fold * deep]);
+      }
+      ribbon(pts, (i) => 3 + 17 * (0.5 + 0.5 * Math.sin(i / 270 * 5.2 + n * 0.085 + 1.2)) * sm(0, 14, n), INK);
+    }
+    const [cx, cy, r] = [712, 1330, 236];
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, r, 0, T); x.fill();
+    x.fillStyle = INK; x.fillRect(cx - r, cy - 9, r * 2, 18);
+  },
+  // A field pressed by a finger that has not touched it.
+  tact() {
+    bg('#ffe600');
+    const [cx, cy, R] = [540, 1210, 520], s = 54;
+    for (let j = -2; j < H / s + 2; j++) for (let i = -2; i < W / s + 2; i++) {
+      let a = i * s + (j % 2 ? s / 2 : 0), b = j * s;
+      const d = Math.hypot(a - cx, b - cy), k = clamp(1 - d / R);
+      const push = 1 + 1.15 * k * k * (d < 1 ? 0 : 1);
+      const ax = cx + (a - cx) * push, by = cy + (b - cy) * push;
+      const r = 14 * sm(470, 800, by) + 25 * Math.pow(k, 1.4);
+      if (Math.hypot(ax - cx, by - cy) < 172) continue;
+      const ang = Math.atan2(by - cy, ax - cx), sq = 1 - 0.55 * Math.pow(k, 0.8) * (k < 0.98 ? 1 : 0) * sm(0.15, 0.9, d / R * 1.4);
+      x.fillStyle = INK; x.beginPath(); x.ellipse(ax, by, r * sq, r, ang, 0, T); x.fill();
+    }
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(cx, cy, 104, 0, T); x.fill();
+  },
+  // Five kinds of work pulled through one knot.
+  'super-harness'() {
+    bg('#ff0a8a');
+    const cx = 540, cy = 1190;
+    for (let g = 0; g < 5; g++) for (let l = 0; l < 13; l++) {
+      const o = (l - 6) / 6, from = -90 + g * 315 + o * 118, to = -90 + (4 - g) * 315 + o * 118;
+      x.fillStyle = g % 2 ? '#fff' : INK;
+      const pts = [];
+      for (let i = 0; i <= 300; i++) {
+        const v = i / 300, y = 400 + Math.abs(l - 6) * 26 + v * (H + 40 - 400), q = (y - cy) / 600;
+        const pinch = 1 - Math.exp(-q * q * 5.5), side = q < 0 ? from : to;
+        const tw = Math.sin(q * 5 + g * T / 5) * 120 * (1 - pinch);
+        pts.push([cx + (side - cx) * pinch + tw + o * 46 * (1 - pinch), y, 8 * sm(400 + Math.abs(l - 6) * 26, 900, y)]);
+      }
+      x.beginPath(); pts.forEach((p) => x.lineTo(p[0] - p[2], p[1])); for (let i = 300; i >= 0; i--) x.lineTo(pts[i][0] + pts[i][2], pts[i][1]); x.fill();
+    }
+  },
+  // Two programs draw the same rings; the pattern appears only where they disagree.
+  'constellation-lab'() {
+    bg('#1400ff');
+    const ring = (cx, cy, color, step) => {
+      x.fillStyle = color;
+      for (let r = 16; r < 1500; r += step) {
+        const n = 420, w = (py) => step * 0.44 * sm(330, 900, py) / 2, out = [], inn = [];
+        for (let a = 0; a <= n; a++) { const t = a / n * T, dx = Math.cos(t), dy = Math.sin(t), k = w(cy + dy * r); out.push([cx + dx * (r + k), cy + dy * (r + k)]); inn.push([cx + dx * (r - k), cy + dy * (r - k)]); }
+        x.beginPath(); out.forEach((q) => x.lineTo(...q)); x.closePath(); inn.reverse().forEach((q, i) => (i ? x.lineTo(...q) : x.moveTo(...q))); x.closePath(); x.fill();
+      }
+    };
+    ring(450, 1220, '#fff', 25); ring(630, 1260, INK, 25);
+    x.fillStyle = '#ffe600'; x.beginPath(); x.arc(540, 1240, 46, 0, T); x.fill();
+  },
+  // A board of rules that folds into itself, with the one broken square.
+  rulecanvas() {
+    bg('#2bff00');
+    const nx = 14, ny = 30, map = (i, j) => { const u = i / nx, v = j / ny; const y = 520 + v * 1440, k = Math.exp(-Math.pow((y - 1240) / 300, 2)); const w = 1 - 0.86 * k; const ph = u * 2 - 1; return [540 + ph * 640 * w + 120 * k * Math.sin(v * 9), y + 70 * k * Math.cos(ph * 1.6)]; };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      if ((i + j) % 2) continue;
+      const g = sm(0, 5, j + 0.6), ins = (1 - g) * 0.42;
+      const q = [[i + ins, j + ins], [i + 1 - ins, j + ins], [i + 1 - ins, j + 1 - ins], [i + ins, j + 1 - ins]].map(([a, b]) => map(a, b));
+      const bad = i === 9 && j === 23;
+      x.fillStyle = bad ? '#fff' : INK; x.save();
+      if (bad) { const m = q.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]); x.translate(m[0] + 34, m[1] - 26); x.rotate(0.42); x.scale(1.5, 1.5); x.translate(-m[0], -m[1]); }
+      x.beginPath(); q.forEach((p) => x.lineTo(...p)); x.fill(); x.restore();
+    }
+  },
+};
+P[new URLSearchParams(location.search).get('p') || 'palintrace']();
+</script>

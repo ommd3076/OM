@@ -22,6 +22,8 @@ const ALL_SLUGS = [
   'arq',
   'arcadeo',
   'costellar',
+  'pensight',
+  'agent-plane',
 ];
 
 const MIME = {

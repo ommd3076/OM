@@ -169,3 +169,12 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - One number per project on the Projects screen (`fact` in `portfolio.ts`), all from his READMEs.
 - Story speed: change `N * 85` in `StoryPills.tsx`.
 - Added projects (2026-12-26): my pick of six from his public GitHub. Order and text are in `portfolio.ts`; Home still shows the first six (`featured`). Screenshots in `films/shots/` contain the apps' own sample data. Left out: SIH, Enclave, Tact-like private work, coursework and forks.
+
+## 2026-12-26 Projects page: my calls, easy to change
+- Which 24 projects follow the main six, and their order: `ORDER` in `portfolio-site/src/site/data/more.ts`. Lines and numbers come from each repo's README or status file.
+- 15 films: six full screen, nine inside sections. Nothing appears twice.
+- Left out as coursework: Enclave, Atlas Journey, Sluice, UPI demo, steganography, lab repos. Sluice is strong but its README says it began as a lab project.
+- FleetGraph (repo SIH-123) shows as "Private code" with no link, because the public repo has a committed `.env` file. I did not open it.
+- AI Tribunal says "back at the drawing board" because its own notes say the first version was dropped.
+- `vaultdocs.pages.dev` is someone else's app, so VaultDocs has no live link.
+- GitHub counts (88 repositories, 2,426 contributions) are typed in by hand in `counts`, read on 2026-12-26.
