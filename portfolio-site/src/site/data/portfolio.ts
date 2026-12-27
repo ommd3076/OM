@@ -25,6 +25,8 @@ export const profile = {
   name: "Om M Doddamani",
   role: "AI product engineer",
   tagline: "Building AI products since 2023.",
+  /** The one line under the role in the Home hero. */
+  opening: "I build AI that knows when to stop.",
   location: "Mysuru, India",
   email: EMAIL,
   studying: "Third-year ISE student at Vidyavardhaka College of Engineering (VVCE), Mysuru",

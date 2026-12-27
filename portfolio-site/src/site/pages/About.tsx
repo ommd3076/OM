@@ -55,13 +55,13 @@ export default function AboutPage() {
       <KolamLine />
 
       <div className="ab-copy">
-        <p>I build AI products, and I use AI to build them. I started experimenting during Covid and made my first AI product, a digital book, in early 2023.</p>
-        <p>Building shows me what works. Research makes me prove it.</p>
+        <p>I build AI products, and I build them with AI. It began during Covid, as an experiment. In early 2023 it became a digital book, my first AI product.</p>
+        <p>Building tells me it works. Research asks if I’m sure.</p>
       </div>
 
       <section aria-labelledby="heading-reads" className="ab-block">
         <h2 id="heading-reads" className="ab-h2">
-          I read well <Px>outside of code.</Px>
+          The mind was <Px>the first machine.</Px>
         </h2>
         <dl className="ab-list">
           {READS.map((r) => (
@@ -90,7 +90,7 @@ export default function AboutPage() {
 
       <section id="contact" aria-labelledby="heading-contact" className="ab-contact">
         <h2 id="heading-contact" className="ab-h2">
-          Building something <Px>with AI?</Px>
+          Still at day one? <Px>Write to me.</Px>
         </h2>
         <a className="ab-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
         <ul>

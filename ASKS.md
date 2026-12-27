@@ -245,3 +245,8 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - "fix the damaru... one clock and another anticlock wise": DONE. Solid laced drum inside a swelling infinity line; the beads mirror each other, right loop clockwise, left anticlockwise (measured over a full turn, 0 frames out of step).
 - "i still odnt like the toold": DONE, approved by him 2026-12-27 ("Keep the dot wall"). Icon lens removed; now a black wall of light dots that redraws itself as the next set of tools when a colour wave crosses it.
 - Checked: 1536x864, 1536x690, 390 wide, reduced motion, pause, click; 0 slow frames. Not checked: a real phone.
+
+### Site lines (2026-12-27)
+- Change "I never stopped trying tools." and audit all the lines, Nolan style, cinematic and deep: DONE, awaiting his view. Headings, story chapters, Palintrace, About, Farm India, project group names, 404 and contact rewritten.
+- Left plain on purpose: each project's own one-line description, "In short", numbers, and the text for search engines and AI assistants.
+- Checked: 1536x864, 1536x690, 390 wide, story with reduced motion, no page errors, no sideways scroll on Home. Not checked: a real phone, a production build.

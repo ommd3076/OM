@@ -114,9 +114,9 @@ export const first: Entry = pool.get("farm-india")!;
 /** The rest, grouped by what they are about. `px` is the phrase set in the pixel font. */
 export const chapters: { id: string; text: string; px: string; items: Entry[] }[] = [
   { id: "moves", text: "Robots, routes and", px: "stars.", items: pick("fleetio", "costellar", "seasify", "arq") },
-  { id: "agents", text: "Tools for", px: "agents.", items: pick("agent-plane", "studio-command-centre", "agy-mux", "vocals") },
-  { id: "sees", text: "Software that", px: "sees.", items: pick("pensight", "wxll-hx", "ar-portal", "eyemouse") },
-  { id: "learn", text: "Easier ways to", px: "learn.", items: pick("learning-crc-visually", "lognitive", "meridian-folio", "lognitive-ai") },
+  { id: "agents", text: "Who watches", px: "the agents?", items: pick("agent-plane", "studio-command-centre", "agy-mux", "vocals") },
+  { id: "sees", text: "Machines that", px: "look back.", items: pick("pensight", "wxll-hx", "ar-portal", "eyemouse") },
+  { id: "learn", text: "Hard things,", px: "made visible.", items: pick("learning-crc-visually", "lognitive", "meridian-folio", "lognitive-ai") },
   { id: "everyday", text: "For work, home and", px: "play.", items: pick("arcadeo", "somu-ledger", "vaultdocs", "personal-os", "somu-website", "ai-tribunal") },
 ];
 export const everything: Entry[] = [book, first, ...featured, ...chapters.flatMap((c) => c.items)];

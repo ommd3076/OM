@@ -437,7 +437,7 @@ export default function HomePage() {
 
                   <p className="hero-desc">
                     <span className="block">{profile.role}.</span>
-                    <span className="block">{profile.tagline}</span>
+                    <span className="block">{profile.opening}</span>
                   </p>
 
                   <a href={`mailto:${profile.email}`} className="hero-btn">
@@ -502,13 +502,13 @@ export default function HomePage() {
             id="heading-palintrace"
             lead={
               <>
-                AI agents can use a website for you, but they are slow, and a wrong click can’t always be undone. Palintrace
-                lets an agent learn a task once, repeat it from memory, and ask before anything risky.{" "}
+                An AI agent clicks Delete as calmly as it clicks Save. Palintrace lets it learn a task once, repeat it from
+                memory, and ask you before the click it can’t take back.{" "}
                 <Link to="/projects/palintrace" className="text-link">See how it works</Link>
               </>
             }
           >
-            Agents that know <Px>when to stop.</Px>
+            Some clicks can’t <Px>be undone.</Px>
           </Heading>
           <Palintrace />
         </div>
@@ -529,7 +529,7 @@ export default function HomePage() {
         <div className="frame">
           {MARKERS}
           <Heading num="03" label="My story" id="heading-story">
-            How I <Px>got here.</Px>
+            Every answer led to <Px>a harder question.</Px>
           </Heading>
           <StoryPills />
         </div>
@@ -541,8 +541,9 @@ export default function HomePage() {
           {MARKERS}
           <div className="cta-band">
             <h2 id="heading-cta" className="cta-heading display">
-              Building something <Px>with AI?</Px>
+              Day one only <Px>happens once.</Px>
             </h2>
+            <p className="cta-line">If you’re building an early AI team, I want to be there for it.</p>
             <p className="cta-line">{profile.email}</p>
             <a href={`mailto:${profile.email}`} className="cta-btn">Email me</a>
           </div>

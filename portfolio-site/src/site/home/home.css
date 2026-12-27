@@ -70,6 +70,7 @@
 .pills-head { min-height: 112px; }
 .pills-when { font-size: 15px; line-height: 22px; color: var(--ink-secondary); }
 .pills-title { margin-top: 12px; font-family: "WIN95FA", var(--font-ui); font-weight: 400; font-size: clamp(38px, 4.4vw, 62px); line-height: 1; letter-spacing: -0.03em; -webkit-font-smoothing: none; }
+.pills-sentence { display: block; text-wrap: balance; }
 .pills-word { display: inline-block; margin-right: 0.24em; }
 .pills-char { display: inline-block; opacity: 0; }
 .pills-body { min-height: 170px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; letter-spacing: -0.01em; }

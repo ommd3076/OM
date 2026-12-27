@@ -226,7 +226,7 @@ export default function ProjectsPage() {
       <Greeting />
       <Numbers />
       <FarmStory />
-      <header className="wk-chapter"><h2>The main <Px>six.</Px></h2></header>
+      <header className="wk-chapter"><h2>Watch these six <Px>closely.</Px></h2></header>
       {wide ? <Stage /> : <Stack />}
       <Chapters />
       <Index onPick={goTo} />

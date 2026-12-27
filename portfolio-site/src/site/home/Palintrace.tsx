@@ -75,7 +75,7 @@ export default function Palintrace() {
           colors={[RED, "#ff7a1a", "#ffd21a"]}
           action="Show it the task"
           undo="Start again"
-          head={<Head word="Learn">The agent does a task once, like filling in a form. Palintrace writes down every step.</Head>}
+          head={<Head word="Learn">The agent does a task once, like filling in a form. Palintrace remembers every step.</Head>}
           before={
             <>
               <Picture>
@@ -99,7 +99,7 @@ export default function Palintrace() {
           colors={[VIOLET, "#b14bff", "#ff6ad5"]}
           action="Run it again"
           undo="Reset"
-          head={<Head word="Repeat">Next time it follows those steps from memory. The AI model isn’t needed.</Head>}
+          head={<Head word="Repeat">The next time, it moves from memory. The AI model never has to wake.</Head>}
           before={
             <>
               <Picture>
@@ -123,7 +123,7 @@ export default function Palintrace() {
           colors={[TEAL, "#22d3c5", "#7df0c8"]}
           action="Surprise it"
           undo="Reset"
-          head={<Head word="Ask">If something looks wrong and the next click can’t be undone, it stops and asks you.</Head>}
+          head={<Head word="Ask">If the page has changed and the next click is final, it stops. The choice is yours.</Head>}
           before={
             <>
               <Picture>

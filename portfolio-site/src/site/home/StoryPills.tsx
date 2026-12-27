@@ -16,56 +16,56 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     when: "Covid years",
-    title: "First, I experimented.",
-    body: "I started experimenting with AI during Covid. By 2023, experimenting wasn’t enough.",
+    title: "The world stopped. I started.",
+    body: "I began experimenting with AI during Covid. By 2023, experimenting wasn’t enough.",
     glyph: ">_",
     bg: "#0062ff",
     ink: "#ffffff",
   },
   {
     when: "2023",
-    title: "Then I built one.",
-    body: "In early 2023 I made my first AI product, a digital book. I went from using AI to making things with it.",
+    title: "The first one was a book.",
+    body: "A digital book, early 2023, my first AI product. Before it, I used AI. After it, I built with it.",
     glyph: "23",
     bg: "#ffe600",
     ink: "#131313",
   },
   {
     when: "Semester one",
-    title: "Then I asked why.",
-    body: "I’ve done research since my first semester. Building shows me what works. Research makes me prove it.",
+    title: "It worked. But why?",
+    body: "I’ve done research since my first semester. “It works” is where building ends. It’s where research begins.",
     glyph: "S1",
     bg: "#efefeb",
     ink: "#131313",
   },
   {
     when: "Before my company",
-    title: "Then I talked to people.",
-    body: "I met a lot of people and talked to founders. That’s how I grew.",
+    title: "I went looking for people.",
+    body: "I met a lot of them, founders among them. The person who walked in is not the one who walked out.",
     glyph: "hi",
     bg: "#ff7ac8",
     ink: "#131313",
   },
   {
     when: "Cerenetics",
-    title: "Then I founded.",
-    body: "I ran it, then shut it down on purpose. I still had more to learn.",
+    title: "I founded it. I ended it.",
+    body: "I ran a company, then shut it down on purpose. I still had more to learn.",
     glyph: "C",
     bg: "#131313",
     ink: "#ffffff",
   },
   {
     when: "Palintrace",
-    title: "Then I went deep.",
-    body: "I spent months on one question. How does an agent repeat a task without breaking something it can’t undo? Palintrace is my answer.",
+    title: "Some doors lock behind you.",
+    body: "I spent months on one question. How does a machine repeat a task without breaking something it can’t undo? Palintrace is my answer.",
     glyph: "||",
     bg: "#ff1f0f",
     ink: "#131313",
   },
   {
     when: "Next",
-    title: "Now I want a team.",
-    body: "I want to join an early AI startup, learn how it runs from the inside, and build products people keep using.",
+    title: "Now I need a crew.",
+    body: "I want to join an early AI startup, learn how it runs from the inside, and build what people keep coming back to.",
     glyph: "->",
     bg: "#2bff00",
     ink: "#131313",
@@ -269,11 +269,16 @@ export default function StoryPills() {
           <div className={`pills-head ${live ? "is-in" : ""} ${leaving ? "is-out" : ""}`} key={`h${shown}`}>
             <p className="pills-when">{ch.when}</p>
             <p className="pills-title">
-              {ch.title.split(" ").map((word, wi) => (
-                <span className="pills-word" key={wi}>
-                  {[...word].map((c, ci) => (
-                    <span className="pills-char" style={{ animationDelay: `${n++ * 34}ms` }} key={ci}>
-                      {c}
+              {/* Each sentence starts on its own line. */}
+              {ch.title.split(/(?<=[.?]) /).map((sentence) => (
+                <span className="pills-sentence" key={sentence}>
+                  {sentence.split(" ").map((word, wi) => (
+                    <span className="pills-word" key={wi}>
+                      {[...word].map((c, ci) => (
+                        <span className="pills-char" style={{ animationDelay: `${n++ * 34}ms` }} key={ci}>
+                          {c}
+                        </span>
+                      ))}
                     </span>
                   ))}
                 </span>

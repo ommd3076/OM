@@ -77,8 +77,8 @@ export default function NotFound() {
           {SHAPES.map((s) => <span key={s} className={`nf-${s}`}><i /></span>)}
         </div>
       </div>
-      <h1 id="heading-nf">This page <Px>doesn’t exist.</Px></h1>
-      <p>The link is old, or there’s a typo in it.</p>
+      <h1 id="heading-nf">This place <Px>doesn’t exist.</Px></h1>
+      <p>The link is old, or there’s a typo in it. There is still a way back.</p>
       <Link to="/" className="nf-home" {...home}>Go home</Link>
     </section>
   );

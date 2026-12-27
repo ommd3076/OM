@@ -218,3 +218,8 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - Window: card colours `SKINS` and clashing backgrounds `GROUNDS` in `portfolio-site/src/site/home/ribbon.ts`; timing `HOLD` and `MOVE` in `FieldScreen.tsx`. The project list became six marks, and the only words left are the front project's name, which links to it.
 - Tools: `portfolio-site/src/site/home/ToolsBoard.tsx` (`HOLD`, `SPEED`, `SWELL` for timing, `GRID` for dot fineness, `glow` for colours). The lens version is in commit d8ebcb6.
 - Trishul shape: `stops` in `portfolio-site/src/site/about/trishul.ts`. Pill width: `pillWidth` there. Colour: `--kolam` in `about.css`.
+
+## 2026-12-27 Site lines: my calls
+- All wording is mine, built only on facts he gave. Closest to interpretation: "The person who walked in is not the one who walked out" (he said "that's how I grew"), "The mind was the first machine." and "Now I need a crew."
+- Idea behind them: what can't be undone. Hero line: `opening` in `portfolio-site/src/site/data/portfolio.ts`. Story: `CHAPTERS` in `home/StoryPills.tsx`. Headings: `pages/Home.tsx`, `home/ToolsStory.tsx`, `pages/About.tsx`, `pages/FarmStory.tsx`, `data/more.ts`.
+- "Building AI products since 2023." left the hero but stays in llms.txt, and About still says since 2023.

@@ -10,10 +10,10 @@ import { useSteps } from "./useSteps";
 // The book and its date come from Om. The two older Farm India pictures are the original site, run from its
 // first commits (a6c3b4e); the sample data and the rebuild are described in its docs/REBUILD-PLAN.md.
 const BEATS = [
-  { h: <>First, a <Px>digital book.</Px></>, p: "My first AI product, made in early 2023." },
+  { h: <>The first one <Px>was a book.</Px></>, p: "A digital one, made in early 2023. It was my first AI product." },
   { h: <>Then a website, <Px>Farm India.</Px></>, p: "The first one I ever built. I made it with AI, for farmers selling their crops." },
-  { h: <>Behind it, <Px>sample data.</Px></>, p: "The prices, the forecast and the weather were all placeholders." },
-  { h: <>So I <Px>rebuilt it.</Px></>, p: "Now every offer shows what the farmer keeps after transport and commission." },
+  { h: <>But the numbers <Px>weren’t real.</Px></>, p: "The prices, the forecast, the weather. All of it was sample data." },
+  { h: <>So I built it <Px>again.</Px></>, p: "Now every offer shows what the farmer keeps after transport and commission." },
 ];
 
 export default function FarmStory() {
