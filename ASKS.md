@@ -250,3 +250,8 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Change "I never stopped trying tools." and audit all the lines, Nolan style, cinematic and deep: DONE, awaiting his view. Headings, story chapters, Palintrace, About, Farm India, project group names, 404 and contact rewritten.
 - Left plain on purpose: each project's own one-line description, "In short", numbers, and the text for search engines and AI assistants.
 - Checked: 1536x864, 1536x690, 390 wide, story with reduced motion, no page errors, no sideways scroll on Home. Not checked: a real phone, a production build.
+
+### Technical intuition and logo (2026-12-27)
+- Bring back technical intuition, as a subheader: DONE. "I call it technical intuition." above the tools text.
+- A good logo instead of the old tab icon: DONE, awaiting his view. Circle = O; pause bars and a play triangle = M. In the tab, the navbar (from 700 px wide; no room on phones), the phone home-screen icon, and a retaken share picture.
+- Checked: 1536x864, 1536x690, 390 wide, icon at 16 to 48 px. Not checked: a real phone, a production build.

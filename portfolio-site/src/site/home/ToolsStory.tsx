@@ -7,7 +7,10 @@ export default function ToolsStory() {
       <p className="kicker"><span aria-hidden="true">[ 02 ]</span> Tools</p>
       <div className="ts-text">
         <h2 id="heading-tools" className="display">The tools change. <Px>The hands remember.</Px></h2>
-        <p className="ts-body">Turbo C. BlueStacks, one setting at a time. By the time AI came, I already knew how to learn a machine.</p>
+        <div>
+          <p className="ts-sub">I call it technical intuition.</p>
+          <p className="ts-body">Turbo C. BlueStacks, one setting at a time. By the time AI came, I already knew how to learn a machine.</p>
+        </div>
       </div>
       <ToolsBoard />
     </div>

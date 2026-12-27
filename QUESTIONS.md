@@ -223,3 +223,6 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - All wording is mine, built only on facts he gave. Closest to interpretation: "The person who walked in is not the one who walked out" (he said "that's how I grew"), "The mind was the first machine." and "Now I need a crew."
 - Idea behind them: what can't be undone. Hero line: `opening` in `portfolio-site/src/site/data/portfolio.ts`. Story: `CHAPTERS` in `home/StoryPills.tsx`. Headings: `pages/Home.tsx`, `home/ToolsStory.tsx`, `pages/About.tsx`, `pages/FarmStory.tsx`, `data/more.ts`.
 - "Building AI products since 2023." left the hero but stays in llms.txt, and About still says since 2023.
+
+## 2026-12-27 Logo: my calls
+- Picked from six drawings: the others were an M cut from a disc, a sideways damaru, a plain M, a damaru in a ring, and this mark in a rounded square. Files: `portfolio-site/public/icon.svg` and `src/site/shell/Mark.tsx` (same drawing, change both).
