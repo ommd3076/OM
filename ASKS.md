@@ -253,5 +253,5 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 
 ### Technical intuition and logo (2026-12-27)
 - Bring back technical intuition, as a subheader: DONE. "I call it technical intuition." above the tools text.
-- A good logo instead of the old tab icon: DONE, awaiting his view. Circle = O; pause bars and a play triangle = M. In the tab, the navbar (from 700 px wide; no room on phones), the phone home-screen icon, and a retaken share picture.
-- Checked: 1536x864, 1536x690, 390 wide, icon at 16 to 48 px. Not checked: a real phone, a production build.
+- A good logo instead of the old tab icon: the OM letter mark was REJECTED ("i dont want M", not in the navbar). Now a 16 by 16 pixel Om on yellow, after his portrait; he sleeps when the visitor leaves the tab and winks when they return. Navbar is his name only. DONE, awaiting his view.
+- Checked: icon at 16 to 48 px, sleep and wink by simulated tab switch, still under reduced motion, no page errors; subheader at 1536x864, 1536x690, 390 wide. Not checked: a real phone, a real tab switch, Safari, a production build.

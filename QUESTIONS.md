@@ -225,4 +225,4 @@ Measured `public/om-portrait.png` (1304x1630, exactly 4:5): there is no sparkle 
 - "Building AI products since 2023." left the hero but stays in llms.txt, and About still says since 2023.
 
 ## 2026-12-27 Logo: my calls
-- Picked from six drawings: the others were an M cut from a disc, a sideways damaru, a plain M, a damaru in a ring, and this mark in a rounded square. Files: `portfolio-site/public/icon.svg` and `src/site/shell/Mark.tsx` (same drawing, change both).
+- No letters and no logo in the navbar (his words). The pixel Om is drawn by `portfolio-site/scripts/icon.mjs`; background yellow because it reads best on a dark tab. Sleep and wink: `src/site/shell/tabIcon.ts`.

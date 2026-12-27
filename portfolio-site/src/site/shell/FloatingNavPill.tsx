@@ -1,6 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
 import { profile } from "../data/portfolio";
-import Mark from "./Mark";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -20,9 +19,8 @@ export function FloatingNavPill() {
       >
         <Link
           to="/"
-          className="font-helin-ui inline-flex shrink-0 items-center gap-[10px] text-[15px] min-[700px]:text-[16px] font-normal leading-[24px] text-[var(--ink-primary)] no-underline whitespace-nowrap"
+          className="font-helin-ui shrink-0 text-[15px] min-[700px]:text-[16px] font-normal leading-[24px] text-[var(--ink-primary)] no-underline whitespace-nowrap"
         >
-          <span className="hidden min-[700px]:block"><Mark /></span>
           {profile.name}
         </Link>
 
