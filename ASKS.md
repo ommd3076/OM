@@ -255,3 +255,9 @@ Ask: he likes it but it is cluttered. Cleaner, more polished, smoother motion li
 - Bring back technical intuition, as a subheader: DONE. "I call it technical intuition." above the tools text.
 - A good logo instead of the old tab icon: the OM letter mark was REJECTED ("i dont want M", not in the navbar). Now a 16 by 16 pixel Om on yellow, after his portrait; he sleeps when the visitor leaves the tab and winks when they return. Navbar is his name only. DONE, awaiting his view.
 - Checked: icon at 16 to 48 px, sleep and wink by simulated tab switch, still under reduced motion, no page errors; subheader at 1536x864, 1536x690, 390 wide. Not checked: a real phone, a real tab switch, Safari, a production build.
+
+### New logo, options (2026-12-27)
+- "make something else, give me options i'll choose" (tab icon): WAITING ON OWNER. Eight drawn and shown in chat: 1 spectacles, 2 trishul, 3 damaru, 4 diya, 5 infinity, 6 dot wall, 7 pill, 8 crescent. Site unchanged until he picks.
+- "look at audienceful i want smtg like that": WAITING ON OWNER. Their mark is two solid black shapes beside a lowercase name (checked live). Six marks in that style shown: 1 O and D, 2 specs, 3 trishul, 4 damaru, 5 diya, 6 figure. Replaces the first eight.
+- Steer: the logo is his name ("name", 2026-12-27). Six lettering versions of Om shown: 1 pixel, 2 joined, 3 round, 4 solid, 5 gold serif, 6 the Om sign. WAITING ON OWNER.
+- "Use lettering 5, Gold serif": DONE. Tab icon and home-screen icon are a gold italic "Om" on black; the sleeping and winking pixel face is removed. Navbar unchanged (name only). Checked: rendered in Edge at 16, 32, 48, 96 and 180 px; typecheck. Not checked: a real tab, Safari, a phone, a production build.
